@@ -2,8 +2,44 @@
 <html lang="en" data-period="day" data-season="summer">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Yongrui Xiao (肖永睿), Postdoctoral Researcher at South China University of Technology. Research, publications and contact information.">
 <title>Yongrui Xiao 肖永睿</title>
+<meta name="description" content="Yongrui Xiao (肖永睿), Postdoctoral Researcher at South China University of Technology. Bayesian optimisation, early stopping and AI for battery experiments.">
+<link rel="canonical" href="https://iroayx.github.io/">
+<meta name="google-site-verification" content="wONPK827bB-JT3mqB5I7dJ9B5NHQVj5AseFUHCt1Oww">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": "https://iroayx.github.io/#page",
+  "name": "Yongrui Xiao 肖永睿",
+  "url": "https://iroayx.github.io/",
+  "description": "Yongrui Xiao (肖永睿), Postdoctoral Researcher at South China University of Technology. Bayesian optimisation, early stopping and AI for battery experiments.",
+  "inLanguage": "en",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://iroayx.github.io/#person",
+    "name": "Yongrui Xiao",
+    "alternateName": "肖永睿",
+    "url": "https://iroayx.github.io/",
+    "image": "https://iroayx.github.io/portrait.png",
+    "jobTitle": "Postdoctoral Researcher",
+    "worksFor": {
+      "@type": "CollegeOrUniversity",
+      "name": "South China University of Technology"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "University of Surrey"
+    },
+    "sameAs": [
+      "https://scholar.google.com/citations?hl=zh-CN&user=i1UuxzwAAAAJ",
+      "https://orcid.org/0000-0001-5623-1009",
+      "https://github.com/IroayX",
+      "https://www.linkedin.com/in/yongrui-xiao-063958253/",
+      "https://www.researchgate.net/profile/Yongrui-Xiao",
+      "https://www.x-mol.com/groups/zxliang/people/132858"
+    ]
+  }
+}</script>
 <script>// Calendar months follow the Northern Hemisphere campus, using the visitor's local date.
 function chooseScene(now, season = 'auto', period = 'auto') {
   const names = ['winter', 'spring', 'summer', 'autumn'];
@@ -16,7 +52,22 @@ function chooseScene(now, season = 'auto', period = 'auto') {
 }
 if (typeof module !== 'undefined' && module.exports) module.exports = {chooseScene};
 
-Object.assign(document.documentElement.dataset, chooseScene(new Date()));</script>
+
+const legacyRoutes = new Map(Object.entries({"home": "/", "research": "/research/", "publications": "/publications/", "experience": "/experience/", "academic-service": "/academic-service/", "contact": "/contact/"}));
+function openLegacyRoute(){
+ const path=legacyRoutes.get(location.hash.slice(1));
+ if(path)location.replace(path+location.search);
+}
+openLegacyRoute();
+window.addEventListener('hashchange',openLegacyRoute);
+const viewKey='yx:campus';
+let preferred=[];
+try {
+ const saved=JSON.parse(sessionStorage.getItem(viewKey));
+ if(Array.isArray(saved))preferred=saved;
+}catch{}
+Object.assign(document.documentElement.dataset,chooseScene(new Date(),preferred[0],preferred[1]));
+</script>
 <style>:root {
  --unit:4px;--pixel:1px;--paper:#fffaeb;--ink:#35291f;--title:#4c2b16;--soft:#704829;--link:#056666;
  --rule:#d5bc91;--accent:#a84826;--lit:#ffdc86;--tab:#fff6d3;--well:#fff1cb;
@@ -364,18 +415,23 @@ footer{display:flex;justify-content:space-between;padding:28px 0 40px}
  .chapter h1 .heading .letters{height:5.1vw}
 }
 </style>
+<noscript><style>
+    #menu,#scenery,[data-filter]{display:none!important}
+    .bar{height:auto;flex-wrap:wrap}
+    #pages{display:flex;position:static;flex-wrap:wrap;gap:0 16px;padding:4px 0;box-shadow:none}
+    </style></noscript>
 </head>
 <body id="top">
 <header>
 <div class="wrap bar">
-<a href="#home" class="mark"><span class="sprite" data-sprite="cat"></span>Yongrui Xiao</a>
+<a href="/" class="mark"><span class="sprite" data-sprite="cat"></span>Yongrui Xiao</a>
 <button id="menu" aria-controls="pages" aria-expanded="false" aria-label="Menu"><b></b><b></b><b></b></button>
-<nav id="pages" aria-label="Main"><a href="#home">Home</a>
-<a href="#research">Research</a>
-<a href="#publications">Publications</a>
-<a href="#experience">Experience</a>
-<a href="#academic-service">Academic Service</a>
-<a href="#contact">Contact</a></nav>
+<nav id="pages" aria-label="Main"><a href="/" class="active" aria-current="page">Home</a>
+<a href="/research/">Research</a>
+<a href="/publications/">Publications</a>
+<a href="/experience/">Experience</a>
+<a href="/academic-service/">Academic Service</a>
+<a href="/contact/">Contact</a></nav>
 <details id="scenery">
 <summary id="scene-toggle" aria-controls="scene-panel" title="Change the season and time of day">
 <svg class="sun" aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#995224" d="M7 0h2v3H7zM7 13h2v3H7zM0 7h3v2H0zM13 7h3v2h-3zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2zM6 4h4v1h1v1h1v4h-1v1h-1v1H6v-1H5v-1H4V6h1V5h1z"/><path fill="#ffb024" d="M6 5h4v1h1v4h-1v1H6v-1H5V6h1z"/><path fill="#ffef83" d="M6 6h3v1H7v2H6z"/></svg>
@@ -393,15 +449,15 @@ footer{display:flex;justify-content:space-between;padding:28px 0 40px}
 </header>
 <main>
 <div class="world" data-page="home">
-<div class="scene lake" aria-hidden="true"><img data-weather="spring" alt="" loading="lazy" src="assets/spring-day.png"><img data-weather="summer" alt="" loading="lazy" src="assets/summer-day.png"><img data-weather="autumn" alt="" loading="lazy" src="assets/autumn-day.png"><img data-weather="winter" alt="" loading="lazy" src="assets/winter-day.png"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><div class="weather"><span style="left:7%;animation-delay:-0s;animation-duration:10s"></span><span style="left:44%;animation-delay:-7.3s;animation-duration:13s"></span><span style="left:81%;animation-delay:-1.5999999999999996s;animation-duration:16s"></span><span style="left:24%;animation-delay:-8.899999999999999s;animation-duration:12s"></span><span style="left:61%;animation-delay:-3.1999999999999993s;animation-duration:15s"></span><span style="left:4%;animation-delay:-10.5s;animation-duration:11s"></span><span style="left:41%;animation-delay:-4.799999999999997s;animation-duration:14s"></span><span style="left:78%;animation-delay:-12.100000000000001s;animation-duration:10s"></span><span style="left:21%;animation-delay:-6.399999999999999s;animation-duration:13s"></span><span style="left:58%;animation-delay:-0.7000000000000028s;animation-duration:16s"></span><span style="left:1%;animation-delay:-8s;animation-duration:12s"></span><span style="left:38%;animation-delay:-2.299999999999997s;animation-duration:15s"></span><span style="left:75%;animation-delay:-9.599999999999994s;animation-duration:11s"></span><span style="left:18%;animation-delay:-3.8999999999999915s;animation-duration:14s"></span><span style="left:55%;animation-delay:-11.200000000000003s;animation-duration:10s"></span><span style="left:92%;animation-delay:-5.5s;animation-duration:13s"></span><span style="left:35%;animation-delay:-12.799999999999997s;animation-duration:16s"></span></div></div>
+<div class="scene lake" aria-hidden="true"><img data-weather="spring" alt="" loading="lazy" src="/assets/spring-day.png"><img data-weather="summer" alt="" loading="lazy" src="/assets/summer-day.png"><img data-weather="autumn" alt="" loading="lazy" src="/assets/autumn-day.png"><img data-weather="winter" alt="" loading="lazy" src="/assets/winter-day.png"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><div class="weather"><span style="left:7%;animation-delay:-0s;animation-duration:10s"></span><span style="left:44%;animation-delay:-7.3s;animation-duration:13s"></span><span style="left:81%;animation-delay:-1.5999999999999996s;animation-duration:16s"></span><span style="left:24%;animation-delay:-8.899999999999999s;animation-duration:12s"></span><span style="left:61%;animation-delay:-3.1999999999999993s;animation-duration:15s"></span><span style="left:4%;animation-delay:-10.5s;animation-duration:11s"></span><span style="left:41%;animation-delay:-4.799999999999997s;animation-duration:14s"></span><span style="left:78%;animation-delay:-12.100000000000001s;animation-duration:10s"></span><span style="left:21%;animation-delay:-6.399999999999999s;animation-duration:13s"></span><span style="left:58%;animation-delay:-0.7000000000000028s;animation-duration:16s"></span><span style="left:1%;animation-delay:-8s;animation-duration:12s"></span><span style="left:38%;animation-delay:-2.299999999999997s;animation-duration:15s"></span><span style="left:75%;animation-delay:-9.599999999999994s;animation-duration:11s"></span><span style="left:18%;animation-delay:-3.8999999999999915s;animation-duration:14s"></span><span style="left:55%;animation-delay:-11.200000000000003s;animation-duration:10s"></span><span style="left:92%;animation-delay:-5.5s;animation-duration:13s"></span><span style="left:35%;animation-delay:-12.799999999999997s;animation-duration:16s"></span></div></div>
 <div class="wrap">
 <section class="profile">
-<div class="portrait"><div><img src="portrait.png" alt="Yongrui Xiao"></div></div>
+<div class="portrait"><div><img src="/portrait.png" alt="Yongrui Xiao"></div></div>
 <div class="identity"><h1><span class="heading">Yongrui Xiao</span> <span lang="zh-CN">肖永睿</span></h1>
 <p class="role">Postdoctoral Researcher</p>
 <p class="school"><a href="https://www2.scut.edu.cn/ce_en/" target="_blank" rel="noopener noreferrer" >School of Chemistry and Chemical Engineering</a><br>South China University of Technology</p>
 </div>
-<div class="scene lab" aria-hidden="true"><img data-weather="spring" alt="" loading="lazy" src="assets/spring-night.png"><img data-weather="summer" alt="" loading="lazy" src="assets/summer-night.png"><img data-weather="autumn" alt="" loading="lazy" src="assets/autumn-night.png"><img data-weather="winter" alt="" loading="lazy" src="assets/winter-night.png"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><div class="weather"><span style="left:7%;animation-delay:-0s;animation-duration:10s"></span><span style="left:44%;animation-delay:-7.3s;animation-duration:13s"></span><span style="left:81%;animation-delay:-1.5999999999999996s;animation-duration:16s"></span><span style="left:24%;animation-delay:-8.899999999999999s;animation-duration:12s"></span><span style="left:61%;animation-delay:-3.1999999999999993s;animation-duration:15s"></span><span style="left:4%;animation-delay:-10.5s;animation-duration:11s"></span><span style="left:41%;animation-delay:-4.799999999999997s;animation-duration:14s"></span></div></div>
+<div class="scene lab" aria-hidden="true"><img data-weather="spring" alt="" loading="lazy" src="/assets/spring-night.png"><img data-weather="summer" alt="" loading="lazy" src="/assets/summer-night.png"><img data-weather="autumn" alt="" loading="lazy" src="/assets/autumn-night.png"><img data-weather="winter" alt="" loading="lazy" src="/assets/winter-night.png"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><div class="weather"><span style="left:7%;animation-delay:-0s;animation-duration:10s"></span><span style="left:44%;animation-delay:-7.3s;animation-duration:13s"></span><span style="left:81%;animation-delay:-1.5999999999999996s;animation-duration:16s"></span><span style="left:24%;animation-delay:-8.899999999999999s;animation-duration:12s"></span><span style="left:61%;animation-delay:-3.1999999999999993s;animation-duration:15s"></span><span style="left:4%;animation-delay:-10.5s;animation-duration:11s"></span><span style="left:41%;animation-delay:-4.799999999999997s;animation-duration:14s"></span></div></div>
 <p class="bio">I received my PhD from the <a href="https://www.surrey.ac.uk/" target="_blank" rel="noopener noreferrer" >University of Surrey</a> in 2026.</p>
 <div class="contacts"><a class="email" href="mailto:yongruixiao@scut.edu.cn" target="_blank" rel="noopener noreferrer" aria-label="Work email: yongruixiao@scut.edu.cn">
       <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
@@ -452,209 +508,51 @@ footer{display:flex;justify-content:space-between;padding:28px 0 40px}
 <section class="publications">
 <h2><span class="sprite" data-sprite="book" aria-hidden="true"></span><span class="heading">Selected Publications</span></h2>
 <article>
-  <a href="https://openreview.net/forum?id=mZMPjxp2x1" target="_blank" rel="noopener noreferrer" class="fig"><img alt="Battery testing channels under full cycling, heuristic stopping and certified early stopping. Separate calibration cells help limit the risk of stopping a good cell." loading="lazy" src="assets/iclr-2027-validity.png"></a>
+  <a href="https://openreview.net/forum?id=mZMPjxp2x1" target="_blank" rel="noopener noreferrer" class="fig"><img alt="Battery testing channels under full cycling, heuristic stopping and certified early stopping. Separate calibration cells help limit the risk of stopping a good cell." loading="lazy" src="/assets/iclr-2027-validity.png"></a>
   <div><h3><a href="https://openreview.net/forum?id=mZMPjxp2x1" target="_blank" rel="noopener noreferrer" >Validity by Design: The Price of Safe Early Stopping in Closed-Loop Battery Testing</a></h3>
   <p class="authors"><a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer" ><strong>Yongrui Xiao</strong></a>, <a href="https://www.surrey.ac.uk/people/kai-yang" target="_blank" rel="noopener noreferrer" >Kai Yang</a>, <a href="https://www2.scut.edu.cn/ce/2026/0526/c2421a627910/page.htm" target="_blank" rel="noopener noreferrer" >Weiyuan Huang</a></p>
   <p class="venue"><em>International Conference on Learning Representations (ICLR 2027), accepted.</em></p>
   <p class="resources"><a href="https://openreview.net/forum?id=mZMPjxp2x1" target="_blank" rel="noopener noreferrer" >[OpenReview]</a></p></div>
 </article>
 <article>
-  <a href="https://doi.org/10.1016/j.cherd.2026.05.013" target="_blank" rel="noopener noreferrer" class="fig"><img alt="CBES framework connecting offline sequential calibration with online confidence-bound early stopping." loading="lazy" src="assets/cbes-2026.png"></a>
+  <a href="https://doi.org/10.1016/j.cherd.2026.05.013" target="_blank" rel="noopener noreferrer" class="fig"><img alt="CBES framework connecting offline sequential calibration with online confidence-bound early stopping." loading="lazy" src="/assets/cbes-2026.png"></a>
   <div><h3><a href="https://doi.org/10.1016/j.cherd.2026.05.013" target="_blank" rel="noopener noreferrer" >Confidence-bound early stopping of experiments with sequential calibration</a></h3>
   <p class="authors"><a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer" ><strong>Yongrui Xiao</strong></a>, <a href="https://www.liverpool.ac.uk/people/mengjia-zhu" target="_blank" rel="noopener noreferrer" >Mengjia Zhu</a>, <a href="https://www.surrey.ac.uk/people/yu-zhang" target="_blank" rel="noopener noreferrer" >Yu Zhang</a>, <a href="https://www.surrey.ac.uk/people/dimitrios-tsaoulidis" target="_blank" rel="noopener noreferrer" >Dimitrios Tsaoulidis</a>, <a href="https://www.surrey.ac.uk/people/tao-chen" target="_blank" rel="noopener noreferrer" >Tao Chen</a></p>
   <p class="venue"><em>Chemical Engineering Research and Design 230, 756–766 (2026).</em></p>
   <p class="resources"><a href="https://doi.org/10.1016/j.cherd.2026.05.013" target="_blank" rel="noopener noreferrer" >[Paper]</a> <a href="https://github.com/IroayX/CBES" target="_blank" rel="noopener noreferrer" >[Code]</a> <a href="https://github.com/IroayX/CBES/blob/main/data/DATA1.csv" target="_blank" rel="noopener noreferrer" >[Data]</a></p></div>
 </article>
 <article>
-  <a href="https://doi.org/10.1109/ICIEA69691.2026.11760248" target="_blank" rel="noopener noreferrer" class="fig"><img alt="Battery-test stopping comparisons showing false stop rates, stop rates and time-saved trade-offs." loading="lazy" src="assets/iciea-2026.png"></a>
+  <a href="https://doi.org/10.1109/ICIEA69691.2026.11760248" target="_blank" rel="noopener noreferrer" class="fig"><img alt="Battery-test stopping comparisons showing false stop rates, stop rates and time-saved trade-offs." loading="lazy" src="/assets/iciea-2026.png"></a>
   <div><h3><a href="https://doi.org/10.1109/ICIEA69691.2026.11760248" target="_blank" rel="noopener noreferrer" >Confidence-Bound Early Stopping for Solid-State Battery Cycling Tests Using Early Electrochemical Signals</a></h3>
   <p class="authors"><a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer" ><strong>Yongrui Xiao</strong></a>, Zijian Wang, Hefu Ye, Kun Li, Bing Zhou, <a href="https://www.surrey.ac.uk/people/kai-yang" target="_blank" rel="noopener noreferrer" >Kai Yang</a>, <a href="https://www.surrey.ac.uk/people/tao-chen" target="_blank" rel="noopener noreferrer" >Tao Chen</a></p>
   <p class="venue"><em>2026 IEEE 21st Conference on Industrial Electronics and Applications (ICIEA), 1–6.</em></p>
   <p class="resources"><a href="https://doi.org/10.1109/ICIEA69691.2026.11760248" target="_blank" rel="noopener noreferrer" >[Paper]</a></p></div>
 </article>
 <article>
-  <a href="https://doi.org/10.1016/j.ijpharm.2025.125306" target="_blank" rel="noopener noreferrer" class="fig"><img alt="Ibuprofen formulation experiments comparing Bayesian optimisation with response surface methodology." loading="lazy" src="assets/bo-rsm-2025.png"></a>
+  <a href="https://doi.org/10.1016/j.ijpharm.2025.125306" target="_blank" rel="noopener noreferrer" class="fig"><img alt="Ibuprofen formulation experiments comparing Bayesian optimisation with response surface methodology." loading="lazy" src="/assets/bo-rsm-2025.png"></a>
   <div><h3><a href="https://doi.org/10.1016/j.ijpharm.2025.125306" target="_blank" rel="noopener noreferrer" >Topical drug formulation for enhanced permeation: A comparison of Bayesian optimisation and response surface methodology with an ibuprofen-loaded poloxamer 407-based formulations case study</a></h3>
   <p class="authors"><a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer" ><strong>Yongrui Xiao</strong></a>, <a href="https://pharmacy.bg.ac.rs/o-fakultetu/asistenti-sa-doktoratom/4113/dr-sc-tanja-ili%C4%87/" target="_blank" rel="noopener noreferrer" >T. Ilić</a>, <a href="https://pharmacy.bg.ac.rs/o-fakultetu/istra%C5%BEiva%C4%8Di/6638/dr-sc-an%C4%91ela-to%C5%A1i%C4%87/" target="_blank" rel="noopener noreferrer" >A. Tošić</a>, <a href="https://pharmacy.bg.ac.rs/en/about-us/associate-professors/5566/branka-ivkovi%C4%87-phd/" target="_blank" rel="noopener noreferrer" >B. Ivković</a>, <a href="https://www.surrey.ac.uk/people/dimitrios-tsaoulidis" target="_blank" rel="noopener noreferrer" >Dimitrios Tsaoulidis</a>, <a href="https://www.pharmacy.bg.ac.rs/about-us/full-professors/1686/sne%C5%BEana-savi%C4%87-phd/" target="_blank" rel="noopener noreferrer" >S. Savić</a>, <a href="https://www.surrey.ac.uk/people/tao-chen" target="_blank" rel="noopener noreferrer" >Tao Chen</a></p>
   <p class="venue"><em>International Journal of Pharmaceutics 672, 125306 (2025).</em></p>
   <p class="resources"><a href="https://doi.org/10.1016/j.ijpharm.2025.125306" target="_blank" rel="noopener noreferrer" >[Paper]</a> <a href="https://github.com/IroayX/CBES/blob/main/data/DATA1.csv" target="_blank" rel="noopener noreferrer" >[Data]</a></p></div>
 </article>
 <article>
-  <a href="https://doi.org/10.1002/sys3.70047" target="_blank" rel="noopener noreferrer" class="fig"><img alt="Overview of statistical, machine-learning, high-throughput and autonomous approaches to topical and transdermal formulation optimisation." loading="lazy" src="assets/smartsys-2026.png"></a>
+  <a href="https://doi.org/10.1002/sys3.70047" target="_blank" rel="noopener noreferrer" class="fig"><img alt="Overview of statistical, machine-learning, high-throughput and autonomous approaches to topical and transdermal formulation optimisation." loading="lazy" src="/assets/smartsys-2026.png"></a>
   <div><h3><a href="https://doi.org/10.1002/sys3.70047" target="_blank" rel="noopener noreferrer" >Optimisation of Topical and Transdermal Pharmaceutical Formulations: Methods, Challenges and Opportunities</a></h3>
   <p class="authors"><a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer" ><strong>Yongrui Xiao</strong></a>, <a href="https://www.surrey.ac.uk/people/yu-zhang" target="_blank" rel="noopener noreferrer" >Yu Zhang</a>, <a href="https://www.surrey.ac.uk/people/chunlin-chen" target="_blank" rel="noopener noreferrer" >Chunlin Chen</a>, <a href="https://www.surrey.ac.uk/people/dimitrios-tsaoulidis" target="_blank" rel="noopener noreferrer" >Dimitrios Tsaoulidis</a>, <a href="https://www.surrey.ac.uk/people/kai-yang" target="_blank" rel="noopener noreferrer" >Kai Yang</a>, <a href="https://www.surrey.ac.uk/people/tao-chen" target="_blank" rel="noopener noreferrer" >Tao Chen</a></p>
   <p class="venue"><em>SmartSys 2(4), e70047 (2026).</em></p>
   <p class="resources"><a href="https://doi.org/10.1002/sys3.70047" target="_blank" rel="noopener noreferrer" >[Paper]</a></p></div>
 </article>
 <article>
-  <a href="https://doi.org/10.1016/j.compchemeng.2025.109224" target="_blank" rel="noopener noreferrer" class="fig"><img alt="Experimental decision-making loop using measured formulation data to continue or stop experiments." loading="lazy" src="assets/edma-2025.png"></a>
+  <a href="https://doi.org/10.1016/j.compchemeng.2025.109224" target="_blank" rel="noopener noreferrer" class="fig"><img alt="Experimental decision-making loop using measured formulation data to continue or stop experiments." loading="lazy" src="/assets/edma-2025.png"></a>
   <div><h3><a href="https://doi.org/10.1016/j.compchemeng.2025.109224" target="_blank" rel="noopener noreferrer" >An early decision-making algorithm for accelerating topical drug formulation optimisation</a></h3>
   <p class="authors"><a href="https://www.surrey.ac.uk/people/yu-zhang" target="_blank" rel="noopener noreferrer" >Yu Zhang</a>, <a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer" ><strong>Yongrui Xiao</strong></a>, <a href="https://www.surrey.ac.uk/people/dimitrios-tsaoulidis" target="_blank" rel="noopener noreferrer" >Dimitrios Tsaoulidis</a>, <a href="https://www.surrey.ac.uk/people/tao-chen" target="_blank" rel="noopener noreferrer" >Tao Chen</a></p>
   <p class="venue"><em>Computers &amp; Chemical Engineering 201, 109224 (2025).</em></p>
   <p class="resources"><a href="https://doi.org/10.1016/j.compchemeng.2025.109224" target="_blank" rel="noopener noreferrer" >[Paper]</a></p></div>
 </article>
 </section>
-<footer><a href="#home" data-up>↑ Back to top</a><a href="#publications">All publications →</a></footer>
+<footer><a href="#top" data-up>↑ Back to top</a><a href="/publications/">All publications →</a></footer>
 </div>
 </div>
-<section hidden class="chapter wrap" data-page="research">
-    <div class="chapter-top"><div><h1><span class="sprite" data-sprite="flask" aria-hidden="true"></span><span class="heading">Research</span></h1>
-    </div><div class="vista"></div></div>
-    <div class="two-column">
-  <section class="interests"><h2><span class="sprite" data-sprite="sprout" aria-hidden="true"></span>Research interests</h2><ul><li>Bayesian optimisation</li><li>Gaussian process modelling and uncertainty quantification</li><li>Early stopping and sequential experimental design</li><li>AI for battery experiments</li></ul></section>
-  <section class="stationery"><h2><span class="sprite" data-sprite="book" aria-hidden="true"></span>PhD thesis</h2>
-   <h3><a href="https://openresearch.surrey.ac.uk/esploro/outputs/doctoral/Data-Driven-Optimisation-Framework-for-Accelerating-Skin/991146594602346" target="_blank" rel="noopener noreferrer" >Data-Driven Optimisation Framework for Accelerating Skin Product Formulation Development</a></h3>
-   <p>My doctoral research investigated data-driven methods for skin-product formulation development, including Bayesian optimisation, formulation screening and confidence-bound early stopping.</p>
-   <a href="https://openresearch.surrey.ac.uk/esploro/outputs/doctoral/Data-Driven-Optimisation-Framework-for-Accelerating-Skin/991146594602346" target="_blank" rel="noopener noreferrer" >↗ PhD thesis record and abstract</a>
-  </section></div>
-    <footer><a href="#research" data-up>↑ Back to top</a><a href="#publications">Publications →</a></footer>
-   </section>
-<section hidden class="chapter wrap" data-page="publications">
-    <div class="chapter-top"><div><h1><span class="sprite" data-sprite="book" aria-hidden="true"></span><span class="heading">Publications</span></h1>
-    <div class="filters" role="group" aria-label="Publication type">
-   <button data-filter="all" aria-pressed="true">All <b>12</b></button>
-   <button data-filter="journal" aria-pressed="false">Journals <b>9</b></button>
-   <button data-filter="conference" aria-pressed="false">Conferences <b>3</b></button>
- </div></div><div class="vista"></div></div>
-    <section class="year-group"><h2>2027</h2>
-   <div><div data-publication-id="iclr-2027-validity" data-kind="conference" class="citation">
-    <h3><a href="https://openreview.net/forum?id=mZMPjxp2x1" target="_blank" rel="noopener noreferrer" >Validity by Design: The Price of Safe Early Stopping in Closed-Loop Battery Testing</a></h3>
-    <p class="authors"><a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer" ><strong>Yongrui Xiao</strong></a>, <a href="https://www.surrey.ac.uk/people/kai-yang" target="_blank" rel="noopener noreferrer" >Kai Yang</a>, <a href="https://www2.scut.edu.cn/ce/2026/0526/c2421a627910/page.htm" target="_blank" rel="noopener noreferrer" >Weiyuan Huang</a>.</p>
-    <p class="venue"><em>International Conference on Learning Representations (ICLR 2027), accepted.</em> <span class="resources"><a href="https://openreview.net/forum?id=mZMPjxp2x1" target="_blank" rel="noopener noreferrer" >[OpenReview]</a></span></p>
-   </div></div>
- </section>
-<section class="year-group"><h2>2026</h2>
-   <div><div data-publication-id="iciea-2026" data-kind="conference" class="citation">
-    <h3><a href="https://doi.org/10.1109/ICIEA69691.2026.11760248" target="_blank" rel="noopener noreferrer" >Confidence-Bound Early Stopping for Solid-State Battery Cycling Tests Using Early Electrochemical Signals</a></h3>
-    <p class="authors"><a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer" ><strong>Yongrui Xiao</strong></a>, Zijian Wang, Hefu Ye, Kun Li, Bing Zhou, <a href="https://www.surrey.ac.uk/people/kai-yang" target="_blank" rel="noopener noreferrer" >Kai Yang</a>, <a href="https://www.surrey.ac.uk/people/tao-chen" target="_blank" rel="noopener noreferrer" >Tao Chen</a>.</p>
-    <p class="venue"><em>2026 IEEE 21st Conference on Industrial Electronics and Applications (ICIEA), 1–6.</em> <span class="resources"><a href="https://doi.org/10.1109/ICIEA69691.2026.11760248" target="_blank" rel="noopener noreferrer" >[Paper]</a></span></p>
-   </div>
-<div data-publication-id="cbes-2026" data-kind="journal" class="citation">
-    <h3><a href="https://doi.org/10.1016/j.cherd.2026.05.013" target="_blank" rel="noopener noreferrer" >Confidence-bound early stopping of experiments with sequential calibration</a></h3>
-    <p class="authors"><a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer" ><strong>Yongrui Xiao</strong></a>, <a href="https://www.liverpool.ac.uk/people/mengjia-zhu" target="_blank" rel="noopener noreferrer" >Mengjia Zhu</a>, <a href="https://www.surrey.ac.uk/people/yu-zhang" target="_blank" rel="noopener noreferrer" >Yu Zhang</a>, <a href="https://www.surrey.ac.uk/people/dimitrios-tsaoulidis" target="_blank" rel="noopener noreferrer" >Dimitrios Tsaoulidis</a>, <a href="https://www.surrey.ac.uk/people/tao-chen" target="_blank" rel="noopener noreferrer" >Tao Chen</a>.</p>
-    <p class="venue"><em>Chemical Engineering Research and Design 230, 756–766 (2026).</em> <span class="resources"><a href="https://doi.org/10.1016/j.cherd.2026.05.013" target="_blank" rel="noopener noreferrer" >[Paper]</a> <a href="https://github.com/IroayX/CBES" target="_blank" rel="noopener noreferrer" >[Code]</a> <a href="https://github.com/IroayX/CBES/blob/main/data/DATA1.csv" target="_blank" rel="noopener noreferrer" >[Data]</a></span></p>
-   </div>
-<div data-publication-id="smartsys-2026" data-kind="journal" class="citation">
-    <h3><a href="https://doi.org/10.1002/sys3.70047" target="_blank" rel="noopener noreferrer" >Optimisation of Topical and Transdermal Pharmaceutical Formulations: Methods, Challenges and Opportunities</a></h3>
-    <p class="authors"><a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer" ><strong>Yongrui Xiao</strong></a>, <a href="https://www.surrey.ac.uk/people/yu-zhang" target="_blank" rel="noopener noreferrer" >Yu Zhang</a>, <a href="https://www.surrey.ac.uk/people/chunlin-chen" target="_blank" rel="noopener noreferrer" >Chunlin Chen</a>, <a href="https://www.surrey.ac.uk/people/dimitrios-tsaoulidis" target="_blank" rel="noopener noreferrer" >Dimitrios Tsaoulidis</a>, <a href="https://www.surrey.ac.uk/people/kai-yang" target="_blank" rel="noopener noreferrer" >Kai Yang</a>, <a href="https://www.surrey.ac.uk/people/tao-chen" target="_blank" rel="noopener noreferrer" >Tao Chen</a>.</p>
-    <p class="venue"><em>SmartSys 2(4), e70047 (2026).</em> <span class="resources"><a href="https://doi.org/10.1002/sys3.70047" target="_blank" rel="noopener noreferrer" >[Paper]</a></span></p>
-   </div>
-<div data-publication-id="ivrt-2026" data-kind="journal" class="citation">
-    <h3><a href="https://doi.org/10.1039/D6PM00035E" target="_blank" rel="noopener noreferrer" >A modelling-based comparison of IVRT and synthetic-membrane permeation for early formulation screening</a></h3>
-    <p class="authors"><a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer" ><strong>Yongrui Xiao</strong></a>, <a href="https://www.surrey.ac.uk/people/chunlin-chen" target="_blank" rel="noopener noreferrer" >Chunlin Chen</a>, <a href="https://www.surrey.ac.uk/people/yu-zhang" target="_blank" rel="noopener noreferrer" >Yu Zhang</a>, <a href="https://www.surrey.ac.uk/people/dimitrios-tsaoulidis" target="_blank" rel="noopener noreferrer" >Dimitrios Tsaoulidis</a>, <a href="https://www.surrey.ac.uk/people/tao-chen" target="_blank" rel="noopener noreferrer" >Tao Chen</a>.</p>
-    <p class="venue"><em>RSC Pharmaceutics 3(4), 1034–1043 (2026).</em> <span class="resources"><a href="https://doi.org/10.1039/D6PM00035E" target="_blank" rel="noopener noreferrer" >[Paper]</a></span></p>
-   </div>
-<div data-publication-id="autonomous-2026" data-kind="journal" class="citation">
-    <h3><a href="https://doi.org/10.1002/aidi.202500239" target="_blank" rel="noopener noreferrer" >Autonomous AI-Driven Design for Skin Product Formulations</a></h3>
-    <p class="authors"><a href="https://www.surrey.ac.uk/people/yu-zhang" target="_blank" rel="noopener noreferrer" >Yu Zhang</a>, <a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer" ><strong>Yongrui Xiao</strong></a>, <a href="https://www.surrey.ac.uk/people/chunlin-chen" target="_blank" rel="noopener noreferrer" >Chunlin Chen</a>, <a href="https://www.surrey.ac.uk/people/dimitrios-tsaoulidis" target="_blank" rel="noopener noreferrer" >Dimitrios Tsaoulidis</a>, <a href="https://www.surrey.ac.uk/people/kai-yang" target="_blank" rel="noopener noreferrer" >Kai Yang</a>, <a href="https://www.surrey.ac.uk/people/tao-chen" target="_blank" rel="noopener noreferrer" >Tao Chen</a>.</p>
-    <p class="venue"><em>Advanced Intelligent Discovery, e70100 (2026).</em> <span class="resources"><a href="https://doi.org/10.1002/aidi.202500239" target="_blank" rel="noopener noreferrer" >[Paper]</a></span></p>
-   </div>
-<div data-publication-id="adaptive-2026" data-kind="journal" class="citation">
-    <h3><a href="https://doi.org/10.1016/j.cherd.2026.07.035" target="_blank" rel="noopener noreferrer" >Active learning-based adaptive optimisation for developing dermal drug formulations</a></h3>
-    <p class="authors"><a href="https://www.surrey.ac.uk/people/yu-zhang" target="_blank" rel="noopener noreferrer" >Yu Zhang</a>, <a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer" ><strong>Yongrui Xiao</strong></a>, <a href="https://www.surrey.ac.uk/people/xilu-wang" target="_blank" rel="noopener noreferrer" >Xilu Wang</a>, <a href="https://www.surrey.ac.uk/people/dimitrios-tsaoulidis" target="_blank" rel="noopener noreferrer" >Dimitrios Tsaoulidis</a>, <a href="https://www.surrey.ac.uk/people/tao-chen" target="_blank" rel="noopener noreferrer" >Tao Chen</a>.</p>
-    <p class="venue"><em>Chemical Engineering Research and Design 232, 403–416 (2026).</em> <span class="resources"><a href="https://doi.org/10.1016/j.cherd.2026.07.035" target="_blank" rel="noopener noreferrer" >[Paper]</a></span></p>
-   </div></div>
- </section>
-<section class="year-group"><h2>2025</h2>
-   <div><div data-publication-id="bo-rsm-2025" data-kind="journal" class="citation">
-    <h3><a href="https://doi.org/10.1016/j.ijpharm.2025.125306" target="_blank" rel="noopener noreferrer" >Topical drug formulation for enhanced permeation: A comparison of Bayesian optimisation and response surface methodology with an ibuprofen-loaded poloxamer 407-based formulations case study</a></h3>
-    <p class="authors"><a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer" ><strong>Yongrui Xiao</strong></a>, <a href="https://pharmacy.bg.ac.rs/o-fakultetu/asistenti-sa-doktoratom/4113/dr-sc-tanja-ili%C4%87/" target="_blank" rel="noopener noreferrer" >T. Ilić</a>, <a href="https://pharmacy.bg.ac.rs/o-fakultetu/istra%C5%BEiva%C4%8Di/6638/dr-sc-an%C4%91ela-to%C5%A1i%C4%87/" target="_blank" rel="noopener noreferrer" >A. Tošić</a>, <a href="https://pharmacy.bg.ac.rs/en/about-us/associate-professors/5566/branka-ivkovi%C4%87-phd/" target="_blank" rel="noopener noreferrer" >B. Ivković</a>, <a href="https://www.surrey.ac.uk/people/dimitrios-tsaoulidis" target="_blank" rel="noopener noreferrer" >Dimitrios Tsaoulidis</a>, <a href="https://www.pharmacy.bg.ac.rs/about-us/full-professors/1686/sne%C5%BEana-savi%C4%87-phd/" target="_blank" rel="noopener noreferrer" >S. Savić</a>, <a href="https://www.surrey.ac.uk/people/tao-chen" target="_blank" rel="noopener noreferrer" >Tao Chen</a>.</p>
-    <p class="venue"><em>International Journal of Pharmaceutics 672, 125306 (2025).</em> <span class="resources"><a href="https://doi.org/10.1016/j.ijpharm.2025.125306" target="_blank" rel="noopener noreferrer" >[Paper]</a> <a href="https://github.com/IroayX/CBES/blob/main/data/DATA1.csv" target="_blank" rel="noopener noreferrer" >[Data]</a></span></p>
-   </div>
-<div data-publication-id="edma-2025" data-kind="journal" class="citation">
-    <h3><a href="https://doi.org/10.1016/j.compchemeng.2025.109224" target="_blank" rel="noopener noreferrer" >An early decision-making algorithm for accelerating topical drug formulation optimisation</a></h3>
-    <p class="authors"><a href="https://www.surrey.ac.uk/people/yu-zhang" target="_blank" rel="noopener noreferrer" >Yu Zhang</a>, <a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer" ><strong>Yongrui Xiao</strong></a>, <a href="https://www.surrey.ac.uk/people/dimitrios-tsaoulidis" target="_blank" rel="noopener noreferrer" >Dimitrios Tsaoulidis</a>, <a href="https://www.surrey.ac.uk/people/tao-chen" target="_blank" rel="noopener noreferrer" >Tao Chen</a>.</p>
-    <p class="venue"><em>Computers &amp; Chemical Engineering 201, 109224 (2025).</em> <span class="resources"><a href="https://doi.org/10.1016/j.compchemeng.2025.109224" target="_blank" rel="noopener noreferrer" >[Paper]</a></span></p>
-   </div>
-<div data-publication-id="hydrogen-2025" data-kind="journal" class="citation">
-    <h3><a href="https://doi.org/10.1016/j.ijhydene.2025.06.024" target="_blank" rel="noopener noreferrer" >A hybrid electrochemical-thermochemical loop for efficient hydrogen production based on the Mn/MnSO4 redox pair</a></h3>
-    <p class="authors">Y. Li†, <a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer" ><strong>Yongrui Xiao</strong></a>† <strong>(co-first author)</strong>, <a href="https://cces.njtech.edu.cn/info/1023/1908.htm" target="_blank" rel="noopener noreferrer" >X. Pan</a>, <a href="https://www.surrey.ac.uk/people/bahman-amini-horri" target="_blank" rel="noopener noreferrer" >B. Amini Horri</a>.</p><p class="contribution">Co-first authors: Y. Li and Yongrui Xiao (equal contribution).</p>
-    <p class="venue"><em>International Journal of Hydrogen Energy 144, 55–68 (2025).</em> <span class="resources"><a href="https://doi.org/10.1016/j.ijhydene.2025.06.024" target="_blank" rel="noopener noreferrer" >[Paper]</a></span></p>
-   </div></div>
- </section>
-<section class="year-group"><h2>2023</h2>
-   <div><div data-publication-id="control-2023" data-kind="journal" class="citation">
-    <h3><a href="https://doi.org/10.1007/s12555-021-1080-2" target="_blank" rel="noopener noreferrer" >Formation Control of Second-order Multi-agent Systems with Switching Topologies: A Time-delayed Impulsive Control Approach</a></h3>
-    <p class="authors"><a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer" ><strong>Yongrui Xiao</strong></a>, Z. Zhang, <a href="https://faculty.cqu.edu.cn/TiedongMa/en/index.htm" target="_blank" rel="noopener noreferrer" >T. Ma</a>.</p>
-    <p class="venue"><em>International Journal of Control, Automation and Systems 21(6), 1739–1747 (2023).</em> <span class="resources"><a href="https://doi.org/10.1007/s12555-021-1080-2" target="_blank" rel="noopener noreferrer" >[Paper]</a></span></p>
-   </div></div>
- </section>
-<section class="year-group"><h2>2021</h2>
-   <div><div data-publication-id="isr-2021" data-kind="conference" class="citation">
-    <h3><a href="https://doi.org/10.1109/ISR50024.2021.9419522" target="_blank" rel="noopener noreferrer" >Formation control for second-order multi-agent systems by impulsive protocol</a></h3>
-    <p class="authors"><a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer" ><strong>Yongrui Xiao</strong></a>, Z. Zhang, <a href="https://faculty.cqu.edu.cn/TiedongMa/en/index.htm" target="_blank" rel="noopener noreferrer" >T. Ma</a>.</p>
-    <p class="venue"><em>2021 IEEE International Conference on Intelligence and Safety for Robotics (ISR), 284–287.</em> <span class="resources"><a href="https://doi.org/10.1109/ISR50024.2021.9419522" target="_blank" rel="noopener noreferrer" >[Paper]</a></span></p>
-   </div></div>
- </section>
-    <footer><a href="#publications" data-up>↑ Back to top</a><a href="#experience">Experience →</a></footer>
-   </section>
-<section hidden class="chapter wrap" data-page="experience">
-    <div class="chapter-top"><div><h1><span class="sprite" data-sprite="case" aria-hidden="true"></span><span class="heading">Experience</span></h1>
-    </div><div class="vista"></div></div>
-    <div class="two-column experience">
-  <div><section><h2><span class="sprite" data-sprite="flask" aria-hidden="true"></span>Research experience</h2>
-  <ul class="timeline">
-    <li><span class="date">Oct 2026–present</span><h3><a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer" >Postdoctoral Researcher</a></h3><p><a href="https://www2.scut.edu.cn/ce_en/" target="_blank" rel="noopener noreferrer" >School of Chemistry and Chemical Engineering</a>, South China University of Technology</p></li>
-    <li><span class="date">2025</span><h3>Formulation Research Intern</h3><p>MedPharm</p></li>
-    <li><span class="date">2023</span><h3><a href="https://my.surrey.ac.uk/study/abroad/additional-funding-feps-pgrs" target="_blank" rel="noopener noreferrer" >Visiting Doctoral Researcher, University of Belgrade</a></h3></li>
-  </ul></section>
-  <section><h2><span class="sprite" data-sprite="sprout" aria-hidden="true"></span>Training</h2><ul class="timeline">
-    <li><span class="date">2024</span><h3><a href="https://www.imperial.ac.uk/process-systems-engineering/courses-and-seminars/summer-school/" target="_blank" rel="noopener noreferrer" >Summer School on Bayesian Optimisation</a></h3><p>Imperial College London</p></li>
-  </ul></section></div>
-  <section><h2><span class="sprite" data-sprite="book" aria-hidden="true"></span>Education</h2><ul class="timeline">
-   <li><span class="date">2022–2026</span><h3>PhD</h3><p>University of Surrey<br>Supervisors: <a href="https://www.surrey.ac.uk/people/tao-chen" target="_blank" rel="noopener noreferrer" >Tao Chen</a> and <a href="https://www.surrey.ac.uk/people/dimitrios-tsaoulidis" target="_blank" rel="noopener noreferrer" >Dimitrios Tsaoulidis</a></p></li><li><span class="date">2019–2022</span><h3>Master's degree, Control Science and Engineering</h3><p>Chongqing University</p></li><li><span class="date">2015–2019</span><h3>Bachelor's degree, Building Electrical and Intelligent Engineering</h3><p>Qingdao University of Technology</p></li>
-  </ul></section></div>
-    <footer><a href="#experience" data-up>↑ Back to top</a><a href="#academic-service">Academic Service →</a></footer>
-   </section>
-<section hidden class="chapter wrap" data-page="academic-service">
-    <div class="chapter-top"><div><h1><span class="sprite" data-sprite="lecture" aria-hidden="true"></span><span class="heading">Academic Service</span></h1>
-    </div><div class="vista"></div></div>
-    <section class="service-row"><div class="date">2027</div>
-   <div><h2>Invited Session Organizer</h2><p>Joint International Conference on Automation-Intelligence-Safety &amp; International Symposium on Autonomous Systems (ICAIS-ISAS 2027).</p></div>
-  </section><section class="service-row"><div class="date">2025</div>
-   <div><h2>Conference support</h2><p>ABCP 2025: Conference preparation, registration and reception, venue coordination, photography and guest liaison.</p></div>
-  </section>
-    <footer><a href="#academic-service" data-up>↑ Back to top</a><a href="#contact">Contact →</a></footer>
-   </section>
-<section hidden class="chapter wrap" data-page="contact">
-    <div class="chapter-top"><div><h1><span class="sprite" data-sprite="letter" aria-hidden="true"></span><span class="heading">Contact</span></h1>
-    </div><div class="vista"></div></div>
-    <div class="two-column address">
-  <section><h2>Yongrui Xiao <span lang="zh-CN">肖永睿</span></h2>
-  <p>Postdoctoral Researcher<br><a href="https://www2.scut.edu.cn/ce_en/" target="_blank" rel="noopener noreferrer" >School of Chemistry and Chemical Engineering</a><br>South China University of Technology</p>
-  <div class="directory emails"><a class="email" href="mailto:yongruixiao@scut.edu.cn" target="_blank" rel="noopener noreferrer" aria-label="Work email: yongruixiao@scut.edu.cn">
-      <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
-      <span>yongruixiao@scut.edu.cn</span>
-    </a><a class="email" href="mailto:iroayxiao@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Personal email: iroayxiao@gmail.com">
-      <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
-      <span>iroayxiao@gmail.com</span>
-    </a></div></section>
-  <section class="stationery"><h2><span class="sprite" data-sprite="book" aria-hidden="true"></span>Profiles & links</h2>
-  <div class="directory"><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=i1UuxzwAAAAJ" target="_blank" rel="noopener noreferrer">
-      <svg class="icon icon--scholar" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M390.9 298.5c0 0 0 .1 .1 .1c9.2 19.4 14.4 41.1 14.4 64C405.3 445.1 338.5 512 256 512s-149.3-66.9-149.3-149.3c0-22.9 5.2-44.6 14.4-64h0c1.7-3.6 3.6-7.2 5.6-10.7c4.4-7.6 9.4-14.7 15-21.3c27.4-32.6 68.5-53.3 114.4-53.3c33.6 0 64.6 11.1 89.6 29.9c9.1 6.9 17.4 14.7 24.8 23.5c5.6 6.6 10.6 13.8 15 21.3c2 3.4 3.8 7 5.5 10.5zm26.4-18.8c-30.1-58.4-91-98.4-161.3-98.4s-131.2 40-161.3 98.4L0 202.7 256 0 512 202.7l-94.7 77.1z"/></svg>
-      <span>Google Scholar</span>
-    </a><a href="https://orcid.org/0000-0001-5623-1009" target="_blank" rel="noopener noreferrer">
-      <svg class="icon icon--orcid" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M294.75 188.19h-45.92V342h47.47c67.62 0 83.12-51.34 83.12-76.91 0-41.64-26.54-76.9-84.67-76.9zM256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm-80.79 360.76h-29.84v-207.5h29.84zm-14.92-231.14a19.57 19.57 0 1 1 19.57-19.57 19.64 19.64 0 0 1-19.57 19.57zM300 369h-81V161.26h80.6c76.73 0 110.44 54.83 110.44 103.85C410 318.39 368.38 369 300 369z"/></svg>
-      <span>ORCID</span>
-    </a><a href="https://github.com/IroayX" target="_blank" rel="noopener noreferrer">
-      <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
-      <span>GitHub</span>
-    </a><a href="https://www.linkedin.com/in/yongrui-xiao-063958253/" target="_blank" rel="noopener noreferrer">
-      <svg class="icon icon--linkedin" aria-hidden="true" focusable="false" viewBox="0 0 448 512"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg>
-      <span>LinkedIn</span>
-    </a><a href="https://www.researchgate.net/profile/Yongrui-Xiao" target="_blank" rel="noopener noreferrer">
-      <svg class="icon icon--researchgate" aria-hidden="true" focusable="false" viewBox="0 0 448 512"><path d="M0 32v448h448V32H0zm262.2 334.4c-6.6 3-33.2 6-50-14.2-9.2-10.6-25.3-33.3-42.2-63.6-8.9 0-14.7 0-21.4-.6v46.4c0 23.5 6 21.2 25.8 23.9v8.1c-6.9-.3-23.1-.8-35.6-.8-13.1 0-26.1.6-33.6.8v-8.1c15.5-2.9 22-1.3 22-23.9V225c0-22.6-6.4-21-22-23.9V193c25.8 1 53.1-.6 70.9-.6 31.7 0 55.9 14.4 55.9 45.6 0 21.1-16.7 42.2-39.2 47.5 13.6 24.2 30 45.6 42.2 58.9 7.2 7.8 17.2 14.7 27.2 14.7v7.3zm22.9-135c-23.3 0-32.2-15.7-32.2-32.2V167c0-12.2 8.8-30.4 34-30.4s30.4 17.9 30.4 17.9l-10.7 7.2s-5.5-12.5-19.7-12.5c-7.9 0-19.7 7.3-19.7 19.7v26.8c0 13.4 6.6 23.3 17.9 23.3 14.1 0 21.5-10.9 21.5-26.8h-17.9v-10.7h30.4c0 20.5 4.7 49.9-34 49.9zm-116.5 44.7c-9.4 0-13.6-.3-20-.8v-69.7c6.4-.6 15-.6 22.5-.6 23.3 0 37.2 12.2 37.2 34.5 0 21.9-15 36.6-39.7 36.6z"/></svg>
-      <span>ResearchGate</span>
-    </a><a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer">
-      <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M243.4 2.6l-224 96c-14 6-21.8 21-18.7 35.8S16.8 160 32 160l0 8c0 13.3 10.7 24 24 24l400 0c13.3 0 24-10.7 24-24l0-8c15.2 0 28.3-10.7 31.3-25.6s-4.8-29.9-18.7-35.8l-224-96c-8-3.4-17.2-3.4-25.2 0zM128 224l-64 0 0 196.3c-.6 .3-1.2 .7-1.8 1.1l-48 32c-11.7 7.8-17 22.4-12.9 35.9S17.9 512 32 512l448 0c14.1 0 26.5-9.2 30.6-22.7s-1.1-28.1-12.9-35.9l-48-32c-.6-.4-1.2-.7-1.8-1.1L448 224l-64 0 0 192-40 0 0-192-64 0 0 192-48 0 0-192-64 0 0 192-40 0 0-192zM256 64a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg>
-      <span>SCUT profile</span>
-    </a><a href="https://openresearch.surrey.ac.uk/esploro/outputs/doctoral/Data-Driven-Optimisation-Framework-for-Accelerating-Skin/991146594602346" target="_blank" rel="noopener noreferrer" aria-label="PhD thesis record and abstract">
-      <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 384 512"><path d="M64 0C28.7 0 0 28.7 0 64L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-288-128 0c-17.7 0-32-14.3-32-32L224 0 64 0zM256 0l0 128 128 0L256 0zM112 256l160 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-160 0c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64l160 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-160 0c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64l160 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-160 0c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></svg>
-      <span>PhD thesis</span>
-    </a></div></section>
- </div>
-    <footer><a href="#contact" data-up>↑ Back to top</a><a href="#home">Home →</a></footer>
-   </section>
 </main>
 <script>// Sprites are drawn on a 16 px grid, not extracted from any game.
 const sprites={
@@ -734,54 +632,28 @@ function refresh(){
  clearTimeout(timer);
  timer=setTimeout(refresh,60000-Date.now()%60000);
 }
-function resetScene(){
- season.value=period.value='auto';
+
+function saveScene(){
+ try{sessionStorage.setItem(viewKey, JSON.stringify([season.value,period.value]));}catch{}
  refresh();
 }
-document.querySelector('#reset-scene').onclick=resetScene;
-[season,period].forEach(s=>s.addEventListener('change',refresh));
-['pageshow','focus'].forEach(ev=>window.addEventListener(ev,refresh));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
-resetScene();
-
-// One set of illustrations and one clock for every route, including direct links.
-const pages=new Map([...document.querySelectorAll('[data-page]')].map(el=>[el.dataset.page,el]));
-const lake=document.querySelector('.lake'), lab=document.querySelector('.lab');
-const menuLinks=[...document.querySelectorAll('#pages a')];
-function showPage(){
- const slug=pages.has(location.hash.slice(1))?location.hash.slice(1):'home';
- const current=pages.get(slug);
- for(const page of pages.values())page.hidden=page!==current;
- for(const a of menuLinks){
-   const active=a.hash==='#'+slug;
-   a.classList.toggle('active',active);
-   if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+function loadScene(){
+ try{preferred=JSON.parse(sessionStorage.getItem(viewKey))||[];}catch{}
+ for(const [i,el] of [season,period].entries()){
+   el.value=[...el.options].some(o=>o.value===preferred[i])?preferred[i]:'auto';
  }
- if(slug==='home'){
-   current.prepend(lake);
-   current.querySelector('.bio').before(lab);
- }else current.querySelector('.vista').append(lake,lab);
- const h=current.querySelector('h1');
- document.title=slug==='home'?'Yongrui Xiao 肖永睿':h.textContent.trim()+' · Yongrui Xiao';
- closeNav();
- picker.open=false;
- h.tabIndex=-1;
- h.focus({preventScroll:true});
- window.scrollTo(0,0);
+ refresh();
 }
-document.querySelectorAll('[data-up], #pages a, .mark').forEach(a=>a.addEventListener('click',e=>{
- if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
- if(a.hasAttribute('data-up')||a.hash===location.hash){
-   e.preventDefault();
-   showPage();
- }
-}));
-window.addEventListener('hashchange',showPage);
-showPage();
+document.querySelector('#reset-scene').onclick=()=>{
+ season.value=period.value='auto';
+ saveScene();
+};
+[season,period].forEach(s=>s.addEventListener('change',saveScene));
+window.addEventListener('pageshow',()=>{closeNav();picker.open=false;loadScene()});
+window.addEventListener('focus',refresh);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+loadScene();
 const filters=[...document.querySelectorAll('[data-filter]')];
-document.querySelector('.world footer [href="#publications"]').addEventListener('click',()=>{
-  document.querySelector('[data-filter="all"]').click();
-});
 for(const button of filters)button.onclick=()=>{
  for(const item of filters)item.setAttribute('aria-pressed',String(item===button));
  for(const group of document.querySelectorAll('.year-group')){

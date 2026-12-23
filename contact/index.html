@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en" data-period="day" data-season="summer">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Yongrui Xiao 肖永睿</title>
+<meta name="description" content="Contact Yongrui Xiao (肖永睿) at South China University of Technology. Email, Google Scholar, ORCID, GitHub, LinkedIn and ResearchGate profiles.">
+<link rel="canonical" href="https://iroayx.github.io/contact/">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "@id": "https://iroayx.github.io/contact/#page",
+  "name": "Contact · Yongrui Xiao 肖永睿",
+  "url": "https://iroayx.github.io/contact/",
+  "description": "Contact Yongrui Xiao (肖永睿) at South China University of Technology. Email, Google Scholar, ORCID, GitHub, LinkedIn and ResearchGate profiles.",
+  "inLanguage": "en",
+  "about": {
+    "@type": "Person",
+    "@id": "https://iroayx.github.io/#person",
+    "name": "Yongrui Xiao",
+    "alternateName": "肖永睿",
+    "url": "https://iroayx.github.io/"
+  }
+}</script>
+<script>// Calendar months follow the Northern Hemisphere campus, using the visitor's local date.
+function chooseScene(now, season = 'auto', period = 'auto') {
+  const names = ['winter', 'spring', 'summer', 'autumn'];
+  const localSeason = names[Math.floor(((now.getMonth() + 1) % 12) / 3)];
+  const hour = now.getHours();
+  return {
+    season: names.includes(season) ? season : localSeason,
+    period: ['day','night'].includes(period) ? period : (hour >= 6 && hour < 18 ? 'day' : 'night')
+  };
+}
+if (typeof module !== 'undefined' && module.exports) module.exports = {chooseScene};
+
+
+const legacyRoutes = new Map(Object.entries({"home": "/", "research": "/research/", "publications": "/publications/", "experience": "/experience/", "academic-service": "/academic-service/", "contact": "/contact/"}));
+function openLegacyRoute(){
+ const path=legacyRoutes.get(location.hash.slice(1));
+ if(path)location.replace(path+location.search);
+}
+openLegacyRoute();
+window.addEventListener('hashchange',openLegacyRoute);
+const viewKey='yx:campus';
+let preferred=[];
+try {
+ const saved=JSON.parse(sessionStorage.getItem(viewKey));
+ if(Array.isArray(saved))preferred=saved;
+}catch{}
+Object.assign(document.documentElement.dataset,chooseScene(new Date(),preferred[0],preferred[1]));
+</script>
+<style>:root {
+ --unit:4px;--pixel:1px;--paper:#fffaeb;--ink:#35291f;--title:#4c2b16;--soft:#704829;--link:#056666;
+ --rule:#d5bc91;--accent:#a84826;--lit:#ffdc86;--tab:#fff6d3;--well:#fff1cb;
+ --page:1080px;--gutter:48px;--portrait:144px;
+}
+[data-period=night]{color-scheme:dark;--paper:#1d1b32;--ink:#f3e8dd;--title:#ffda91;--soft:#c5b8d0;--link:#7bdadc;--rule:#4b4563;--accent:#ffa082;--tab:#352940;--lit:#48334c;--well:#2c2946;--page:1120px}
+*{box-sizing:border-box}
+body{background:var(--paper);font:16px/1.5 Arial,sans-serif;margin:0;color:var(--ink)}
+button{cursor:pointer;font:inherit;color:inherit;border:none;padding:0;background:transparent}
+[hidden]{display:none!important}
+a{color:var(--link);text-decoration:none;text-underline-offset:3px}
+a:hover,summary:hover{color:var(--accent);text-decoration:underline}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+p,h1,h2,h3,ul{margin:0}
+.wrap{width:min(var(--page),100% - var(--gutter)*2);margin-inline:auto}
+header{position:relative;z-index:2;border-bottom:1px solid var(--rule)}
+.bar,.mark,nav,nav a,h1,h2,.contacts a{display:flex;align-items:center}
+.bar{min-height:68px;justify-content:space-between;gap:20px}
+.mark{color:var(--title);font-weight:bold;font-size:19px;letter-spacing:-.5px;gap:8px;white-space:nowrap}
+.sprite{width:32px;height:32px;display:inline-flex;flex-shrink:0}
+.sprite svg{display:block}
+nav{gap:28px}
+nav a{color:var(--ink);position:relative;min-height:44px;font-size:15px;white-space:nowrap}
+nav a.active{font-weight:bold;color:var(--link)}
+nav a.active:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:3px;background:currentColor}
+#menu{display:none}
+[data-period=day] header{background:#ffdda1;border-top:4px solid #744026;border-bottom:4px solid #673720;box-shadow:inset 0 -4px #d98b44,inset 0 3px #fff1b7}
+[data-period=day] .bar{min-height:64px}
+[data-period=day] nav{gap:24px}
+[data-period=day] nav .active{background:#ffeec0;border:2px solid #783b20;box-shadow:0 3px #ae602d,inset 0 -2px #ecc070;min-height:36px;padding:0 16px;color:var(--title)}
+[data-period=day] nav .active:after{display:none}
+.scene{display:none;position:relative}
+.scene img{width:100%;display:none;height:auto}
+[data-period=day] .lake{display:block;height:max(228px,26.5vw);border-bottom:4px solid #693d24;overflow:hidden}
+.lake img{height:100%;object-fit:cover;object-position:50% 68%}
+[data-period=night] .lab{display:block;grid-area:view;align-self:center}
+[data-period=night] .lab{border:3px solid #100f23;box-shadow:0 0 0 2px #684057,0 5px #0d0e24}
+.profile {display:grid;grid-template-columns:var(--portrait) minmax(0,1fr) 37%;grid-template-areas:"photo id view" "photo bio view" "photo contacts contacts";column-gap:28px;align-items:center;row-gap:12px;padding-block:36px 32px}
+.portrait{grid-area:photo;align-self:start;outline:1px solid var(--rule);padding:4px;background:var(--tab);box-shadow:3px 4px var(--rule)}
+.portrait div{aspect-ratio:190/288;overflow:hidden;position:relative}
+.portrait img{display:block;position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+.identity{grid-area:id}
+.bio{grid-area:bio}
+h1{gap:16px;color:var(--title);line-height:1.22;flex-wrap:wrap}
+h1 .copy{font-size:40px;letter-spacing:-1.5px}
+h1 [lang]{font:normal 21px/1.3 "Microsoft YaHei",sans-serif;letter-spacing:1px;color:var(--soft)}
+.role{font-weight:600;font-size:18px;margin:12px 0 4px}
+.school{line-height:1.55}
+.bio{line-height:1.5;text-wrap:pretty}
+.contacts{grid-area:contacts;display:flex;gap:8px 20px;flex-wrap:wrap;align-items:center}
+.contacts a{gap:7px;font-size:15px;min-height:24px}
+.icon{width:16px;height:16px;fill:currentColor}
+.contacts a:hover .icon,.mark:hover .sprite{transform:translateY(-2px)}
+@media(min-width:961px) {
+ html:not([data-period=day]) .contacts{display:grid;grid-template-columns:repeat(4,max-content);gap:8px 32px;padding-top:4px}
+ html:not([data-period=day]) .contacts a:nth-child(2){grid-row:2}
+ html:not([data-period=day]) .contacts a:nth-child(4){grid-row:2;grid-column:3}
+ html:not([data-period=day]) .contacts a:nth-child(6){grid-row:2;grid-column:2}
+ html:not([data-period=day]) .contacts a:nth-child(8){grid-row:2;grid-column:4}
+ .identity{align-self:end}
+ .bio{align-self:start}
+}
+
+[data-period=day] .profile{grid-template-areas:"photo id contacts" "photo bio contacts";grid-template-rows:auto auto;grid-template-columns:var(--portrait) minmax(0,1fr) 368px;padding-block:32px;border-bottom:2px solid var(--rule);gap:8px 32px}
+[data-period=day] .portrait{background:#f7c77e;outline:3px solid #633924;box-shadow:0 6px #b16c36,0 8px #633924;padding:6px}
+[data-period=night] .portrait{outline:2px solid #81556a;box-shadow:4px 5px #0d0b1e}
+[data-period=day] .contacts{display:grid;grid-template-columns:1fr 1fr;border-left:2px dashed var(--rule);padding-left:32px;gap:8px 20px}
+[data-period=day] .contacts .email{grid-column:1/-1}
+[data-period=day] .contacts a:nth-child(3){margin-top:4px}
+[data-period=night] .profile{grid-template-columns:var(--portrait) 1fr 41%}
+.letters{display:block;height:32px;width:auto}
+h2 .letters{height:20px}
+html .copy{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.front{display:grid;grid-template-columns:37% 1fr;gap:48px;padding:28px 0 32px;border-block:1px solid var(--rule)}
+h2{font-size:26px;line-height:1.25;letter-spacing:-.75px;color:var(--title);gap:12px;margin-bottom:16px}
+.front ul{list-style:none;padding:0;display:grid;gap:8px}
+.interests li{position:relative;padding-left:20px}
+.interests li:before{content:"";position:absolute;left:3px;top:9px;width:6px;height:6px;background:var(--accent);box-shadow:2px 2px 0 var(--lit)}
+.news li{display:grid;grid-template-columns:100px 1fr;align-items:baseline;gap:12px}
+.news a,.resources a{font-weight:bold}
+time{font:600 15px/1.4 Consolas,monospace;color:var(--soft)}
+summary{color:var(--link);cursor:pointer;width:fit-content;font-size:14px;margin-top:12px}
+details[open] summary{margin-bottom:12px}
+[data-period=day] .front{border:0;gap:32px}
+[data-period=day] .interests{padding-top:16px}
+[data-period=day] .news{background:var(--well);outline:2px solid #774725;border:4px solid #d29655;box-shadow:inset 0 0 0 2px #ffdc91,0 4px #884926;position:relative;padding:12px 20px 16px}
+[data-period=day] .news:after{content:"";position:absolute;right:10px;top:10px;width:6px;height:6px;background:#95522b;border:2px solid #6e412a;box-shadow:2px 2px #ffda89}
+[data-period=night] .front{padding-inline:20px;background:var(--well);border-block:2px solid var(--rule)}
+.publications{padding-top:28px}
+[data-period=day] .publications{padding-top:12px}
+.publications h2{margin-bottom:4px;padding-bottom:12px;border-bottom:2px solid var(--rule)}
+article{display:grid;grid-template-columns:29% 1fr;gap:28px;align-items:center;padding-block:24px;border-bottom:1px dashed var(--rule)}
+.fig{display:grid;place-items:center;background:white;box-shadow:0 0 0 1px var(--rule);padding:8px;min-height:112px}
+.fig img{display:block;max-height:176px;max-width:100%;object-fit:contain}
+h3{font-size:20px;line-height:1.3;letter-spacing:-.3px;text-wrap:balance}
+.authors {margin:8px 0 4px}
+.authors a{color:inherit}
+.authors strong{color:var(--title);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.resources{margin-top:8px;font-size:15px;word-spacing:4px}
+.venue{color:var(--soft)}
+footer{display:flex;justify-content:space-between;padding:28px 0 40px}
+.scene i{width:2px;height:8px;position:absolute;left:34%;top:77%;background:#fffbc6;animation:glint 4.8s steps(1,end) calc(var(--i)*-1.6s) infinite;pointer-events:none}
+.scene i:after{content:"";position:absolute;top:3px;left:-3px;height:2px;width:8px;background:inherit}
+.scene i:nth-of-type(2){left:52%;top:86%}
+.scene i:nth-of-type(3){left:67%;top:79%}
+.scene i:nth-of-type(4){left:17%;top:85%}
+.scene i:nth-of-type(5){left:44%;top:73%}
+.scene i:nth-of-type(6){left:49%;top:91%}
+.lab i{top:16%!important}
+.lab i:nth-of-type(even){top:9%!important}
+@keyframes glint{0%,18%,100%{opacity:0}4%{opacity:.8;transform:scale(.5)}8%{opacity:1;transform:scale(1)}13%{opacity:.7;transform:scale(.5)}}
+@media(prefers-reduced-motion:reduce){.scene i{animation:none;display:none}}
+
+@media(max-width:1120px){
+ :root{--gutter:32px;--portrait:132px}
+ [data-period=day] .profile{grid-template-columns:136px 1fr 300px;column-gap:24px}
+ [data-period=day] .contacts{padding-left:16px;gap:8px 12px}
+ [data-period=night] .profile,.profile{grid-template-columns:136px 1fr 36%;column-gap:24px}
+ .letters{height:24px}
+ .contacts a{font-size:14px}
+ .front{gap:28px}
+ nav{gap:16px}
+}
+@media(max-width:960px){
+ :root{--gutter:24px}
+ [data-period=day] .profile{grid-template-areas:"photo id" "photo bio" "contacts contacts";grid-template-columns:124px 1fr;gap:16px 28px}
+ [data-period=day] .contacts{border:0;padding:8px 0 0;display:flex;gap:8px 16px}
+ [data-period=day] .contacts a:nth-child(3){margin-top:0}
+ .contacts{gap:8px 16px}
+ .profile,[data-period=night] .profile{grid-template-columns:116px 1fr 34%;grid-template-areas:"photo id view" "photo bio bio" "contacts contacts contacts";gap:12px 20px}
+ h1 .copy{font-size:32px}
+ .bar{min-height:60px}
+ #menu{display:grid;justify-content:center;align-content:center;gap:4px;height:44px;width:44px}
+ #menu b{height:2px;background:var(--title);width:24px}
+ nav{display:none;position:absolute;inset:100% 0 auto;background:var(--paper);box-shadow:0 4px var(--rule);padding:12px var(--gutter) 16px}
+ #menu[aria-expanded=true]+nav{display:block}
+ nav a.active{color:var(--link);background:var(--lit);padding-left:8px}
+ nav a.active:after{display:none}
+ .front{grid-template-columns:1fr;gap:24px}
+ [data-period=day] .interests{padding:0}
+ .interests li{padding-left:16px}
+ .interests li:before{left:0}
+ .news li{grid-template-columns:92px 1fr}
+ .publications h2{font-size:23px}
+}
+
+@media(max-width:740px){
+ :root{--gutter:20px}
+ .bar,[data-period=day] .bar{min-height:54px}
+ [data-period=day] .lake{height:clamp(136px,37vw,220px)}
+ .lake img{object-position:70% 58%}
+ .profile,[data-period=night] .profile,[data-period=day] .profile{padding:24px 0;grid-template-columns:88px minmax(0,1fr);grid-template-areas:"photo id" "bio bio" "view view" "contacts contacts";gap:16px}
+ [data-period=day] .profile{grid-template-areas:"photo id" "bio bio" "contacts contacts"}
+ .portrait{align-self:center;padding:3px}
+ .scene:not(.lake){max-width:440px;width:100%;justify-self:center}
+ h1{gap:6px 8px}
+ h1 .copy{font-size:26px;letter-spacing:-.8px}
+ h1 [lang]{font-size:16px}
+ .letters{height:clamp(17px,5.8vw,24px)}
+ h2 .letters{height:clamp(15px,4.8vw,20px)}
+ .role{font-size:15px;margin:8px 0 4px}
+ .school{font-size:14px;line-height:1.4}
+ .bio{font-size:15px}
+ html[data-period] .contacts{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+ .contacts .email{grid-column:1/-1}
+ .contacts a{min-height:28px}
+ .front{padding:24px 0}
+ .news li{display:block}
+ time{display:block;font-size:14px;margin-bottom:2px}
+ .news ul{gap:12px}
+ [data-period=day] .news{padding:12px}
+ [data-period=night] .front{padding:20px 16px}
+ h2{font-size:23px;gap:8px;margin-bottom:12px}
+ article{grid-template-columns:1fr;gap:16px;padding:20px 0}
+ .fig{min-width:0}
+ h3{font-size:18px}
+ footer{font-size:14px}
+}
+@media(max-width:365px){
+ :root{--gutter:16px}
+ html[data-period] .profile{grid-template-columns:72px minmax(0,1fr);gap:12px}
+ .letters{height:17px}
+ h2 .letters{height:15px}
+}
+/* The local scene selector */
+[data-season=spring] [data-weather=spring],[data-season=summer] [data-weather=summer],
+[data-season=autumn] [data-weather=autumn],[data-season=winter] [data-weather=winter]{display:block}
+[data-period=night] .sun,[data-period=day] .moon{display:none}
+#scenery{position:relative;--edge:#744426;--face:#fff0bd;--base:#bf783b}
+[data-period=night] #scenery{--edge:#88728d;--face:#332d49;--base:#0c0b21}
+#scene-toggle,#reset-scene{
+ background:var(--face);color:var(--title);border:2px solid var(--edge);
+ box-shadow:0 3px var(--base);display:flex;align-items:center;justify-content:center;
+ min-height:36px;margin:0;gap:8px;font-size:14px;font-weight:bold;text-decoration:none
+}
+#scene-toggle{list-style:none;width:116px}
+#scene-toggle::-webkit-details-marker{display:none}
+#scene-toggle svg{width:20px;height:20px}
+.arrow{border:5px solid transparent;border-top-color:currentColor;transform:translateY(3px)}
+#scenery[open] .arrow{transform:translateY(-2px) rotate(180deg)}
+#scene-toggle:hover,#reset-scene:hover{background:var(--lit)}
+#scene-panel{position:absolute;right:0;top:calc(100% + 14px);background:var(--paper);width:264px;
+ border:2px solid var(--edge);padding:14px 16px;box-shadow:0 4px var(--base),0 12px 22px #180d2533;font-size:14px}
+#scene-status{font-size:16px;color:var(--title);font-weight:bold;padding-bottom:8px;border-bottom:1px dashed var(--rule)}
+#scene-panel label{display:flex;align-items:center;justify-content:space-between;margin:12px 0}
+#scene-panel select{border:1px solid var(--rule);background:var(--well);font:inherit;font-size:16px;color:var(--ink);padding:6px;width:119px}
+#scene-panel p{font-size:12px;line-height:1.6;color:var(--soft)}
+#reset-scene{margin:12px 0 4px;width:100%;cursor:pointer}
+
+@media(max-width:1120px){
+ [data-period] nav{gap:15px}
+ .bar{gap:12px}
+}
+@media(max-width:960px){
+ #scenery{margin-left:auto;position:static}
+ #menu{order:3}
+ #scene-panel{right:var(--gutter);top:calc(100% + 4px)}
+}
+@media(max-width:460px){
+ .mark{font-size:16px;gap:4px}
+ .bar{gap:4px}
+ #scene-toggle{width:100px;gap:5px;font-size:13px}
+ #menu{width:36px}
+}
+@media(max-width:345px){
+ #scene-toggle{width:54px}
+ #scene-label{display:none}
+}
+
+/* Keep the lab interior dry. Only the view through the window moves. */
+.weather{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lab .weather{inset:5% 29% 47% 29%}
+.weather span{position:absolute;width:4px;height:4px;top:-4%;background:#ffdadd;
+ box-shadow:2px 2px #fa9fbd;animation:drift 12s steps(65) infinite}
+.lab .weather span{width:2px;height:2px;box-shadow:none}
+[data-season=autumn] .weather span{background:#ffb749;box-shadow:2px 2px #d96722}
+[data-season=winter] .weather span{background:white;box-shadow:none}
+[data-season=summer] .weather span{display:none}
+[data-season=summer] .lab .weather span{display:block;top:55%;background:#fff38a;animation-name:float}
+@keyframes drift{
+ 0%{top:-5%;opacity:0} 18%{opacity:.85;transform:translateX(12px)}
+ 55%{transform:translateX(-14px)} 75%{opacity:.9}
+ 100%{top:99%;opacity:0;transform:translateX(28px)}
+}
+@keyframes float{0%,100%{opacity:0}50%{opacity:1;transform:translate(14px,-26px)}}
+@media(prefers-reduced-motion:reduce){.weather{display:none}.weather span{animation:none}}
+
+/* Interior pages: same little world, with room for long titles and citations. */
+.chapter{--line:#764527;--edge:#ce8a43;--shade:#96542f;--face:#ffedbe;--soft-edge:#ffe5a3;--margin:30px}
+[data-period=night] .chapter{--line:#755973;--edge:#5c496a;--shade:#100d24;--face:#40334d;--soft-edge:#695579}
+.chapter-top,.two-column{display:grid;grid-template-columns:minmax(0,1fr) 46%;gap:5%;align-items:center}
+.chapter-top{padding-block:24px 28px;border-bottom:2px solid var(--rule)}
+.chapter-top .sprite,.chapter-top .sprite svg{width:48px;height:48px}
+.chapter h1{flex-wrap:nowrap;gap:14px}
+.chapter h1 .letters{height:auto;width:auto;max-height:33px;max-width:100%}
+.chapter .heading{min-width:0}
+.chapter h1 .heading svg{display:block}
+.chapter h1 .heading{display:flex}
+.chapter h1 .heading .letters{height:clamp(20px,2.5vw,32px);width:auto}
+.vista{width:100%;border:3px solid var(--line);box-shadow:0 3px var(--shade);background:var(--well);padding:3px}
+.vista .scene{width:100%;max-width:none;height:auto;aspect-ratio:3/1;overflow:hidden;border:0;box-shadow:none}
+.vista img{height:100%;width:100%;object-fit:cover;object-position:50% 57%}
+.vista .lab .weather{inset:0 24% 42% 24%}
+.vista .lab i{display:none}
+.chapter h2{font:bold 22px/1.3 Arial,sans-serif;letter-spacing:-.4px;margin:0 0 16px;gap:10px}
+.chapter h3{font-size:18px;letter-spacing:-.15px;color:var(--title);text-wrap:pretty}
+.chapter footer{border-top:1px dashed var(--rule);margin-top:12px}
+.chapter .two-column{align-items:start;padding-block:36px 24px}
+.chapter .interests{padding:0}
+.chapter .interests ul{list-style:none;padding:0}
+.chapter .interests li{margin:14px 0}
+.stationery{padding:20px 24px 24px;background:var(--well);border:3px solid var(--edge);
+ outline:2px solid var(--line);box-shadow:0 5px var(--shade),inset 0 0 0 2px var(--soft-edge)}
+.stationery p{margin:12px 0}
+.stationery>a{font-weight:bold}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
+.filters button{font-size:15px;line-height:1;padding:10px;border:2px solid transparent;color:var(--soft)}
+.filters b{margin-left:3px;font-family:Consolas,monospace}
+.filters button:hover{color:var(--accent);background:var(--well)}
+.filters [aria-pressed=true]{border-color:var(--line);box-shadow:0 3px var(--shade);color:var(--title);background:var(--face);font-weight:bold}
+.year-group,.service-row{display:grid;grid-template-columns:124px minmax(0,1fr);padding:26px 0;border-bottom:1px solid var(--rule)}
+.year-group:last-of-type,.service-row:last-of-type{border-bottom:0}
+.year-group h2,.service-row .date{font:bold 23px/1.2 Consolas,monospace;color:var(--accent);margin:0}
+.year-group h2{align-self:start}
+.citation:not([hidden])~.citation{margin-top:20px;padding-top:20px;border-top:1px dashed var(--rule)}
+.citation .authors{margin:5px 0 2px}
+.citation .authors strong{font-weight:bold}
+.citation .resources{white-space:nowrap;padding-left:4px}
+.citation .authors a:hover{color:var(--link)}
+.citation .contribution{font-size:14px;color:var(--soft)}
+.service-row h2{margin:0 0 7px}
+.service-row p{max-width:72ch;line-height:1.65}
+.timeline{list-style:none;padding:0;margin:0 0 0 15px}
+.timeline li{padding:0 0 24px 24px;position:relative}
+.timeline li:not(:last-child):before{content:"";position:absolute;left:-1px;top:9px;height:100%;border-left:2px dashed var(--rule)}
+.timeline li:after{content:"";position:absolute;left:-6px;top:5px;width:8px;height:8px;background:var(--lit);border:2px solid var(--line)}
+.timeline h3{margin:4px 0}
+.timeline .date{color:var(--accent);font:bold 15px/1.45 Consolas,monospace}
+.timeline p{line-height:1.6}
+.experience section+section{margin-top:12px}
+
+.directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 16px}
+.directory a{display:flex;align-items:center;gap:9px;min-height:30px}
+.directory .icon{flex:none;width:18px;height:18px}
+.directory a:hover .icon{transform:translateY(-2px)}
+.address h2 [lang]{font-weight:normal;font-size:18px;color:var(--soft)}
+.address p{line-height:1.8}
+.emails{grid-template-columns:1fr;margin-top:18px}
+@media(max-width:1020px){
+ .chapter-top,.chapter .two-column{grid-template-columns:minmax(0,1fr) 45%;gap:4%}
+ .chapter .stationery{padding:16px}
+ .filters button{padding:9px 6px;font-size:14px}
+ .filters{gap:4px}
+ .directory{font-size:15px;column-gap:6px}
+ .chapter .directory a{gap:6px}
+ .year-group,.service-row{grid-template-columns:90px minmax(0,1fr)}
+}
+@media(max-width:820px){
+ .chapter-top,.chapter .two-column{grid-template-columns:100%;gap:22px}
+ .chapter-top{padding-block:18px 20px}
+ .chapter-top h1 .sprite,.chapter-top h1 .sprite svg{width:32px;height:32px}
+ .chapter h1{gap:10px}
+ .chapter-top .vista{grid-row:1;width:100%;padding:0;border-width:2px}
+ .vista .scene{height:clamp(90px,31vw,170px);aspect-ratio:auto}
+ .chapter h1 .heading .letters{height:clamp(16px,5.7vw,26px)}
+ .chapter .two-column{padding:22px 0 16px}
+ .chapter h2{font-size:20px;margin-bottom:10px}
+ .filters{margin-top:14px}
+ .chapter h3{font-size:17px}
+ .experience section+section{margin-top:0}
+ .experience.two-column{gap:0}
+ .year-group,.service-row{grid-template-columns:100%;gap:8px;padding:20px 0 24px}
+ .year-group h2,.service-row .date{margin:0;font-size:20px}
+ .citation .resources{display:block;padding:0;margin-top:6px}
+ .directory{column-gap:12px}
+ .chapter .directory a{min-height:36px}
+ .chapter footer{font-size:14px}
+}
+@media(max-width:408px){
+ .directory:not(.emails){grid-template-columns:1fr;gap:4px}
+ .filters button{font-size:13px;padding-inline:5px}
+ .filters b{margin-left:0}
+ .chapter .filters{gap:2px}
+ .chapter h1 .heading .letters{height:5.1vw}
+}
+</style>
+<noscript><style>
+    #menu,#scenery,[data-filter]{display:none!important}
+    .bar{height:auto;flex-wrap:wrap}
+    #pages{display:flex;position:static;flex-wrap:wrap;gap:0 16px;padding:4px 0;box-shadow:none}
+    </style></noscript>
+</head>
+<body id="top">
+<header>
+<div class="wrap bar">
+<a href="/" class="mark"><span class="sprite" data-sprite="cat"></span>Yongrui Xiao</a>
+<button id="menu" aria-controls="pages" aria-expanded="false" aria-label="Menu"><b></b><b></b><b></b></button>
+<nav id="pages" aria-label="Main"><a href="/">Home</a>
+<a href="/research/">Research</a>
+<a href="/publications/">Publications</a>
+<a href="/experience/">Experience</a>
+<a href="/academic-service/">Academic Service</a>
+<a href="/contact/" class="active" aria-current="page">Contact</a></nav>
+<details id="scenery">
+<summary id="scene-toggle" aria-controls="scene-panel" title="Change the season and time of day">
+<svg class="sun" aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#995224" d="M7 0h2v3H7zM7 13h2v3H7zM0 7h3v2H0zM13 7h3v2h-3zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2zM6 4h4v1h1v1h1v4h-1v1h-1v1H6v-1H5v-1H4V6h1V5h1z"/><path fill="#ffb024" d="M6 5h4v1h1v4h-1v1H6v-1H5V6h1z"/><path fill="#ffef83" d="M6 6h3v1H7v2H6z"/></svg>
+<svg class="moon" aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#ffda91" d="M5 1h3v1H6v2H5v4h1v2h2v1h4v-1h2v2h-2v2H9v1H5v-1H3v-2H1V9H0V6h1V4h2V2h2zM12 1h1v2h2v1h-2v2h-1V4h-2V3h2z"/></svg>
+<span id="scene-label">Season</span><span class="arrow" aria-hidden="true"></span></summary>
+<div id="scene-panel">
+<div id="scene-status" aria-live="polite"></div>
+<label>Season<select id="season" autocomplete="off"><option value="auto">Auto</option><option value="spring">Spring</option><option value="summer">Summer</option><option value="autumn">Autumn</option><option value="winter">Winter</option></select></label>
+<label>Time of day<select id="period" autocomplete="off"><option value="auto">Auto</option><option value="day">Day</option><option value="night">Night</option></select></label>
+<p>Day: 06:00–18:00, local time.<br>Seasons follow the campus calendar.</p>
+<button id="reset-scene" type="button">Restore automatic view</button>
+</div>
+</details>
+</div>
+</header>
+<main>
+<section class="chapter wrap" data-page="contact">
+    <div class="chapter-top"><div><h1><span class="sprite" data-sprite="letter" aria-hidden="true"></span><span class="heading">Contact</span></h1>
+    </div><div class="vista"><div class="scene lake" aria-hidden="true"><img data-weather="spring" alt="" loading="lazy" src="/assets/spring-day.png"><img data-weather="summer" alt="" loading="lazy" src="/assets/summer-day.png"><img data-weather="autumn" alt="" loading="lazy" src="/assets/autumn-day.png"><img data-weather="winter" alt="" loading="lazy" src="/assets/winter-day.png"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><div class="weather"><span style="left:7%;animation-delay:-0s;animation-duration:10s"></span><span style="left:44%;animation-delay:-7.3s;animation-duration:13s"></span><span style="left:81%;animation-delay:-1.5999999999999996s;animation-duration:16s"></span><span style="left:24%;animation-delay:-8.899999999999999s;animation-duration:12s"></span><span style="left:61%;animation-delay:-3.1999999999999993s;animation-duration:15s"></span><span style="left:4%;animation-delay:-10.5s;animation-duration:11s"></span><span style="left:41%;animation-delay:-4.799999999999997s;animation-duration:14s"></span><span style="left:78%;animation-delay:-12.100000000000001s;animation-duration:10s"></span><span style="left:21%;animation-delay:-6.399999999999999s;animation-duration:13s"></span><span style="left:58%;animation-delay:-0.7000000000000028s;animation-duration:16s"></span><span style="left:1%;animation-delay:-8s;animation-duration:12s"></span><span style="left:38%;animation-delay:-2.299999999999997s;animation-duration:15s"></span><span style="left:75%;animation-delay:-9.599999999999994s;animation-duration:11s"></span><span style="left:18%;animation-delay:-3.8999999999999915s;animation-duration:14s"></span><span style="left:55%;animation-delay:-11.200000000000003s;animation-duration:10s"></span><span style="left:92%;animation-delay:-5.5s;animation-duration:13s"></span><span style="left:35%;animation-delay:-12.799999999999997s;animation-duration:16s"></span></div></div><div class="scene lab" aria-hidden="true"><img data-weather="spring" alt="" loading="lazy" src="/assets/spring-night.png"><img data-weather="summer" alt="" loading="lazy" src="/assets/summer-night.png"><img data-weather="autumn" alt="" loading="lazy" src="/assets/autumn-night.png"><img data-weather="winter" alt="" loading="lazy" src="/assets/winter-night.png"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><div class="weather"><span style="left:7%;animation-delay:-0s;animation-duration:10s"></span><span style="left:44%;animation-delay:-7.3s;animation-duration:13s"></span><span style="left:81%;animation-delay:-1.5999999999999996s;animation-duration:16s"></span><span style="left:24%;animation-delay:-8.899999999999999s;animation-duration:12s"></span><span style="left:61%;animation-delay:-3.1999999999999993s;animation-duration:15s"></span><span style="left:4%;animation-delay:-10.5s;animation-duration:11s"></span><span style="left:41%;animation-delay:-4.799999999999997s;animation-duration:14s"></span></div></div></div></div>
+    <div class="two-column address">
+  <section><h2>Yongrui Xiao <span lang="zh-CN">肖永睿</span></h2>
+  <p>Postdoctoral Researcher<br><a href="https://www2.scut.edu.cn/ce_en/" target="_blank" rel="noopener noreferrer" >School of Chemistry and Chemical Engineering</a><br>South China University of Technology</p>
+  <div class="directory emails"><a class="email" href="mailto:yongruixiao@scut.edu.cn" target="_blank" rel="noopener noreferrer" aria-label="Work email: yongruixiao@scut.edu.cn">
+      <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
+      <span>yongruixiao@scut.edu.cn</span>
+    </a><a class="email" href="mailto:iroayxiao@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Personal email: iroayxiao@gmail.com">
+      <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
+      <span>iroayxiao@gmail.com</span>
+    </a></div></section>
+  <section class="stationery"><h2><span class="sprite" data-sprite="book" aria-hidden="true"></span>Profiles & links</h2>
+  <div class="directory"><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=i1UuxzwAAAAJ" target="_blank" rel="noopener noreferrer">
+      <svg class="icon icon--scholar" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M390.9 298.5c0 0 0 .1 .1 .1c9.2 19.4 14.4 41.1 14.4 64C405.3 445.1 338.5 512 256 512s-149.3-66.9-149.3-149.3c0-22.9 5.2-44.6 14.4-64h0c1.7-3.6 3.6-7.2 5.6-10.7c4.4-7.6 9.4-14.7 15-21.3c27.4-32.6 68.5-53.3 114.4-53.3c33.6 0 64.6 11.1 89.6 29.9c9.1 6.9 17.4 14.7 24.8 23.5c5.6 6.6 10.6 13.8 15 21.3c2 3.4 3.8 7 5.5 10.5zm26.4-18.8c-30.1-58.4-91-98.4-161.3-98.4s-131.2 40-161.3 98.4L0 202.7 256 0 512 202.7l-94.7 77.1z"/></svg>
+      <span>Google Scholar</span>
+    </a><a href="https://orcid.org/0000-0001-5623-1009" target="_blank" rel="noopener noreferrer">
+      <svg class="icon icon--orcid" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M294.75 188.19h-45.92V342h47.47c67.62 0 83.12-51.34 83.12-76.91 0-41.64-26.54-76.9-84.67-76.9zM256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm-80.79 360.76h-29.84v-207.5h29.84zm-14.92-231.14a19.57 19.57 0 1 1 19.57-19.57 19.64 19.64 0 0 1-19.57 19.57zM300 369h-81V161.26h80.6c76.73 0 110.44 54.83 110.44 103.85C410 318.39 368.38 369 300 369z"/></svg>
+      <span>ORCID</span>
+    </a><a href="https://github.com/IroayX" target="_blank" rel="noopener noreferrer">
+      <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+      <span>GitHub</span>
+    </a><a href="https://www.linkedin.com/in/yongrui-xiao-063958253/" target="_blank" rel="noopener noreferrer">
+      <svg class="icon icon--linkedin" aria-hidden="true" focusable="false" viewBox="0 0 448 512"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg>
+      <span>LinkedIn</span>
+    </a><a href="https://www.researchgate.net/profile/Yongrui-Xiao" target="_blank" rel="noopener noreferrer">
+      <svg class="icon icon--researchgate" aria-hidden="true" focusable="false" viewBox="0 0 448 512"><path d="M0 32v448h448V32H0zm262.2 334.4c-6.6 3-33.2 6-50-14.2-9.2-10.6-25.3-33.3-42.2-63.6-8.9 0-14.7 0-21.4-.6v46.4c0 23.5 6 21.2 25.8 23.9v8.1c-6.9-.3-23.1-.8-35.6-.8-13.1 0-26.1.6-33.6.8v-8.1c15.5-2.9 22-1.3 22-23.9V225c0-22.6-6.4-21-22-23.9V193c25.8 1 53.1-.6 70.9-.6 31.7 0 55.9 14.4 55.9 45.6 0 21.1-16.7 42.2-39.2 47.5 13.6 24.2 30 45.6 42.2 58.9 7.2 7.8 17.2 14.7 27.2 14.7v7.3zm22.9-135c-23.3 0-32.2-15.7-32.2-32.2V167c0-12.2 8.8-30.4 34-30.4s30.4 17.9 30.4 17.9l-10.7 7.2s-5.5-12.5-19.7-12.5c-7.9 0-19.7 7.3-19.7 19.7v26.8c0 13.4 6.6 23.3 17.9 23.3 14.1 0 21.5-10.9 21.5-26.8h-17.9v-10.7h30.4c0 20.5 4.7 49.9-34 49.9zm-116.5 44.7c-9.4 0-13.6-.3-20-.8v-69.7c6.4-.6 15-.6 22.5-.6 23.3 0 37.2 12.2 37.2 34.5 0 21.9-15 36.6-39.7 36.6z"/></svg>
+      <span>ResearchGate</span>
+    </a><a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer">
+      <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M243.4 2.6l-224 96c-14 6-21.8 21-18.7 35.8S16.8 160 32 160l0 8c0 13.3 10.7 24 24 24l400 0c13.3 0 24-10.7 24-24l0-8c15.2 0 28.3-10.7 31.3-25.6s-4.8-29.9-18.7-35.8l-224-96c-8-3.4-17.2-3.4-25.2 0zM128 224l-64 0 0 196.3c-.6 .3-1.2 .7-1.8 1.1l-48 32c-11.7 7.8-17 22.4-12.9 35.9S17.9 512 32 512l448 0c14.1 0 26.5-9.2 30.6-22.7s-1.1-28.1-12.9-35.9l-48-32c-.6-.4-1.2-.7-1.8-1.1L448 224l-64 0 0 192-40 0 0-192-64 0 0 192-48 0 0-192-64 0 0 192-40 0 0-192zM256 64a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg>
+      <span>SCUT profile</span>
+    </a><a href="https://openresearch.surrey.ac.uk/esploro/outputs/doctoral/Data-Driven-Optimisation-Framework-for-Accelerating-Skin/991146594602346" target="_blank" rel="noopener noreferrer" aria-label="PhD thesis record and abstract">
+      <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 384 512"><path d="M64 0C28.7 0 0 28.7 0 64L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-288-128 0c-17.7 0-32-14.3-32-32L224 0 64 0zM256 0l0 128 128 0L256 0zM112 256l160 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-160 0c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64l160 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-160 0c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64l160 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-160 0c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></svg>
+      <span>PhD thesis</span>
+    </a></div></section>
+ </div>
+    <footer><a href="#top" data-up>↑ Back to top</a><a href="/">Home →</a></footer>
+   </section>
+</main>
+<script>// Sprites are drawn on a 16 px grid, not extracted from any game.
+const sprites={
+case:'.....oooooo.....|....oAobboAo....|....ooo..ooo....|.oooooooooooooo.|oAAaBbbbbbbBaAAo|oaaABbbbbbbBAaao|obbaBbbbbbbBabbo|obbbBooooooBbbbo|ooooooAAAAoooooo|obbbBoAwwAoBbbbo|obbbBooooooBbbbo|obbbBbbbbbbBbbbo|oBBBbBBBBBBbBBBo|.oooooooooooooo.',
+lecture:'......oooo......|.....oPPPPo.....|....oPgggggo....|....oPgggggo....|....oGgggggo....|..o..oGGGGo..o..|..o..oooooo..o..|..o..........o..|...o........o...|....oooooooo....|.......oo.......|.......oo.......|....oooooooo....|...oAAaaaAAao...|...oooooooooo...',
+sprout:'............ooo.|..........ooGgo.|.........oGGggo.|..ooo...oGGgggo.|..oGGo..oGgggo..|..oGGgooogggo...|...ogggoGooo....|....oooggo......|.......go.......|....ooogoooo....|...oAAAAAaaao...|...oooooooooo...|....oaabbBBo....|....oabbbbBo....|.....oooooo.....',
+cat:'..oo......oo..|..oao....oao..|..opaooooapo..|..oaaaaaaaao..|.oaaaaaaaAAAo.|.oAoaaAAaoAAo.|.oaoawwwaoAAo.|.oawwwoWWWwao.|.oawwWwWwwwao.|..oawwwwwwao..|..oooaAAaooo..|..owwoooowwo..|..ooo....ooo..',
+book:'.....ooooooo....|...oorrRRRRoo...|.oorrrrRRRrwo...|.orrrrwwrrooo...|.orrrrRRrrowo...|.orrrRRrrrowo...|.orrRRrrrrowo...|.orRRrrrrrowo...|.orrrrrrroowo...|.orrrrroowooo...|.orrroowwwo.....|.oooowwwwo......|.owwwwwoo.......|..ooooo.........',
+flask:'..........aa....|....ooooooAa....|....owwwwo......|....oowwoo..g...|.....owwo.......|.....owwo.......|....owwPwo......|....owwgPo......|...owGGgggo.....|..owGggPgggo....|..owgggggggo....|.owGgggPggggo...|.owgggggggggo...|..oooooooooo....'
+};
+sprites.letter='................|............oo..|..ooooooooooaao.|.owwwwwwwwoaAao.|.ooBwwwwwoaaaao.|.owobwwwoooaaoo.|.owwobwowBAoowo.|.owwwboobwwwwwo.|.owwwoWboowwwwo.|.owwoWWWWwowwwo.|.owoWWWWWWWowo..|.oowwwwwwwwwoo..|.ooooooooooooo..';
+const palette={o:'#522f2a',a:'#ef8840',A:'#ffbd46',p:'#ffb9a1',w:'#fff5d5',W:'#ffd597',B:'#c27946',b:'#db9154',R:'#a63d38',r:'#e3624b',P:'#cffcff',G:'#7adbc9',g:'#309d8c'};
+for(const holder of document.querySelectorAll('[data-sprite]')){
+const rows=sprites[holder.dataset.sprite].split('|');
+const paths=rows.map((row,y)=>[...row].map((c,x)=>palette[c]?'<path fill="'+palette[c]+'" d="M'+x+' '+(y+1)+'h1v1h-1z"/>':'').join('')).join('');
+holder.innerHTML='<svg viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges">'+paths+'</svg>';
+}
+// Small original lettering for headings. Real text stays underneath for selection and screen readers.
+const glyphs={
+A:'ehhvhhh',C:'fgggggf',E:'vgguggv',x:'00ha4ah',p:'00uhhugg',m:'00qrllh',v:'00hhha4',
+Y:'hhha444',X:'hha4ahh',R:'uhhukkj',I:'e44444e',S:'fgge11u',N:'hpppljh',P:'uhhuggg',
+a:'00e1fif',b:'gguhhhu',c:'00fgggf',d:'11fhhhF',e:'00ehvge',f:'348u888',g:'00fhhf1e',h:'gguhhhh',i:'40c444e',
+l:'c44444e',n:'00uhhhh',o:'00ehhhe',r:'00moggG',s:'00fge1u',t:'88u8886',u:'00hhhhf',w:'00hhlle',y:'00hhhf1e',
+' ':'0000000'
+};
+Object.assign(glyphs,{N:'hplljjh',R:'uhhukih',a:'00e1fhf',r:'00moggg',w:'00hhlla',c:'00fgggf',e:'00ehvgf'});
+for (const title of document.querySelectorAll('.heading')){
+ const value=title.textContent;
+ let d='',x=0;
+ for(const letter of value){
+ const bits=glyphs[letter];
+ if(!bits)throw new Error('Missing glyph '+letter);
+ const pad='ilI'.includes(letter)?1:0;
+ [...bits].forEach((row,y)=>{
+ for(let b=0;b<5;b++)if(parseInt(row,32)&(16>>b))d+='M'+(x+b-pad)+' '+y+'h1.15v1.15h-1.15z';
+ });
+ x+=letter===' '?3:6-pad*2-(letter==='r'||letter==='t'?1:0);
+ }
+ title.innerHTML='<span class="copy">'+value+'</span><svg aria-hidden="true" class="letters" viewBox="0 0 '+x+' 8.25" fill="currentColor"><path d="'+d+'"/></svg>';
+}
+const root=document.documentElement, menu=document.querySelector('#menu');
+const picker=document.querySelector('#scenery'), toggle=document.querySelector('#scene-toggle');
+const season=document.querySelector('#season'), period=document.querySelector('#period');
+const closeNav=()=>menu.setAttribute('aria-expanded','false');
+menu.onclick=()=>{
+ picker.open=false;
+ menu.setAttribute('aria-expanded',String(menu.getAttribute('aria-expanded')!=='true'));
+};
+picker.addEventListener('toggle',()=>{if(picker.open)closeNav()});
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ if(picker.open){picker.open=false;toggle.focus()}
+ if(menu.getAttribute('aria-expanded')==='true'){closeNav();menu.focus()}
+});
+document.addEventListener('click',e=>{
+ if(!picker.contains(e.target))picker.open=false;
+ if(!menu.contains(e.target))closeNav();
+});
+picker.addEventListener('focusout',e=>{if(e.relatedTarget&&!picker.contains(e.relatedTarget))picker.open=false});
+let timer;
+const capital=s=>s[0].toUpperCase()+s.slice(1);
+function refresh(){
+ const current=chooseScene(new Date(),season.value,period.value);
+ const changed=current.period!==root.dataset.period;
+ const anchor=changed&&scrollY>innerHeight*.65?document.elementFromPoint(innerWidth/2,innerHeight/2)?.closest('article,section,footer'):null;
+ const before=anchor?.getBoundingClientRect().top;
+ if(changed)root.dataset.period=current.period;
+ if(current.season!==root.dataset.season)root.dataset.season=current.season;
+ if(anchor)window.scrollBy(0,anchor.getBoundingClientRect().top-before);
+ const name=capital(current.season), mode=name+' · '+capital(current.period);
+ const status=document.querySelector('#scene-status');
+ if(status.textContent!==mode){
+   status.textContent=mode;
+   document.querySelector('#scene-label').textContent=name;
+   toggle.setAttribute('aria-label',mode+' — Change scene');
+ }
+ clearTimeout(timer);
+ timer=setTimeout(refresh,60000-Date.now()%60000);
+}
+
+function saveScene(){
+ try{sessionStorage.setItem(viewKey, JSON.stringify([season.value,period.value]));}catch{}
+ refresh();
+}
+function loadScene(){
+ try{preferred=JSON.parse(sessionStorage.getItem(viewKey))||[];}catch{}
+ for(const [i,el] of [season,period].entries()){
+   el.value=[...el.options].some(o=>o.value===preferred[i])?preferred[i]:'auto';
+ }
+ refresh();
+}
+document.querySelector('#reset-scene').onclick=()=>{
+ season.value=period.value='auto';
+ saveScene();
+};
+[season,period].forEach(s=>s.addEventListener('change',saveScene));
+window.addEventListener('pageshow',()=>{closeNav();picker.open=false;loadScene()});
+window.addEventListener('focus',refresh);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+loadScene();
+const filters=[...document.querySelectorAll('[data-filter]')];
+for(const button of filters)button.onclick=()=>{
+ for(const item of filters)item.setAttribute('aria-pressed',String(item===button));
+ for(const group of document.querySelectorAll('.year-group')){
+   for(const row of group.querySelectorAll('[data-kind]'))
+     row.hidden=button.dataset.filter!=='all'&&row.dataset.kind!==button.dataset.filter;
+   group.hidden=!group.querySelector('[data-kind]:not([hidden])');
+ }
+};
+</script>
+<!-- Font Awesome profile icons, preserved from the existing homepage.
+Font Awesome Free 6.7.2
+Copyright 2024 Fonticons, Inc. (https://fontawesome.com)
+
+The inline SVG paths in components/profile-links.html are unchanged from the
+official Font Awesome Free 6.7.2 distribution by @fontawesome.
+
+SVG/JS icons: Creative Commons Attribution 4.0 International (CC BY 4.0).
+License: https://creativecommons.org/licenses/by/4.0/
+Full upstream license and attribution terms:
+https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/LICENSE.txt
+https://fontawesome.com/license/free
+
+The component retains a Font Awesome credit and license link in its HTML source.
+No Font Awesome font files, JavaScript or CSS have been included. Font Awesome
+fonts are licensed under SIL OFL 1.1 and its non-font/non-icon code under MIT;
+those additional license categories do not change the SVG icons' CC BY 4.0 terms.
+
+Official source URLs (verified HTTP 200 on 2026-11-17):
+https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/svgs/solid/envelope.svg
+https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/svgs/brands/github.svg
+https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/svgs/brands/orcid.svg
+https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/svgs/brands/linkedin-in.svg
+https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/svgs/brands/researchgate.svg
+https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/svgs/solid/building-columns.svg
+https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/svgs/solid/file-lines.svg
+
+Google Scholar (added 2026-12-18):
+https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/svgs/brands/google-scholar.svg
+
+Brand icons are trademarks of their respective owners and are used here solely
+to identify the corresponding linked services. Their presence does not imply
+endorsement by those services, Font Awesome or Fonticons, Inc.
+
+-->
+</body>
+</html>
