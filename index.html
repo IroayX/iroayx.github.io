@@ -103,8 +103,14 @@ nav a.active:after{content:"";position:absolute;bottom:0;left:0;width:100%;heigh
 [data-period=day] nav .active:after{display:none}
 .scene{display:none;position:relative}
 .scene img{width:100%;display:none;height:auto}
-[data-period=day] .lake{display:block;height:max(228px,26.5vw);border-bottom:4px solid #693d24;overflow:hidden}
-.lake img{height:100%;object-fit:cover;object-position:50% 68%}
+[data-period=day] .lake{
+ display:block;overflow:hidden;margin:22px auto 0;width:min(var(--page),100% - var(--gutter)*2);
+ aspect-ratio:4;outline:3px solid #693d24;box-shadow:0 6px #b16c36,0 8px #633924
+}
+.landscape{position:relative;container-type:inline-size;aspect-ratio:2}
+.lake .landscape{position:absolute;left:70%;top:70%;transform:translate(-70%,-70%);width:max(100%,360px);aspect-ratio:3}
+@media(max-width:740px){.lake .landscape{top:63%;transform:translate(-70%,-63%)}}
+.landscape img{position:absolute;inset:0;height:100%}
 [data-period=night] .lab{display:block;grid-area:view;align-self:center}
 [data-period=night] .lab{border:3px solid #100f23;box-shadow:0 0 0 2px #684057,0 5px #0d0e24}
 .profile {display:grid;grid-template-columns:var(--portrait) minmax(0,1fr) 37%;grid-template-areas:"photo id view" "photo bio view" "photo contacts contacts";column-gap:28px;align-items:center;row-gap:12px;padding-block:36px 32px}
@@ -240,8 +246,7 @@ footer .next{margin:0 0 0 5px}
 @media(max-width:740px){
  :root{--gutter:20px}
  .bar,[data-period=day] .bar{min-height:54px}
- [data-period=day] .lake{height:clamp(136px,37vw,220px)}
- .lake img{object-position:70% 58%}
+ [data-period=day] .lake{height:clamp(112px,30vw,181px);width:100%;margin:0;outline:none;box-shadow:none;border-bottom:4px solid #693d24}
  .profile,[data-period=night] .profile,[data-period=day] .profile{padding:24px 0;grid-template-columns:88px minmax(0,1fr);grid-template-areas:"photo id" "bio bio" "view view" "contacts contacts";gap:16px}
  [data-period=day] .profile{grid-template-areas:"photo id" "bio bio" "contacts contacts"}
  .portrait{align-self:center;padding:3px}
@@ -456,7 +461,21 @@ footer .next{margin:0 0 0 5px}
 
 .brand{display:flex;align-items:center;gap:6px;position:relative;flex:none}
 .pet{display:grid;place-items:center;width:32px;height:40px}
-.purr:not(:empty){position:absolute;top:100%;left:0;z-index:6;color:var(--title);background:var(--well);border:2px solid var(--soft);padding:6px 10px;font:bold 14px monospace;white-space:nowrap;box-shadow:2px 3px var(--rule);pointer-events:none}
+.purr:empty{display:none}
+.voice{position:absolute;pointer-events:none;left:50%;bottom:100%;width:0;height:0}
+.purr{position:absolute;bottom:10px;left:0;transform:translateX(-50%);color:#452433;background:#fff6d6;
+ padding:5px 9px;font:bold 14px/1.2 Consolas,monospace;white-space:nowrap;pointer-events:none;
+ box-shadow:0 -2px #502823,0 2px #502823,-2px 0 #502823,2px 0 #502823,0 4px #34162750,inset 0 -2px #ffd189}
+.purr:after{content:"";position:absolute;top:100%;left:50%;width:12px;height:8px;margin-left:-6px;background:#502823;
+ clip-path:polygon(0 0,100% 0,100% 50%,75% 50%,75% 75%,58% 75%,58% 100%,42% 100%,42% 75%,25% 75%,25% 50%,0 50%)}
+.purr:before{content:"";position:absolute;top:calc(100% - 2px);left:50%;width:8px;height:6px;margin-left:-4px;background:#fff6d6;z-index:1;
+ clip-path:polygon(0 0,100% 0,100% 66%,67% 66%,67% 100%,33% 100%,33% 66%,0 66%)}
+.viewfinder .purr{font-size:12px;padding:3px 6px;bottom:7px}
+.viewfinder .kitty .voice{bottom:92%}
+.viewfinder .kitty{overflow:visible}
+.viewfinder .kitty.cheer:after{position:absolute;content:"";width:4px;height:4px;top:26%;left:0;box-shadow:-4px 0 #fa6170,4px 0 #fa6170,-4px 4px #fa6170,0 4px #fa6170,4px 4px #fa6170,0 8px #fa6170;animation:love 1s steps(7) forwards}
+@keyframes love{to{transform:translate(-10px,-15px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.viewfinder .kitty.cheer:after{display:none}}
 .bib{background:var(--paper);color:var(--ink);padding:20px;width:min(700px,94vw);border:3px solid var(--soft);box-shadow:0 6px var(--rule);max-height:88dvh}
 .bib::backdrop{background:#1618299c}
 .bib form,.bib>div{display:flex;align-items:center;gap:15px;flex-wrap:wrap;font-size:15px}
@@ -470,8 +489,20 @@ footer .next{margin:0 0 0 5px}
 .hotspot{position:absolute;z-index:1;min-width:26px;min-height:25px;border:0}
 .hotspot:hover,.hotspot:focus-visible{outline:2px dashed #fff8c9;outline-offset:-2px;box-shadow:0 0 0 1px #5d331f80}
 .kitty{transform:translate(-50%,-50%);width:9%;height:24%}
-.lake .kitty{left:83%;top:82%;width:5%;height:22%;min-width:36px;min-height:34px}
-.lab .kitty{left:71%;top:75%;width:20%;height:21%}
+.landscape .kitty{transform:translateX(-50%);min-width:44px;min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.lake .kitty{left:83.25%;bottom:11.15%;font-size:clamp(1.2px,.214cqw,2.35px);width:35em;height:29em}
+.lab .kitty{left:71.3%;bottom:15.5%;font-size:clamp(1.43px,.49cqw,2.4px);width:43em;height:27em}
+.landscape .kitty canvas{position:absolute;pointer-events:none;bottom:-12em;left:50%;transform:translateX(-50%);width:112em;height:64em;image-rendering:pixelated}
+.landscape .kitty:hover:not(:focus-visible){outline:none;box-shadow:none}
+.landscape .kitty:hover canvas{filter:brightness(1.07)}
+/* The scene remains intact without JS. Reuse the adjacent lake, dock and
+   desktop textures behind the sprite, registered to the uncropped artwork. */
+.underlay{position:absolute;pointer-events:none;background-repeat:no-repeat}
+.ripples{left:81%;top:71%;width:4.15%;height:14.1%;background-size:4347.83% 709.22%;background-position:80.86% 82.65%;
+ mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}
+.boards{left:81.1%;top:84.9%;width:5%;height:5%;background-size:4347.83% 2000%;background-position:80.86% 89.37%;
+ mask-image:linear-gradient(90deg,transparent,#000 10% 93%,transparent)}
+.desktop{left:61.2%;top:64.3%;width:20.7%;height:21.8%;background-size:920% 458.716%;background-position:55.85% 82.225%}
 [data-page=academic-service] .kitty{left:66%;top:91%;width:11%}
 [data-page=experience] .kitty{left:68%;top:81%}
 [data-page=contact] .kitty{left:53%;top:78%}
@@ -663,7 +694,7 @@ footer .next{margin:0 0 0 5px}
 </header>
 <main>
 <div class="world" data-page="home">
-<div class="scene lake" aria-hidden="true"><img data-weather="spring" alt="" loading="lazy" src="/assets/spring-day.png"><img data-weather="summer" alt="" loading="lazy" src="/assets/summer-day.png"><img data-weather="autumn" alt="" loading="lazy" src="/assets/autumn-day.png"><img data-weather="winter" alt="" loading="lazy" src="/assets/winter-day.png"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><div class="weather"><span style="left:7%;animation-delay:-0s;animation-duration:10s"></span><span style="left:44%;animation-delay:-7.3s;animation-duration:13s"></span><span style="left:81%;animation-delay:-1.5999999999999996s;animation-duration:16s"></span><span style="left:24%;animation-delay:-8.899999999999999s;animation-duration:12s"></span><span style="left:61%;animation-delay:-3.1999999999999993s;animation-duration:15s"></span><span style="left:4%;animation-delay:-10.5s;animation-duration:11s"></span><span style="left:41%;animation-delay:-4.799999999999997s;animation-duration:14s"></span><span style="left:78%;animation-delay:-12.100000000000001s;animation-duration:10s"></span><span style="left:21%;animation-delay:-6.399999999999999s;animation-duration:13s"></span><span style="left:58%;animation-delay:-0.7000000000000028s;animation-duration:16s"></span><span style="left:1%;animation-delay:-8s;animation-duration:12s"></span><span style="left:38%;animation-delay:-2.299999999999997s;animation-duration:15s"></span><span style="left:75%;animation-delay:-9.599999999999994s;animation-duration:11s"></span><span style="left:18%;animation-delay:-3.8999999999999915s;animation-duration:14s"></span><span style="left:55%;animation-delay:-11.200000000000003s;animation-duration:10s"></span><span style="left:92%;animation-delay:-5.5s;animation-duration:13s"></span><span style="left:35%;animation-delay:-12.799999999999997s;animation-duration:16s"></span></div></div>
+<div class="scene lake" aria-hidden="true"><div class="landscape"><img data-weather="spring" alt="" loading="lazy" src="/assets/spring-day.png"><img data-weather="summer" alt="" loading="lazy" src="/assets/summer-day.png"><img data-weather="autumn" alt="" loading="lazy" src="/assets/autumn-day.png"><img data-weather="winter" alt="" loading="lazy" src="/assets/winter-day.png"></div><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><div class="weather"><span style="left:7%;animation-delay:-0s;animation-duration:10s"></span><span style="left:44%;animation-delay:-7.3s;animation-duration:13s"></span><span style="left:81%;animation-delay:-1.5999999999999996s;animation-duration:16s"></span><span style="left:24%;animation-delay:-8.899999999999999s;animation-duration:12s"></span><span style="left:61%;animation-delay:-3.1999999999999993s;animation-duration:15s"></span><span style="left:4%;animation-delay:-10.5s;animation-duration:11s"></span><span style="left:41%;animation-delay:-4.799999999999997s;animation-duration:14s"></span><span style="left:78%;animation-delay:-12.100000000000001s;animation-duration:10s"></span><span style="left:21%;animation-delay:-6.399999999999999s;animation-duration:13s"></span><span style="left:58%;animation-delay:-0.7000000000000028s;animation-duration:16s"></span><span style="left:1%;animation-delay:-8s;animation-duration:12s"></span><span style="left:38%;animation-delay:-2.299999999999997s;animation-duration:15s"></span><span style="left:75%;animation-delay:-9.599999999999994s;animation-duration:11s"></span><span style="left:18%;animation-delay:-3.8999999999999915s;animation-duration:14s"></span><span style="left:55%;animation-delay:-11.200000000000003s;animation-duration:10s"></span><span style="left:92%;animation-delay:-5.5s;animation-duration:13s"></span><span style="left:35%;animation-delay:-12.799999999999997s;animation-duration:16s"></span></div></div>
 <div class="wrap">
 <section class="profile">
 <div class="portrait"><div><img src="/portrait.png" alt="Yongrui Xiao"></div></div>
@@ -671,7 +702,7 @@ footer .next{margin:0 0 0 5px}
 <p class="role">Postdoctoral Researcher</p>
 <p class="school"><a href="https://www2.scut.edu.cn/ce_en/" target="_blank" rel="noopener noreferrer" >School of Chemistry and Chemical Engineering</a><br>South China University of Technology</p>
 </div>
-<div class="scene lab" aria-hidden="true"><img data-weather="spring" alt="" loading="lazy" src="/assets/spring-night.png"><img data-weather="summer" alt="" loading="lazy" src="/assets/summer-night.png"><img data-weather="autumn" alt="" loading="lazy" src="/assets/autumn-night.png"><img data-weather="winter" alt="" loading="lazy" src="/assets/winter-night.png"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><div class="weather"><span style="left:7%;animation-delay:-0s;animation-duration:10s"></span><span style="left:44%;animation-delay:-7.3s;animation-duration:13s"></span><span style="left:81%;animation-delay:-1.5999999999999996s;animation-duration:16s"></span><span style="left:24%;animation-delay:-8.899999999999999s;animation-duration:12s"></span><span style="left:61%;animation-delay:-3.1999999999999993s;animation-duration:15s"></span><span style="left:4%;animation-delay:-10.5s;animation-duration:11s"></span><span style="left:41%;animation-delay:-4.799999999999997s;animation-duration:14s"></span></div></div>
+<div class="scene lab" aria-hidden="true"><div class="landscape"><img data-weather="spring" alt="" loading="lazy" src="/assets/spring-night.png"><img data-weather="summer" alt="" loading="lazy" src="/assets/summer-night.png"><img data-weather="autumn" alt="" loading="lazy" src="/assets/autumn-night.png"><img data-weather="winter" alt="" loading="lazy" src="/assets/winter-night.png"></div><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><div class="weather"><span style="left:7%;animation-delay:-0s;animation-duration:10s"></span><span style="left:44%;animation-delay:-7.3s;animation-duration:13s"></span><span style="left:81%;animation-delay:-1.5999999999999996s;animation-duration:16s"></span><span style="left:24%;animation-delay:-8.899999999999999s;animation-duration:12s"></span><span style="left:61%;animation-delay:-3.1999999999999993s;animation-duration:15s"></span><span style="left:4%;animation-delay:-10.5s;animation-duration:11s"></span><span style="left:41%;animation-delay:-4.799999999999997s;animation-duration:14s"></span></div></div>
 <p class="bio">I received my PhD from the <a href="https://www.surrey.ac.uk/" target="_blank" rel="noopener noreferrer" >University of Surrey</a> in 2026.</p>
 <div class="contacts"><a class="email" href="mailto:yongruixiao@scut.edu.cn" target="_blank" rel="noopener noreferrer" aria-label="Work email: yongruixiao@scut.edu.cn">
       <svg class="icon" data-badge="work-mail" aria-hidden="true" focusable="false" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#482e2a" d="M0 1h16v1h-16zM0 2h1v1h-1zM15 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM0 4h1v1h-1zM3 4h1v1h-1zM12 4h1v1h-1zM15 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM11 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM5 6h1v1h-1zM10 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM6 7h4v1h-4zM15 7h1v1h-1zM0 8h1v1h-1zM5 8h1v1h-1zM10 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM4 9h1v1h-1zM11 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM3 10h1v1h-1zM12 10h1v1h-1zM15 10h1v1h-1zM0 11h1v1h-1zM15 11h1v1h-1zM0 12h1v1h-1zM15 12h1v1h-1zM0 13h16v1h-16z"/><path fill="#fff8df" d="M1 2h14v1h-14zM3 3h10v1h-10zM4 4h8v1h-8zM5 5h6v1h-6zM6 6h4v1h-4zM4 10h1v1h-1zM11 10h1v1h-1z"/><path fill="#c07835" d="M1 3h1v1h-1zM14 3h1v1h-1zM2 4h1v1h-1zM13 4h1v1h-1zM3 5h1v1h-1zM12 5h1v1h-1zM4 6h1v1h-1zM11 6h1v1h-1zM5 7h1v1h-1zM10 7h1v1h-1zM4 8h1v1h-1zM11 8h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1z"/><path fill="#ffda83" d="M1 4h1v1h-1zM14 4h1v1h-1zM1 5h2v1h-2zM13 5h2v1h-2zM1 6h3v1h-3zM12 6h3v1h-3zM1 7h4v1h-4zM11 7h4v1h-4zM1 8h3v1h-3zM12 8h3v1h-3zM1 9h2v1h-2zM13 9h2v1h-2zM1 10h1v1h-1zM5 10h1v1h-1zM10 10h1v1h-1zM14 10h1v1h-1zM3 11h10v1h-10z"/><path fill="#973739" d="M6 8h4v1h-4zM5 9h2v1h-2zM9 9h2v1h-2zM6 10h4v1h-4z"/><path fill="#d7553e" d="M7 9h2v1h-2z"/><path fill="#f8b749" d="M2 11h1v1h-1zM13 11h1v1h-1zM1 12h14v1h-14z"/></svg>
@@ -842,6 +873,307 @@ footer .next{margin:0 0 0 5px}
 </section>
 <footer><a href="#top" data-up><svg class="mini up" aria-hidden="true" focusable="false" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M8 2h2v2h2v2h2v1h1v2h-1v1h-2v2h-2v2H8v-2h1v-2h2V9H1V7h10V6H9V4H8z"/></svg>Back to top</a><a href="/publications/">All publications<svg class="mini next" aria-hidden="true" focusable="false" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M8 2h2v2h2v2h2v1h1v2h-1v1h-2v2h-2v2H8v-2h1v-2h2V9H1V7h10V6H9V4H8z"/></svg></a></footer>
 </div>
+<script>// An original ginger tabby, painted on a 112 x 64 grid. Positions are relative
+// to the floor, so the paws, bubbles and particles share one coordinate space.
+function campusCat(button,byWater,motion,say){
+ const canvas=document.createElement('canvas');
+ canvas.width=112;canvas.height=64;canvas.setAttribute('aria-hidden','true');
+ let g=canvas.getContext('2d');
+ if(!g)return; // The existing illustration and simple pet response are still available.
+ g.imageSmoothingEnabled=false;
+ const tumble=document.createElement('canvas');
+ tumble.width=tumble.height=40;
+ const rolling=tumble.getContext('2d');
+ const scene=button.parentElement;
+ const backdrops=(byWater?['ripples','boards']:['desktop']).map(name=>{
+  const strip=document.createElement('span');
+  strip.className='underlay '+name;strip.setAttribute('aria-hidden','true');
+  scene.prepend(strip);return strip;
+ });
+ const poseAnchor=document.createElement('span');poseAnchor.className='voice';
+ button.append(canvas,poseAnchor);
+ function matchSeason(){
+  const art=scene.querySelector('[data-weather="'+root.dataset.season+'"]');
+  // Put the layers after the illustration, but only once that season is ready.
+  if(!art)return;
+  const apply=()=>{
+   if(root.dataset.season!==art.dataset.weather)return;
+   for(const panel of backdrops){
+    panel.style.backgroundImage='url("'+art.src+'")';
+    scene.insertBefore(panel,button);
+   }
+  };
+  if(art.complete&&art.naturalWidth)apply();
+  else art.addEventListener('load',apply,{once:true});
+ }
+ matchSeason();
+ new MutationObserver(matchSeason).observe(root,{attributes:true,attributeFilter:['data-season']});
+ const ink={o:'#542330',b:'#903920',r:'#d85a1d',t:'#f68422',a:'#ffae38',h:'#ffda71',c:'#ffe5ae',w:'#fff6d9',p:'#fa8680',k:'#331c2b',f:'#3bbae1',l:'#abf8ff',u:'#15466c',v:'#ff4764'};
+ const px=(key,x,y,w=1,h=1)=>{
+  g.fillStyle=ink[key]||key;
+  g.fillRect(Math.round(x),Math.round(y),w,h);
+ };
+ const stamp=(art,x,y)=>art.forEach((line,j)=>{
+  for(let i=0;i<line.length;i++)if(line[i]!=='.')px(line[i],x+i,y+j);
+ });
+ const face=[
+  '..oo...........oo..',
+  '..oao.........oao..',
+  '..ohhooooooooohro..',
+  '..ohpahaaaraatpro..',
+  '..ohpaaaraaaratro..',
+  '.ohhhaaararaaatrro.',
+  '.ohhaaaaaaaaatttro.',
+  'ohrtaaaaaaaaatttrbo',
+  'ohaaahaaaaahaaatrro',
+  'orttaaacccaaatrrrbo',
+  'ohaccwwwwwwwccattro',
+  '.ocwwwwwwwwwwwwcbo.',
+  '..ocwwwwwwwwwwcco..',
+  '....obcccccccbo....',
+  '......ooooooo......'
+ ];
+ const back=[
+  '..oo...........oo..',
+  '..oao.........oao..',
+  '..ohhoooooooooaro..',
+  '..ohaaaararaaaato..',
+  '..ohaaaararaaatro..',
+  '.ohhaaaararaatttro.',
+  '.ohraaaaataaattrro.',
+  '.ohhrtaaaaaattrtro.',
+  'ohhaaaaaaaatttrrrbo',
+  'ocrrtaaaaaatttttrbo',
+  '.ohhaaaaaattrrrrbo.',
+  '..octtttttttttrro..',
+  '...ocrrrrrrrrrbo...',
+  '.....ooooooooo.....'
+ ];
+ const sitting=[
+  '....ooooooo....',
+  '...occaattto...',
+  '...owwccattrro.',
+  '..ocwwwccattrbo',
+  '..ocwwwccaattbo',
+  '.oacwwwwcatrrbo',
+  '.oacwwwccaatrro',
+  'ohacwwwccbaatbo',
+  'ohtcaaccaocrroo',
+  'otrocbbcoacato.',
+  'orrocwaoowacro.',
+  '.obocwwoowwcoo.',
+  '..ooooobooooo..'
+ ];
+ const haunch=[
+  '....oooooo.....',
+  '...ohttattro...',
+  '...ohrrrrrro...',
+  '..ocaahhaatro..',
+  '..ohharrrttrbo.',
+  '..ohhraaaatrro.',
+  '.ochhhhaaaattro',
+  '.ohhaaaarrrrtoo',
+  '.ohhrrrraatttro',
+  'oohhaaaattttrro',
+  'ocahhaatrrrrrbo',
+  'ocaaatttttttrbo',
+  '.ocrrrrrrrbbbo.',
+  '..ooooooooooo..'
+ ];
+ const curl=[
+  '.....ooooooooo.......',
+  '...ooahrrahhrroo.....',
+  '..ohaarrtaartrrro....',
+  '.ohaaartaaaratttro...',
+  'ohaahaaaraaaaatrroo..',
+  'ohahhaaarrrtaaatrbo..',
+  'ohaaaraaaaaatratrrbo.',
+  'ohatarraaatttttrttbo.',
+  '.otraatttttttrrrrro..',
+  '..orrrrrrrrrrrrbbo...',
+  '....ooooooooooooo....'
+ ];
+ const paw=['.ooo.','ohhco','owwwo','.ooo.'];
+ const heart=['.vv.vv.','vpvvvpv','vvvvvvv','.vvvvv.','..vvv..','...v...'];
+ const star=['..h..','..w..','hwwwh','..w..','..h..'];
+ const fish=['....uuu....','...ullfu..u','..ulllffuufo','..ulklffffu','..ulllffuufo','...uuuuu..u'];
+ const zed=['wwww','..w.','.w..','wwww'];
+ const wave=[0,1,2,2,1,0,-1,-2,-2,-1];
+ function head(x,y,look,blink,t){
+  stamp(look==='away'?back:face,x-9,y-14);
+  if(t%37===7||t%37===8){
+   px('o',x-8,y-14,2);px('h',x-7,y-13);
+  }
+  if(look==='away')return;
+  const shift=look==='left'?-2:0;
+  for(const dx of [-4,4]){
+   const eye=x+dx+shift;
+   if(blink){
+    px('o',eye-1,y-6,3);
+    px('o',eye+Math.sign(dx)*2,y-7);
+   }else{
+    px('k',eye-1,y-8,2,3);px('w',eye-1,y-8);
+   }
+   px('p',eye-1,y-4,2);
+  }
+  px('b',x-1+shift,y-5,3);px('o',x+shift,y-4);
+  px('b',x-1+shift,y-3);px('b',x+1+shift,y-3);
+ }
+ function tail(x,y,len,sway,raise=0){
+  // A striped tail follows a short curved path, with the tip lagging the base.
+  const parts=[];
+  for(let i=0;i<=Math.abs(len);i++){
+   const q=i/Math.abs(len);
+   const a=x+i*Math.sign(len),b=y+Math.round(sway*q*q+Math.sin(q*3.14)*2-raise*q);
+   parts.push([a,b,i]);px('o',a-2,b-2,5,5);
+  }
+  for(const [a,b,i] of parts){
+   const stripe=i>=Math.abs(len)-2?'c':i%6<2?'r':'t';
+   px(stripe,a-1,b-1,3,3);px(stripe==='r'?'t':stripe==='c'?'w':'a',a,b-1,2);
+  }
+ }
+
+ function leg(x,y,endX,endY){
+  for(const outer of [true,false]){
+   for(let j=0;j<=12;j++){
+    const a=x+(endX-x)*j/12,b=y+(endY-y)*j/12;
+    if(outer)px('o',a-2,b-2,5,5);
+    else px(j>6?'h':'t',a-1,b-1,3,3);
+   }
+  }
+  stamp(paw,endX-2,endY-2);
+ }
+ const rest=byWater?
+  [['sit',31],['watch',20],['fish',39],['sit',26],['roll',23],['nap',58],['watch',16]]:
+  [['nap',73],['stretch',20],['watch',21],['nap',79]];
+ const tricks=byWater?['jump','wave','roll','catch']:['wave','jump','roll','stretch'];
+ const replies={jump:'Meow!',wave:'Hello!',roll:'Purr…',catch:'Got one!',stretch:'Mrrrp!'};
+ const sleep=()=>byWater?'sit':'nap';
+ let trick=0,action='',age=0,t=0,index=0;
+ function paint(){
+  const still=motion.matches,pose=still?sleep():action||rest[index][0];
+  const n=still?0:age;
+  const sway=still?0:wave[Math.floor(t/2)%10];
+  const breath=still?0:Number(t%22<10);
+  let hx=0,hy=-27;
+  button.dataset.pose=pose;
+  g.setTransform(1,0,0,1,56,52);
+  g.clearRect(-56,-52,112,64);
+  const shadow=(pose==='nap'||pose==='stretch')?18:11;
+  px('#29122366',-shadow,-2,shadow*2,3);
+  px('#29122333',-shadow+3,1,shadow*2-6);
+  if(pose==='nap'||pose==='stretch'){
+   const reach=pose==='stretch'?Math.round(Math.sin(n*Math.PI/20)*4):0;
+   hx=-9-reach;hy=-17-breath;
+   stamp(curl,-1,-14-breath);
+   px('t',0,-9,15,6);
+   if(reach)px('t',-14-reach,-9,16,7);
+   tail(15,-6,-15,sway,0);
+   head(hx,hy+15,'front',true,t);
+   stamp(paw,hx-5-reach,-5);stamp(paw,hx+1-reach,-5);
+   if(!still&&pose==='nap'){
+    for(let i=0;i<2;i++){
+     const f=(n+12*i)%24;
+     if(f<19)stamp(zed,hx+3+Math.floor(f/3),hy-6-f);
+    }
+   }
+  }else if(pose==='roll'){
+   // Tuck the paws, show the belly, roll over and sit back up.
+   const q=Math.min(1,n/19),angle=Math.round(q*16)*Math.PI/8;
+   const x=Math.round(5*Math.sin(q*Math.PI)),y=-13;
+   const display=g;
+   g=rolling;g.setTransform(1,0,0,1,20,20);g.clearRect(-20,-20,40,40);
+   tail(4,5,8,sway,3);
+   stamp(sitting,-7,-2);
+   head(0,1,'front',true,t);
+   stamp(paw,-9,0);stamp(paw,4,0);stamp(paw,-6,6);stamp(paw,1,6);
+   g=display;
+   g.save();g.translate(x,y);g.rotate(angle);
+   g.drawImage(tumble,-20,-20);
+   g.restore();
+   hx=x;hy=-28;
+  }else if(pose==='fish'||pose==='catch'){
+   const hit=pose==='catch',q=(hit?n*1.6:n);
+   const reach=Math.round(Math.max(0,1-Math.abs(q-18)/11)*8);
+   hx=-4-reach;hy=-25+Math.round(reach*.65);
+   if(hit&&n>11){hx=-3;hy=-26}
+   tail(5,-6,12,sway,reach);
+   stamp(haunch,-7,-14);
+   px('t',hx,-12,10,9);
+   leg(-5,-4,-9-2*reach,-3-Math.round(reach*1.55));
+   head(hx,hy+14,'left',false,t);
+   if(q>=4&&q<=27){
+    for(const i of [-1,1]){
+     const dx=-26+i*(4+(Math.floor(q)%7));
+     px('l',dx,-15,5);px('w',dx+1,-16,2);
+     px('l',dx+2,-18-(Math.floor(q)+i*4)%6,2,2);
+    }
+    const f=Math.min(1,(q-4)/21);
+    g.save();
+    g.translate(-29+Math.round(f*10),-16-Math.round(13*Math.sin(Math.PI*f)));
+    g.scale(-1,1);stamp(fish,-5,-4);g.restore();
+   }
+   if(hit&&n>=12)stamp(fish,-12,-14);
+  }else{
+   const backView=pose==='sit',jump=pose==='jump';
+   const lift=jump?Math.round(8*Math.sin(Math.min(1,n/11)*Math.PI)):0;
+   const x=backView?-1:0, y=-12-lift-breath;
+   hx=x;hy=y-14;
+   tail(4,-5-lift,12,sway+(backView?0:-3));
+   stamp(backView?haunch:sitting,-7,-13-lift);
+   head(x,y,backView?'away':'front',t%26===12||pose==='wave',t);
+   if(jump||pose==='wave'){
+    leg(-4,-8-lift,-9,-10-lift);
+    leg(4,-8-lift,10,(jump?-10:-13+sway)-lift);
+   }
+  }
+  if(action&&!still){
+   for(const sign of [-1,1]){
+    const x=sign*(14+Math.floor(n/3));
+    const y=-17-Math.floor(n*.95)+(sign+1)*3;
+    if(n<17)stamp(sign===-1?heart:star,x-2,y-3);
+    if(n>3&&n<13)stamp(star,x+sign*6-1,y+7);
+   }
+  }
+  // The tail of the balloon follows the ears, including the little leap.
+  poseAnchor.style.left='calc(50% + '+hx+'em)';
+  poseAnchor.style.bottom=(-hy)+'em';
+ }
+
+ let visible=false,timer=0;
+ function tick(){
+  t++;age++;
+  if(action){
+   if(age>=22){
+    action='';age=0;
+    index=byWater?1:0;
+   }
+  }else if(age>=rest[index][1]){
+   index=(index+1)%rest.length;age=0;
+  }
+  paint();
+ }
+ function sync(){
+  clearInterval(timer);
+  if(!motion.matches&&visible&&!document.hidden)timer=setInterval(tick,100);
+  paint();
+ }
+ if('IntersectionObserver' in window){
+  new IntersectionObserver(entries=>{
+   visible=entries[entries.length-1].isIntersecting;sync();
+  }).observe(button);
+ }else visible=true;
+ document.addEventListener('visibilitychange',sync);
+ motion.addEventListener('change',()=>{
+  action='';age=index=t=0;sync();
+ });
+ button.onclick=()=>{
+  action=tricks[trick++%tricks.length];age=0;
+  sync();say(button,replies[action]);
+ };
+ sync();
+}
+</script>
 </div>
 </main>
 <script>// Sprites are drawn on a 16 px grid, not extracted from any game.
@@ -996,37 +1328,44 @@ for(const button of filters)button.onclick=()=>{
  }
  const pet=$('.pet'), bubble=$('.purr');
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
- const phrases=['Mrrp!','Purr…','Meow!','Time for a nap.','Another experiment?'];
- let hide;
- function pat(){
-  const last=phrases.indexOf(bubble.textContent);
-  bubble.textContent=phrases[(last+1+Math.floor(Math.random()*(phrases.length-1)))%phrases.length];
-  if(!motion.matches)pet.animate([{transform:'translateY(0)'},{transform:'translateY(-5px) rotate(-9deg)'},{transform:'translateY(0)'}],{duration:350,easing:'steps(5)'});
-  clearTimeout(hide);hide=setTimeout(()=>bubble.textContent='',2200);
+ let hide,last='';
+ function hush(){
+  clearTimeout(hide);bubble.textContent='';
  }
- pet.onclick=pat;
- document.addEventListener('keydown',e=>{if(e.key==='Escape')bubble.textContent=''});
+ function say(button,phrase){
+  hush();
+  let voice=button.querySelector('.voice');
+  if(!voice){
+   voice=document.createElement('span');voice.className='voice';button.append(voice);
+  }
+  voice.append(bubble);
+  bubble.textContent=phrase;
+  hide=setTimeout(hush,2200);
+ }
+ function pat(e){
+  const kitty=e.currentTarget;
+  const options=['Purr…','Mrrp!','Meow!','Hi!'].filter(s=>s!==last);
+  last=options[Math.floor(Math.random()*options.length)];
+  say(kitty,last);
+  kitty.classList.remove('cheer');void kitty.offsetWidth;kitty.classList.add('cheer');
+ }
+ pet.onclick=()=>{
+  const kitty=[...document.querySelectorAll('.kitty')].find(el=>el.getClientRects().length);
+  if(kitty)kitty.click();
+  if(!motion.matches)pet.animate([{transform:'translateY(-4px) rotate(-10deg)'},{transform:'none'}],{duration:330,easing:'steps(5)'});
+ };
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')hush()});
+ new MutationObserver(hush).observe(root,{attributes:true,attributeFilter:['data-period','data-season']});
  const hot=(parent,cls,label,action)=>{
   const b=document.createElement('button');
   b.className='hotspot '+cls;b.type='button';b.title=label;b.setAttribute('aria-label',label);
   b.onclick=action;parent.append(b);return b;
  };
- for(const scene of document.querySelectorAll('.scene.lake,.scene.lab')){
+ for(const scene of document.querySelectorAll('.scene')){
   scene.removeAttribute('aria-hidden');
-  const cat=hot(scene,'kitty','Pet the campus cat',pat);
-  if(!scene.classList.contains('lake'))continue;
-  // Match the dock even when the 3:1 landscape is cropped by object-fit: cover.
-  const position=()=>{
-   const w=scene.clientWidth,h=scene.clientHeight;
-   if(!w||!h)return;
-   const width=Math.max(w,h*3),height=width/3;
-   const [x,y]=getComputedStyle(scene.querySelector('img')).objectPosition.split(' ').map(v=>parseFloat(v)/100);
-   cat.style.left=(width*.831+(w-width)*x)+'px';
-   cat.style.top=(height*.806+(h-height)*y)+'px';
-  };
-  position();
-  if('ResizeObserver' in window)new ResizeObserver(position).observe(scene);
-  else window.addEventListener('resize',position);
+  const cat=hot(scene.querySelector('.landscape'),'kitty','Pet the campus cat',pat);
+  cat.removeAttribute('title');
+  campusCat(cat,scene.classList.contains('lake'),motion,say);
  }
  const train=$('.railway button');
  function journey(){
@@ -1047,7 +1386,7 @@ for(const button of filters)button.onclick=()=>{
  for(const frame of document.querySelectorAll('.viewfinder')){
   const slug=frame.querySelector('img').dataset.campus;
   frame.parentElement.removeAttribute('aria-hidden');
-  hot(frame,'kitty','Pet the campus cat',pat);
+  hot(frame,'kitty','Pet the campus cat',pat).removeAttribute('title');
   if(slug==='experience')hot(frame,'whistle','Run the campus train',()=>{
    train.scrollIntoView({block:'nearest'});journey();
   });
