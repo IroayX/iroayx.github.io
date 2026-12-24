@@ -927,8 +927,10 @@ function campusCat(button,byWater,motion,say){
   g.fillStyle=ink[key]||key;
   g.fillRect(Math.round(x),Math.round(y),w,h);
  };
- const stamp=(art,x,y)=>art.forEach((line,j)=>{
-  for(let i=0;i<line.length;i++)if(line[i]!=='.')px(line[i],x+i,y+j);
+ // Stretch the shoulder row on inhalation; the paws stay on the ground.
+ const stamp=(art,x,y,rise=0)=>art.forEach((line,j)=>{
+  const top=y+j-(j<=3?rise:0),height=j===3?1+rise:1;
+  for(let i=0;i<line.length;i++)if(line[i]!=='.')px(line[i],x+i,top,1,height);
  });
  const face=[
   '..oo...........oo..',
@@ -1057,9 +1059,12 @@ function campusCat(button,byWater,motion,say){
   }
   stamp(paw,endX-2,endY-2);
  }
+ // Rest durations are in seconds. Short choreographed actions keep their frame counts.
+ const frameMs=90;
+ const hold=(pose,seconds)=>[pose,Math.round(seconds*1000/frameMs)];
  const rest=byWater?
-  [['watch',9],['jump',12],['sit',13],['fish',30],['roll',21],['nap',39],['wave',17],['sit',21],['fish',32]]:
-  [['nap',16],['stretch',20],['watch',12],['wave',17],['nap',35],['roll',22],['nap',48]];
+  [hold('sit',18),['fish',30],hold('watch',15),hold('nap',26),['roll',21],hold('watch',17)]:
+  [hold('nap',40),['stretch',20],hold('watch',18)];
  const tricks=byWater?['jump','wave','roll','catch']:['wave','jump','roll','stretch'];
  const replies={jump:'Meow!',wave:'Hello!',roll:'Purr…',catch:'Got one!',stretch:'Mrrrp!'};
  const sleep=()=>byWater?'sit':'nap';
@@ -1068,12 +1073,12 @@ function campusCat(button,byWater,motion,say){
   const still=motion.matches,pose=still?sleep():action||rest[index][0];
   const n=still?0:age;
   const sway=still?0:wave[Math.floor(t/2)%10]*2;
-  const breath=still?0:1+Math.round(Math.sin(t*.53));
+  const breath=still?0:1+Math.round(Math.sin(t*.28));
   let hx=0,hy=-27;
   button.dataset.pose=pose;
   g.setTransform(1,0,0,1,56,52);
   g.clearRect(-56,-52,112,64);
-  const shift=still?0:pose==='watch'?Math.round(Math.sin(n*.5)*3):pose==='fish'?-3:0;
+  const shift=pose==='fish'?-3:0;
   g.translate(shift,0);
   const shadow=(pose==='nap'||pose==='stretch')?18:11;
   px('#29122366',-shadow,-2,shadow*2,3);
@@ -1081,9 +1086,10 @@ function campusCat(button,byWater,motion,say){
   if(pose==='nap'||pose==='stretch'){
    const reach=pose==='stretch'?Math.round(Math.sin(n*Math.PI/20)*4):0;
    hx=-9-reach;hy=-17-breath;
-   stamp(curl,-1,-14-breath);
-   px('t',0,-9,15,6);
-   if(reach)px('t',-14-reach,-9,16,7);
+   // The chest spans from the moving chin to the fixed rump, even at full stretch.
+   px('o',hx,-11-breath,14+reach,10+breath);
+   px('t',hx,-10-breath,14+reach,8+breath);
+   stamp(curl,-1,-14,breath);
    tail(15,-6,-15,sway,0);
    head(hx,hy+15,'front',true,t);
    stamp(paw,hx-5-reach,-5);stamp(paw,hx+1-reach,-5);
@@ -1112,31 +1118,35 @@ function campusCat(button,byWater,motion,say){
    const hit=pose==='catch',q=(hit?n*1.6:n);
    const reach=Math.round(Math.max(0,1-Math.abs(q-18)/11)*8);
    hx=-4-reach;hy=-25+Math.round(reach*.65);
-   if(hit&&n>11){hx=-3;hy=-26}
    tail(5,-6,12,sway,reach);
    stamp(haunch,-7,-14);
    px('t',hx,-12,10,9);
    leg(-5,-4,-9-2*reach,-3-Math.round(reach*1.55));
    head(hx,hy+14,'left',false,t);
-   if(q>=4&&q<=27){
+   if(q>=4&&(hit?n<12:q<=27)){
     for(const i of [-1,1]){
      const dx=-26+i*(4+(Math.floor(q)%7));
      px('l',dx,-15,5);px('w',dx+1,-16,2);
      px('l',dx+2,-18-(Math.floor(q)+i*4)%6,2,2);
     }
-    const f=Math.min(1,(q-4)/21);
+   }
+   if(q>=4&&(hit||q<=27)){
+    // One fish travels to the mouth, then follows the head as the paw retracts.
+    const f=Math.min(1,(q-4)/(hit?12*1.6-4:21));
+    const targetX=hit?hx-4:-19,targetY=hit?hy+15:-16;
     g.save();
-    g.translate(-29+Math.round(f*10),-16-Math.round(13*Math.sin(Math.PI*f)));
+    g.translate(-29+Math.round(f*(targetX+29)),-16+Math.round(f*(targetY+16)-13*Math.sin(Math.PI*f)));
     g.scale(-1,1);stamp(fish,-5,-4);g.restore();
    }
-   if(hit&&n>=12)stamp(fish,-12,-14);
   }else{
    const backView=pose==='sit',jump=pose==='jump';
    const lift=jump?Math.round(10*Math.sin(Math.min(1,n/11)*Math.PI)):0;
-   const x=backView?-1:0, y=-12-lift-breath;
+   const shoulder=-13-lift-breath;
+   // The back of the head is one row shorter. Overlap both views by three rows.
+   const x=backView?-1:0, y=shoulder+(backView?3:2);
    hx=x;hy=y-14;
    tail(4,-5-lift,12,sway+(backView?0:-3));
-   stamp(backView?haunch:sitting,-7,-13-lift);
+   stamp(backView?haunch:sitting,-7,-13-lift,breath);
    head(x,y,backView?'away':'front',t%26===12||pose==='wave',t);
    if(jump||pose==='wave'){
     leg(-4,-8-lift,-9,-10-lift);
@@ -1161,14 +1171,14 @@ function campusCat(button,byWater,motion,say){
   if(action){
    if(age>=22){
     action='';age=0;
-    index=byWater?1:0;
+    index=0;
    }
   }else if(age>=rest[index][1]){
    index=(index+1)%rest.length;age=0;
   }
   paint();
  }
- const sync=sceneTicker(button,motion,tick,90);
+ const sync=sceneTicker(button,motion,tick,frameMs);
  motion.addEventListener('change',()=>{
   action='';age=index=t=0;paint();
  });
