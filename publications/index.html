@@ -983,7 +983,7 @@ footer .next{margin:0 0 0 5px}
 .scope path:last-child{animation:sampling 6s steps(36) infinite;stroke-dasharray:100}
 @keyframes sampling{0%{stroke-dashoffset:100}65%,100%{stroke-dashoffset:0}}
 .try-lab{left:40%;top:53%;width:24%;height:41%}
-.whistle{left:13%;top:42%;width:24%;height:46%}
+.whistle{left:max(44px,13%);top:42%;right:63%;height:46%}
 .railway{position:relative;overflow:hidden;margin:12px 0 0;height:68px;border-bottom:3px solid var(--line);background:repeating-linear-gradient(90deg,var(--edge) 0 9px,transparent 9px 16px) bottom/100% 5px no-repeat}
 .railway button{width:190px;position:absolute;bottom:-4px;left:62%;transform:translateX(-50%)}
 .railway img{display:block;width:100%}
@@ -1003,70 +1003,171 @@ footer .next{margin:0 0 0 5px}
 [data-motion=paused] .book-turn.turn:before{animation:none}
 [data-motion=paused] .sent [data-envelope]{opacity:1}
 [data-motion=paused] .railway .journey{left:45%}
-.motion-toggle{position:absolute;bottom:9px;left:10px;display:flex;gap:7px;align-items:center;justify-content:center;
- background:#242037de;color:#fff5ce;border:2px solid #ffedaf;box-shadow:0 2px #432b27;z-index:1;
- height:31px;min-width:32px;font:700 14px/1 monospace;touch-action:manipulation}
-.motion-toggle[aria-pressed=false]{background:#fff1c7;border-color:#68341f;color:#49211b;padding:0 9px;box-shadow:0 2px #97532c}
-.motion-toggle:hover,.motion-toggle:focus-visible{background:#7b341f;color:white}
-.motion-toggle b{display:block;width:10px;height:12px;border-inline:3px solid}
-.motion-toggle[aria-pressed=false] b{width:0;height:0;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:currentColor}
-.motion-toggle span:empty{display:none}
-.motion-toggle:after{content:'';position:absolute;inset:-6px}
+/* The 18px glyph sits inside a full touch target; the accessible name follows playback. */
+.motion-toggle{position:absolute;bottom:0;left:0;width:44px;height:44px;z-index:1;
+ display:grid;place-items:end start;padding:8px;touch-action:manipulation}
+.motion-toggle span{display:none}
+.motion-toggle b{display:grid;place-items:center;width:18px;height:18px;background:#131525a8;color:#fff9df;opacity:.78}
+.motion-toggle b:before{content:'';box-sizing:border-box;width:8px;height:10px;border-inline:2px solid}
+.motion-toggle[aria-pressed=false] b:before{width:0;height:0;border:solid transparent;border-width:5px 0 5px 8px;border-left-color:currentColor}
+@media(hover:hover){.motion-toggle:hover b{opacity:1;background:#161427}}
+.motion-toggle:focus-visible{outline-offset:-4px;outline-color:#fff9df}
+.motion-toggle:focus-visible b,.motion-toggle:active b{opacity:1;background:#161427}
+@media print{.motion-toggle{display:none}}
 .landscape .waterfront{position:absolute;pointer-events:none;top:0;left:0;width:100%;height:100%;image-rendering:pixelated}
-.viewfinder .motion-toggle{bottom:5px;left:5px;height:26px;min-width:28px;font-size:12px}
-@media(max-width:740px){.motion-toggle{bottom:6px;left:7px}}
 @media(max-width:460px){.brand{gap:4px}.holiday{transform:scale(.78);transform-origin:top left}}
 
 .route-links,.shortcuts{display:flex;gap:6px 22px;flex-wrap:wrap;padding-top:14px;font-size:15px;font-weight:bold}
 .route-links a,.shortcuts a{padding-block:5px}
 #lab,#themes,#timeline,#thesis,#academic-map{scroll-margin-top:20px}
 .bench{padding:22px 0 30px;border-bottom:2px solid var(--rule)}
-.lab-grid{display:grid;grid-template-columns:1.06fr 1fr;gap:36px;align-items:center}
-.lab-grid>*{min-width:0}
-.instrument{border:4px solid var(--edge);outline:2px solid var(--line);padding:12px 14px;background:#122b3c;box-shadow:inset 0 0 0 3px #0c1d30,0 5px var(--shade);color:#abffee;font:600 15px Consolas,monospace}
-.instrument-line,.case-picker,.actions{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
-.instrument-line{padding:2px 6px}
-#clock-readout{color:#ffe184}
-#trace svg{display:block;width:100%;font:16px Consolas,monospace}
-.chapter .console h3{font-size:22px;line-height:1.15}
-.console p{margin:10px 0}
-.case-picker{justify-content:start;margin:14px 0;font-size:15px}
-.case-picker select{font:inherit;color:var(--ink);background:var(--well);border:1px solid var(--edge);padding:6px}
-.actions{justify-content:start;gap:10px}
+.lab-byline,.lab-heading,.lab-sample,.lab-key,.lab-control,.lab-control label,.lab-dial div,.lab-metric,.vial-label{display:flex;align-items:center}
+.lab-byline,.lab-sample,.lab-dial div{justify-content:space-between}
+.chapter .lab-byline h2{margin:0}
+.lab-byline a{font-size:14px;font-weight:bold}
+.lab-intro{margin:10px 0 19px;text-wrap:pretty}
+.lab-grid{
+ --aqua:#67e5d1;--amber:#ffcf81;--coral:#ff9480;--dim:#bad0d9;--seam:#33505e;
+ --label:76px;--result:112px;--space:18px;
+ display:grid;grid-template-columns:minmax(0,1.85fr) minmax(310px,1fr);
+ background:#102b38;color:#f0f6f1;box-shadow:0 4px var(--shade),inset 0 0 0 2px #0b1f2d;
+ outline:2px solid var(--line);border:4px solid var(--edge);font:14px/1.4 Consolas,"Liberation Mono",monospace
+}
+.lab-screen,.lab-notes{min-width:0;padding:18px 26px}
+.lab-screen{display:flex;flex-direction:column;justify-content:space-between}
+.lab-heading{gap:20px;padding-bottom:12px;border-bottom:1px solid var(--seam)}
+.lab-heading>span:first-child{font:bold 17px Arial,sans-serif;flex:auto}
+.lab-heading i{display:inline-block;width:7px;height:7px;vertical-align:2px;margin-right:11px;background:var(--dim)}
+[data-playing=true] .lab-heading i{background:var(--aqua);box-shadow:0 0 0 3px #28535b,0 0 12px #67e5d180}
+#lab-clock{font-size:15px;color:var(--amber);white-space:nowrap}
+#lab-play{color:var(--aqua);min-width:80px;border:1px solid #4b807f;min-height:34px;font-weight:bold}
+#lab-play:hover,.lab-grid button:focus-visible{background:#234553;color:white}
+.lab-grid button:focus-visible{outline-color:white;outline-offset:-1px}
+.lane{display:grid;grid-template-columns:var(--label) minmax(0,1fr) var(--result);gap:var(--space);align-items:center;width:100%;height:43px;text-align:left}
+.lane.scale{font-size:12px;color:var(--dim);height:38px}
+.lane.scale>span:last-child,.lab-decision{text-align:right}
+.lab-ruler,.lane-bed,.lab-track{position:relative}
+.lab-ruler span{position:absolute;white-space:nowrap;transform:translate(-50%,-50%)}
+.lane-bed:before,.lab-beam{content:"";position:absolute;pointer-events:none;inset:0 calc(var(--result) + var(--space)) 0 calc(var(--label) + var(--space))}
+.lane-bed:before{background:linear-gradient(to right,#89bdc12e 1px,transparent 1px) 0 0/20% 100%;border-right:1px solid #89bdc12e}
+.lane-bed .lane{position:relative;--tone:var(--aqua);font-variant-numeric:tabular-nums}
+.lane[data-state=stop]{--tone:var(--amber)}
+.lane[data-state=miss]{--tone:var(--coral)}
+.lane.inspected{background:#8cdaf00c;box-shadow:-3px 0 var(--tone)}
+.lab-vial{height:25px;width:17px;color:var(--tone)}
+.vial-label{gap:10px;padding-left:8px;font-weight:bold}
+.lab-decision{color:var(--tone);font-size:13px;white-space:nowrap}
+.lab-track{height:11px;background:#213f4e;box-shadow:inset 0 1px #091d2c}
+.lab-track i,.lab-track b{position:absolute;inset:0 auto 0 0;pointer-events:none}
+.lab-track i{width:min(var(--progress),var(--end));background:var(--aqua);box-shadow:inset 0 -2px #31aa9c,inset 0 2px #b7f4dd}
+.lab-track b,.lab-key span:not(:first-child):before{background:repeating-linear-gradient(-45deg,transparent 0 4px,currentColor 4px 6px)}
+.lab-track b{left:var(--end);right:0;color:var(--tone);opacity:.6}
+.lane[data-state=running] b{display:none}
+.lab-track i:after{content:"";position:absolute;inset:-3px -2px -3px auto;width:4px;background:var(--tone);box-shadow:0 0 0 1px #102b38;z-index:1}
+.lane[data-state=running] i:after{background:#ecffef}
+.lab-beam i{position:absolute;top:0;bottom:0;left:var(--progress);width:1px;background:#e5fbffab;box-shadow:-3px 0 10px 1px #bbffff4a}
+.lab-grid[data-playing=false] .lab-beam{display:none}
+.lab-key{gap:20px;font-size:12px;color:var(--dim);padding-top:13px}
+.lab-key span:before{content:"";display:inline-block;background:var(--aqua);color:var(--amber);width:17px;height:8px;margin-right:7px;vertical-align:1px}
+.lab-key span:last-child:before{color:var(--coral)}
+.lab-notes{background:#0d2330;border-left:1px solid var(--seam);display:flex;flex-direction:column;justify-content:space-between}
+.lab-metric{gap:8px;color:var(--aqua);line-height:1;align-items:baseline}
+.lab-metric strong{font-size:46px;letter-spacing:-2px}
+.lab-metric span{font-size:17px;white-space:nowrap}
+.lab-metric b{font:600 14px Arial,sans-serif;margin-left:auto;color:var(--dim)}
+#lab-takeaway,#lab-reading{font:15px/1.42 Arial,sans-serif;min-height:2.84em;margin-top:7px;text-wrap:pretty}
+#lab-detail{border-top:1px solid var(--seam);margin-top:14px;padding-top:13px}
+#lab-alternate{font:600 14px/1.35 Arial,sans-serif;color:var(--aqua);text-align:left;min-height:36px;margin-top:5px}
+#lab-alternate:disabled{visibility:hidden}
+#lab-alternate:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+.lab-sample{color:#edf4ef;font-weight:bold}
+#trace svg{display:block;width:100%;margin:6px auto 0;max-height:113px}
+#lab-reading{font-size:14px;color:var(--dim)}
+.lab-control{grid-column:1/-1;color:var(--ink);background:var(--well);padding:9px 25px 13px;gap:30px;border-top:3px solid var(--edge);font:15px Arial,sans-serif}
+.lab-control label{white-space:nowrap;font-weight:bold;gap:14px}
+.lab-control b{font:700 18px Consolas,monospace;width:4ch;text-align:right;color:var(--link)}
+.lab-dial{flex:1}
+#lab-advice{width:215px;text-align:right;font-size:14px;line-height:1.4;color:var(--soft)}
+#lab-delay{width:100%;display:block;appearance:none;cursor:ew-resize;height:34px;margin:0;background:linear-gradient(to right,var(--link) var(--setting),var(--rule) var(--setting)) center/100% 4px no-repeat;touch-action:pan-y}
+#lab-delay::-webkit-slider-thumb{appearance:none;width:16px;height:18px;background:var(--lit);border:2px solid var(--line);box-shadow:0 2px var(--edge)}
+#lab-delay::-moz-range-thumb{width:13px;height:15px;background:var(--lit);border:2px solid var(--line);border-radius:0;box-shadow:0 2px var(--edge)}
+.lab-dial div{font:13px/1 Consolas,monospace;color:var(--soft)}
+.lab-dial span{width:16px;text-align:center;position:relative}
+.lab-dial span:before{content:"";position:absolute;width:1px;height:4px;top:-8px;left:50%;background:var(--soft)}
+.protocol summary{font-size:15px;font-weight:bold;margin-top:20px}
+.protocol p{max-width:82ch;font-size:15px;color:var(--soft);line-height:1.55;margin:12px 0 0}
+@media(max-width:1050px){
+ .lab-grid{--space:13px;--label:65px;--result:91px}
+ .lab-screen,.lab-notes{padding:14px 17px}
+ .lab-heading{gap:13px}
+}
+@media(max-width:835px){
+ .lab-grid{grid-template-columns:100%}
+ .lab-notes{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;border:0;border-top:1px solid var(--seam);align-items:center}
+ #lab-detail{border:0;border-left:1px solid var(--seam);margin:0;padding:0 0 0 18px}
+ .lab-metric{flex-wrap:wrap}
+ .lab-metric b{width:100%;margin:0}
+ .lab-metric strong{font-size:36px}
+ .lab-control{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;padding:11px 15px}
+ .lab-dial{grid-column:1/-1;grid-row:2}
+ #lab-advice{width:auto;font-size:13px}
+ .lab-control label{gap:6px}
+ .lane{height:37px}
+}
+@media(max-width:540px){
+ .lab-grid{--space:9px;--label:48px;--result:75px;border-width:3px}
+ .lab-intro{font-size:15px}
+ .lab-screen,.lab-notes{padding:12px}
+ .lab-heading{gap:8px;padding-bottom:7px}
+ .lab-heading>span:first-child{font-size:14px}
+ #lab-clock,.lab-decision,.lab-sample{font-size:12px}
+ #lab-play{min-width:55px;font-size:12px}
+ .lane.scale,.lab-key{font-size:11px}
+ .lab-key{gap:13px;padding-top:9px}
+ .lab-key span:before{width:13px;margin-right:4px}
+ .lane.scale{height:28px}
+ .lab-vial{height:20px;width:14px}
+ .vial-label{gap:3px;padding-left:4px;font-size:13px}
+ .lab-track{height:9px}
+ .lab-notes{display:block}
+ #lab-detail{padding:9px 0 0;border-left:0;border-top:1px solid var(--seam);margin:8px 0 0}
+ .lab-metric b{width:auto;font-size:13px;margin-left:auto}
+ .lab-metric strong{font-size:31px}
+ .lab-metric span{font-size:14px}
+ #lab-reading,#lab-takeaway{font-size:14px}
+ #lab-alternate{font-size:13px;min-height:26px;margin:0}
+ #trace svg{max-height:88px;margin-top:3px}
+ .lab-control{font-size:14px;padding:8px 12px 12px}
+ .lab-control b{font-size:16px}
+}
+@media(max-width:378px){
+ .lab-grid{--space:7px;--label:43px;--result:68px}
+ .lab-heading i,.lab-ruler span:nth-child(even):not(:last-child){display:none}
+ .lab-decision{font-size:11px}
+ .lab-key{gap:8px}
+ .lab-byline a{font-size:12px}
+ .lab-screen,.lab-notes{padding:9px}
+ .lab-heading>span:first-child{font-size:13px}
+ .lab-control{padding-inline:8px}
+}
 .key{background:var(--face,#ffedbe);color:var(--title);border:2px solid var(--line,#764527);box-shadow:0 3px var(--shade,#96542f);font-weight:bold;padding:7px 12px;min-height:40px}
 .key.primary{background:#126960;color:#fff9df;border-color:#083d38;box-shadow:0 3px #083d38}
 .key:hover{filter:brightness(1.1)}
 .key:disabled{opacity:.55;cursor:default}
 .key:active{transform:translateY(2px);box-shadow:none}
-.reset{color:var(--link);padding:5px;font-size:15px;text-decoration:underline}
-#lab-hint,.protocol p,#lab-verdict p{font-size:15px;color:var(--soft);line-height:1.55;margin:14px 0 0}
-.protocol summary{font-size:15px;font-weight:bold;margin-top:20px}
-.protocol p{max-width:82ch}
-.comparisons{display:grid;grid-template-columns:repeat(3,1fr);background:var(--well);border-block:1px solid var(--rule);margin-top:24px;padding:14px 0}
-.comparisons div{padding:0 16px;font-size:14px}
-.comparisons div+div{border-left:1px dashed var(--rule)}
-.comparisons strong{color:var(--soft)}
-.comparisons b{display:block;font:700 18px/1.55 Consolas,monospace;color:var(--title)}
 #themes{padding:26px 0 4px;border-bottom:2px solid var(--rule)}
 .topic{display:grid;grid-template-columns:24% 1fr;gap:28px;padding:20px 0;align-items:center}
 .topic+.topic{border-top:1px dashed var(--rule)}
 .topic p{margin-top:8px;max-width:74ch}
 .topic-links{font-size:15px;font-weight:bold;color:var(--soft)}
 @media(max-width:920px){
- .lab-grid{grid-template-columns:1fr;gap:24px}
- .instrument{max-width:540px;width:100%;margin-inline:auto}
  .topic{grid-template-columns:32% 1fr;gap:20px}
 }
 @media(max-width:610px){
  .topic{grid-template-columns:1fr;gap:14px}
  .topic .fig{max-width:340px;justify-self:center;width:100%}
- .comparisons{grid-template-columns:1fr;padding:0 14px}
- .comparisons div{padding:9px 0}
- .comparisons div+div{border-left:0;border-top:1px dashed var(--rule)}
- .instrument{font-size:13px;padding:9px 4px}
  .key{font-size:14px;padding:6px 9px}
  .route-links{gap:2px 16px}
- #trace svg{font-size:19px}
 }
 
 /* Six numbered stations and their city-centre callouts share one selection. */
@@ -1871,72 +1972,167 @@ function animateVista(frame,slug,motion){
 ;
 (()=>{
  const $=id=>document.getElementById(id);
- if(!$('lab'))return;
- const data=JSON.parse($('test-data').textContent);
- const {hours,duration,threshold,unit}=data, last=hours.length-1;
- let sample,step,finished;
- const advance=$('continue-test'), stop=$('stop-test'), verdict=$('lab-verdict');
- const num=x=>x.toFixed(2), scale=Math.ceil(Math.max(...data.cases.flatMap(c=>c.values))/100)*100;
- function draw(){
-  const x=h=>51+440*h/duration,y=n=>208-179*n/scale;
-  const points=hours.map((h,i)=>[x(h),y(sample.values[i])]);
-  const ticks=[0,6,12,18,24,30];
-  const labels=[0,scale/2,scale];
-  const line=(x1,y1,x2,y2,attr='')=>`<line x1="${x1}" x2="${x2}" y1="${y1}" y2="${y2}" ${attr}/>`;
-  const dots=points.slice(0,finished?hours.length:step+1).map(([a,b],i)=>`<rect x="${a-3}" y="${b-3}" width="6" height="6" fill="${i===step?'#ffe184':i>step?'#d9e6ff':'#68f5dc'}"/>`).join('');
-  const trace=points.slice(0,step+1).map(pair=>pair.join(',')).join(' ');
-  const later=finished?`<polyline points="${points.slice(step).map(pair=>pair.join(',')).join(' ')}" fill="none" stroke="#d9e6ff" stroke-width="3" stroke-dasharray="5 5"/>`:'';
-  const label=hours.slice(0,finished?hours.length:step+1).map((h,i)=>h+' h: '+num(sample.values[i])).join('; ');
-  $('trace').innerHTML=`<svg viewBox="0 0 520 250" role="img" aria-label="Cumulative permeation (${unit}). ${label}">
-   <g stroke="#335366">${ticks.map(t=>line(x(t),22,x(t),208)).join('')}${labels.map(t=>line(51,y(t),491,y(t))).join('')}</g>
-   <g fill="#dcf2ef" font-size="17">${ticks.map(t=>`<text x="${x(t)}" y="235" text-anchor="middle">${t}h</text>`).join('')}
-   ${labels.map(t=>`<text x="41" y="${y(t)+6}" text-anchor="end">${t}</text>`).join('')}</g>
-   ${line(51,y(threshold),491,y(threshold),'stroke="#ffcb7b" stroke-dasharray="5 6" stroke-width="1.6"')}
-   <text fill="#ffdd8d" x="57" y="${y(threshold)-8}" font-size="16">30 h target</text>
-   ${line(x(hours[step]),208,x(hours[step]),y(sample.values[step]),'stroke="#ffe184" stroke-width="2"')}
-   <polyline points="${trace}" fill="none" stroke="#68f5dc" stroke-width="3"/>${later}${dots}
-   </svg>`;
-  $('row-name').textContent='No. '+sample.id;
-  $('clock-readout').textContent=hours[step]+' / '+duration+' h';
-  $('reading').textContent=num(sample.values[step])+' '+unit;
+ const panel=$('replay');
+ if(!panel)return;
+ const {cases,eligibleHours,hours,duration,unit,threshold}=JSON.parse($('test-data').textContent);
+ const checkpoints=[...eligibleHours,duration];
+ const slider=$('lab-delay'),play=$('lab-play'),root=document.documentElement;
+ const rows=[...panel.querySelectorAll('[data-sample]')].map(el=>({
+  el,sample:cases.find(c=>c.id===Number(el.dataset.sample)),label:el.querySelector('.lab-decision')
+ }));
+ const num=x=>x.toFixed(2);
+ const put=(el,text)=>{if(el.textContent!==String(text))el.textContent=text};
+ const reduced=()=>root.dataset.motion==='paused';
+ const full=duration*rows.length;
+ let hour=0,playing=true,visible=false,raf=0,lastFrame=null;
+ let saved=0,misses=[],earliest,hovered,selected,chartKey='';
+ const example=rows.find(r=>r.sample.stopHour!=null&&r.sample.values.at(-1)>=threshold);
+ function stopIndex(s,from){
+  return hours.findIndex((h,k)=>h>=from&&eligibleHours.includes(h)&&s.upper[k]<threshold);
+ }
+ const alternative=$('lab-alternate');
+ function policy(){
+  earliest=checkpoints[Number(slider.value)];
+  saved=0;misses=[];
+  for(const row of rows){
+   const s=row.sample;
+   // Apply the same first crossing as the public export, skipping only earlier decisions.
+   const i=stopIndex(s,earliest);
+   row.end=i<0?duration:hours[i];
+   row.bound=s.upper[i];
+   row.miss=i>=0&&s.values.at(-1)>=threshold;
+   if(row.miss)misses.push(row);
+   saved+=duration-row.end;
+   row.el.style.setProperty('--end',100*row.end/duration+'%');
+  }
+  put($('lab-setting'),earliest+' h');
+  slider.setAttribute('aria-valuetext',earliest===duration?'Full test':earliest+' hours');
+  slider.style.setProperty('--setting',100*slider.value/slider.max+'%');
+  put($('lab-advice'),earliest===1?'Drag to delay the first decision.':earliest===duration?'Full tests · no early stops.':'First decision at '+earliest+' h.');
+  // Show an alternative alongside the result, even for visitors who never touch the slider.
+  const from=misses.length?6:checkpoints[0];
+  const stops=cases.filter(s=>stopIndex(s,from)>=0);
+  const gain=stops.reduce((a,s)=>a+duration-hours[stopIndex(s,from)],0);
+  const lost=stops.filter(s=>s.values.at(-1)>=threshold).length;
+  alternative.value=checkpoints.indexOf(from);
+  put(alternative,'From '+from+' h: '+gain+' h saved, '+(lost?lost+' miss':'no misses')+' →');
+ }
+ // Draw only recorded samples. After an early stop the dashed trace is the held-out history.
+ function chart(row,done){
+  const {sample:s,end,bound,miss}=row,final=s.values.at(-1);
+  const i=hours.filter(h=>h<=hour).length-1;
+  const key=[s.id,i,end,done].join(':');
+  if(chartKey===key)return;
+  chartKey=key;
+  const stopped=hour>=end&&end<duration;
+  const cutoff=hours.indexOf(end);
+  const x=h=>6+282*h/duration,y=v=>84-v*.203;
+  const points=hours.map((h,j)=>x(h)+','+y(s.values[j]));
+  const visible=points.slice(0,i+1);
+  const active=visible.slice(0,cutoff+1);
+  const rest=visible.slice(cutoff);
+  const color=done&&miss?'#ff917a':stopped?'#ffda86':'#66e2ce';
+  const tail=stopped?rest:active;
+  const state=done&&miss?'False stop':stopped?'Stopped at '+end+' h':done?'Full test':'Testing';
+  put($('lab-name'),'Sample '+s.id);
+  put($('lab-state'),state);
+  $('lab-state').style.color=color;
+  $('trace').innerHTML=`<svg viewBox="0 0 300 101" role="img" aria-label="Cumulative permeation in ${unit}. Target ${num(threshold)} at 30 h. ${hours.slice(0,i+1).map((h,j)=>h+' h: '+num(s.values[j])).join('; ')}">
+   <path d="M6 4V84H288M147 4V84M288 4V84" fill="none" stroke="#355063"/>
+   <path d="M6 ${y(threshold)}H288" stroke="#ffdb91" stroke-dasharray="4 4"/>
+   <g fill="#c0d4dc" font-size="11"><text x="6" y="98">0 h</text><text x="288" text-anchor="end" y="98">30 h</text>
+   <text x="6" y="13" fill="#ffdb91">Target ${num(threshold)}</text></g>
+   <polyline points="${active.join(' ')}" fill="none" stroke="#66e2ce" stroke-width="2.4"/>
+   <polyline points="${rest.join(' ')}" fill="none" stroke="#cbdbe3" stroke-dasharray="4 3" stroke-width="2"/>
+   ${active.map(p=>`<rect x="${p.split(',')[0]-1.8}" y="${p.split(',')[1]-1.8}" width="3.6" height="3.6" fill="#66e2ce"/>`).join('')}
+   ${tail.length?`<rect x="${x(hours[i])-3}" y="${y(s.values[i])-3}" width="6" height="6" fill="${color}"/>`:''}
+  </svg>`;
+  const measurement=done?'Final: '+num(final)+' '+unit+'.':i<0?'First reading at 1 h.':hours[i]+' h: '+num(s.values[i])+' '+unit+'.';
+  const reason=stopped?'At '+end+' h the upper bound fell to '+num(bound)+'. ':done?'No early stop. ': 'Tracking permeation. ';
+  put($('lab-reading'),reason+measurement);
  }
  function render(){
-  draw();
-  stop.disabled=finished;
-  advance.textContent=finished?'Next experiment':step===last-1?'Finish test':`Measure at ${hours[step+1]} h`;
-  verdict.hidden=!finished;
-  const hint=$('lab-hint');
-  if(!finished){
-   hint.textContent=`${hours[step]} h: ${num(sample.values[step])} ${unit}. Stopping now saves ${duration-hours[step]} h but discards this sample.`;
-   return;
+  const done=hour>=duration;
+  const focus=hovered||selected||example||rows[0];
+  let avoided=0,count=0;
+  panel.style.setProperty('--progress',100*hour/duration+'%');
+  const running=String(playing&&visible);
+  if(panel.dataset.playing!==running)panel.dataset.playing=running;
+  put($('lab-clock'),(done?duration:Math.floor(hour*10)/10).toFixed(1)+' / '+duration+' h');
+  const label=done?'Replay':playing?'Pause':'Play';
+  put(play,label);
+  const aria=done?'Replay experiments':label+' replay';
+  if(play.getAttribute('aria-label')!==aria)play.setAttribute('aria-label',aria);
+  for(const row of rows){
+   const {el,end,miss,sample:s}=row;
+   const stopped=hour>=end&&end<duration;
+   if(stopped){avoided+=duration-end;count++}
+   const status=stopped?(done&&miss?'Miss':'Stop')+' · '+end+' h':done?'Full · '+duration+' h':'Testing';
+   const state=stopped?(done&&miss?'miss':'stop'):done?'full':'running';
+   if(el.dataset.state!==state)el.dataset.state=state;
+   el.classList.toggle('inspected',focus===row);
+   if(el.getAttribute('aria-pressed')!==String(selected===row))el.setAttribute('aria-pressed',String(selected===row));
+   put(row.label,status);
+   const description='Sample '+s.id+', '+status+(done?', final value '+num(s.values.at(-1))+' '+unit:'');
+   if(el.getAttribute('aria-label')!==description)el.setAttribute('aria-label',description);
   }
-  const final=sample.values[last], promising=final>=threshold;
-  hint.textContent=step===last?'All measurements revealed.':'The dashed extension shows the measurements after your stop.';
-  function decision(who,h){
-   const saved=duration-h;
-   const outcome=(!saved?'Full test':promising?'False stop':'Correct stop');
-   return `<div><strong>${who}</strong><b>${outcome}</b>${h} h tested · ${saved} h saved</div>`;
-  }
-  verdict.innerHTML=`<div class="comparisons">${decision('You',hours[step])}${decision('CBES',sample.stopHour??duration)}
-    <div><strong>Final measurement</strong><b>${num(final)} ${unit}</b>${promising?'Reached':'Below'} the target at 30 h</div></div>
-    <p>${sample.stopHour?`At ${sample.stopHour} h, the predicted upper bound for the final measurement was ${num(sample.upper[hours.indexOf(sample.stopHour)])} ${unit}, below the ${num(threshold)} ${unit} target. CBES stopped the test.`:'The upper bound never fell below the target at a calibrated checkpoint, so CBES ran the full test.'} ${sample.note||''}</p>`;
-  verdict.focus({preventScroll:true});
-  if(verdict.getBoundingClientRect().bottom>innerHeight)verdict.scrollIntoView({block:'nearest'});
+  put($('lab-saving'),done?saved:avoided);
+  const subtitle=done?
+   (misses.length?'Sample '+misses[0].sample.id+' would have passed. Stopping it accounts for '+(duration-misses[0].end)+' of the '+saved+' hours saved.':
+    saved?'Both samples that reached the target ran to completion.':'All six tests ran for 30 hours. Two reached the target.'):
+   (count?count+' of 6 stopped. The full records reveal any mistakes at 30 h.':'All six tests are running. Each could take 30 hours.');
+  put($('lab-takeaway'),subtitle);
+  if(alternative.disabled===done)alternative.disabled=!done;
+  chart(focus,done);
  }
- function reset(){
-  sample=data.cases[Number($('case').value)];
-  step=0;finished=false;verdict.replaceChildren();render();
+ // Run once when the exhibit is in view. Do not restart on scroll or auto-loop.
+ function tick(now){
+  if(lastFrame!==null&&now-lastFrame<32){raf=requestAnimationFrame(tick);return}
+  if(lastFrame!==null)hour=Math.min(duration,hour+Math.min(150,now-lastFrame)/400);
+  lastFrame=now;
+  if(hour>=duration)playing=false;
+  render();
+  if(playing)raf=requestAnimationFrame(tick);
+  else{raf=0;announce()}
  }
- $('case').onchange=reset;
- $('restart-test').onclick=reset;
- advance.onclick=()=>{
-  if(finished){
-   $('case').value=String((Number($('case').value)+1)%data.cases.length);
-   reset();
-  }else{finished=++step===last;render()}
+ function announce(){
+  put($('lab-status'),saved+' out of '+full+' test hours saved. '+$('lab-takeaway').textContent);
+ }
+ function sync(){
+  cancelAnimationFrame(raf);raf=0;lastFrame=null;
+  if(visible&&!document.hidden&&playing)raf=requestAnimationFrame(tick);
+  render();
+ }
+ slider.oninput=()=>{
+  playing=false;hour=duration;selected=hovered=null;
+  policy();sync();announce();
  };
- stop.onclick=()=>{if(!finished){finished=true;render()}};
- reset();
+ alternative.onclick=()=>{slider.value=alternative.value;slider.oninput()};
+ play.onclick=()=>{
+  if(hour===duration){hour=0;selected=hovered=null}
+  playing=!playing;sync();
+ };
+ for(const row of rows){
+  row.el.onpointermove=e=>{
+   if(e.pointerType==='mouse'&&hovered!==row){hovered=row;render()}
+  };
+  row.el.onpointerleave=()=>{if(hovered===row){hovered=null;render()}};
+  row.el.onfocus=()=>{hovered=row;render()};
+  row.el.onblur=()=>{hovered=null;render()};
+  row.el.onclick=()=>{selected=selected===row?null:row;hovered=null;render()};
+ }
+ function preference(){
+  if(reduced()){hour=duration;playing=false}
+  sync();
+ }
+ policy();preference();
+ new MutationObserver(preference).observe(root,{attributes:true,attributeFilter:['data-motion']});
+ document.addEventListener('visibilitychange',sync);
+ if('IntersectionObserver' in window){
+  new IntersectionObserver(([entry])=>{
+   visible=entry.isIntersecting&&entry.intersectionRatio>=.2;sync();
+  },{threshold:[0,.2]}).observe(panel);
+ }else{visible=true;sync()}
 })();
 
 ;
