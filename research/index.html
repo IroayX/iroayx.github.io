@@ -5,6 +5,7 @@
 <title>Research · Yongrui Xiao 肖永睿</title>
 <meta name="description" content="Yongrui Xiao&#x27;s research on Bayesian optimisation, Gaussian processes, sequential experimental design and battery testing, and PhD thesis at the University of Surrey.">
 <link rel="canonical" href="https://iroayx.github.io/research/">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "WebPage",
@@ -71,6 +72,7 @@ header{position:relative;z-index:2;border-bottom:1px solid var(--rule)}
 .sprite{width:32px;height:32px;display:inline-flex;flex-shrink:0}
 .sprite svg{display:block}
 nav{gap:28px}
+nav .sprite{display:none}
 nav a{color:var(--ink);position:relative;min-height:44px;font-size:15px;white-space:nowrap}
 nav a.active{font-weight:bold;color:var(--link)}
 nav a.active:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:3px;background:currentColor}
@@ -100,7 +102,8 @@ h1 [lang]{font:normal 21px/1.3 "Microsoft YaHei",sans-serif;letter-spacing:1px;c
 .bio{line-height:1.5;text-wrap:pretty}
 .contacts{grid-area:contacts;display:flex;gap:8px 20px;flex-wrap:wrap;align-items:center}
 .contacts a{gap:7px;font-size:15px;min-height:24px}
-.icon{width:16px;height:16px;fill:currentColor}
+.icon{width:20px;height:20px;flex:none}
+[data-period=night] .icon{filter:drop-shadow(0 1px #0d0b1e) brightness(1.13)}
 .contacts a:hover .icon,.mark:hover .sprite{transform:translateY(-2px)}
 @media(min-width:961px) {
  html:not([data-period=day]) .contacts{display:grid;grid-template-columns:repeat(4,max-content);gap:8px 32px;padding-top:4px}
@@ -147,9 +150,23 @@ h3{font-size:20px;line-height:1.3;letter-spacing:-.3px;text-wrap:balance}
 .authors {margin:8px 0 4px}
 .authors a{color:inherit}
 .authors strong{color:var(--title);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
-.resources{margin-top:8px;font-size:15px;word-spacing:4px}
+.resources{margin-top:8px;font-size:15px}
+.mini{display:inline-block;flex:none;width:16px;height:16px;vertical-align:-3px;margin-right:5px}
+.resources a{display:inline-block;white-space:nowrap;line-height:1.7}
+.resources a+a{margin-left:6px}
+.news summary{list-style:none}
+.news summary::-webkit-details-marker{display:none}
+.news details[open] .disclose{transform:rotate(90deg)}
 .venue{color:var(--soft)}
-footer{display:flex;justify-content:space-between;padding:28px 0 40px}
+footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:28px 0 40px}
+footer a{display:inline-flex;align-items:center;min-height:40px}
+footer .up{transform:rotate(-90deg)}
+footer .next{margin:0 0 0 5px}
+@media(prefers-reduced-motion:no-preference){
+ .resources a:is(:hover,:focus-visible) .mini{transform:translateY(-2px)}
+ footer a:hover .next{transform:translateX(2px)}
+ footer a:hover .up{transform:translateY(-2px) rotate(-90deg)}
+}
 .scene i{width:2px;height:8px;position:absolute;left:34%;top:77%;background:#fffbc6;animation:glint 4.8s steps(1,end) calc(var(--i)*-1.6s) infinite;pointer-events:none}
 .scene i:after{content:"";position:absolute;top:3px;left:-3px;height:2px;width:8px;background:inherit}
 .scene i:nth-of-type(2){left:52%;top:86%}
@@ -185,6 +202,12 @@ footer{display:flex;justify-content:space-between;padding:28px 0 40px}
  #menu b{height:2px;background:var(--title);width:24px}
  nav{display:none;position:absolute;inset:100% 0 auto;background:var(--paper);box-shadow:0 4px var(--rule);padding:12px var(--gutter) 16px}
  #menu[aria-expanded=true]+nav{display:block}
+ nav .sprite{display:inline-flex;width:24px;height:24px;margin-right:10px}
+ nav .sprite svg{width:100%;height:100%}
+ nav a,[data-period=day] nav .active{padding-inline:10px;min-height:44px}
+ #menu[aria-expanded=true] b:nth-child(2){visibility:hidden}
+ #menu[aria-expanded=true] b:first-child{transform:translateY(6px) rotate(45deg)}
+ #menu[aria-expanded=true] b:last-child{transform:translateY(-6px) rotate(-45deg)}
  nav a.active{color:var(--link);background:var(--lit);padding-left:8px}
  nav a.active:after{display:none}
  .front{grid-template-columns:1fr;gap:24px}
@@ -215,6 +238,7 @@ footer{display:flex;justify-content:space-between;padding:28px 0 40px}
  html[data-period] .contacts{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
  .contacts .email{grid-column:1/-1}
  .contacts a{min-height:28px}
+ footer{font-size:14px}
  .front{padding:24px 0}
  .news li{display:block}
  time{display:block;font-size:14px;margin-bottom:2px}
@@ -328,6 +352,8 @@ footer{display:flex;justify-content:space-between;padding:28px 0 40px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
 .filters button{font-size:15px;line-height:1;padding:10px;border:2px solid transparent;color:var(--soft)}
 .filters b{margin-left:3px;font-family:Consolas,monospace}
+.filters b{display:inline-block;min-width:1.4em;background:var(--well);padding:3px;color:var(--soft);box-shadow:inset 0 -2px var(--rule)}
+.filters [aria-pressed=true] b{background:var(--link);color:var(--paper);box-shadow:none}
 .filters button:hover{color:var(--accent);background:var(--well)}
 .filters [aria-pressed=true]{border-color:var(--line);box-shadow:0 3px var(--shade);color:var(--title);background:var(--face);font-weight:bold}
 .year-group,.service-row{display:grid;grid-template-columns:124px minmax(0,1fr);padding:26px 0;border-bottom:1px solid var(--rule)}
@@ -337,15 +363,16 @@ footer{display:flex;justify-content:space-between;padding:28px 0 40px}
 .citation:not([hidden])~.citation{margin-top:20px;padding-top:20px;border-top:1px dashed var(--rule)}
 .citation .authors{margin:5px 0 2px}
 .citation .authors strong{font-weight:bold}
-.citation .resources{white-space:nowrap;padding-left:4px}
+.citation .resources{padding-left:4px}
 .citation .authors a:hover{color:var(--link)}
 .citation .contribution{font-size:14px;color:var(--soft)}
 .service-row h2{margin:0 0 7px}
+.service-row .mini{width:20px;height:20px;margin-right:8px;vertical-align:-2px}
 .service-row p{max-width:72ch;line-height:1.65}
 .timeline{list-style:none;padding:0;margin:0 0 0 15px}
 .timeline li{padding:0 0 24px 24px;position:relative}
 .timeline li:not(:last-child):before{content:"";position:absolute;left:-1px;top:9px;height:100%;border-left:2px dashed var(--rule)}
-.timeline li:after{content:"";position:absolute;left:-6px;top:5px;width:8px;height:8px;background:var(--lit);border:2px solid var(--line)}
+.timeline li:after{content:"";position:absolute;left:-7px;top:5px;width:14px;height:14px;background:var(--line);box-shadow:inset 0 0 0 3px var(--line),inset 0 0 0 6px var(--edge);clip-path:polygon(0 25%,25% 25%,25% 0,75% 0,75% 25%,100% 25%,100% 75%,75% 75%,75% 100%,25% 100%,25% 75%,0 75%);background-color:var(--title)}
 .timeline h3{margin:4px 0}
 .timeline .date{color:var(--accent);font:bold 15px/1.45 Consolas,monospace}
 .timeline p{line-height:1.6}
@@ -353,7 +380,6 @@ footer{display:flex;justify-content:space-between;padding:28px 0 40px}
 
 .directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 16px}
 .directory a{display:flex;align-items:center;gap:9px;min-height:30px}
-.directory .icon{flex:none;width:18px;height:18px}
 .directory a:hover .icon{transform:translateY(-2px)}
 .address h2 [lang]{font-weight:normal;font-size:18px;color:var(--soft)}
 .address p{line-height:1.8}
@@ -407,12 +433,12 @@ footer{display:flex;justify-content:space-between;padding:28px 0 40px}
 <div class="wrap bar">
 <a href="/" class="mark"><span class="sprite" data-sprite="cat"></span>Yongrui Xiao</a>
 <button id="menu" aria-controls="pages" aria-expanded="false" aria-label="Menu"><b></b><b></b><b></b></button>
-<nav id="pages" aria-label="Main"><a href="/">Home</a>
-<a href="/research/" class="active" aria-current="page">Research</a>
-<a href="/publications/">Publications</a>
-<a href="/experience/">Experience</a>
-<a href="/academic-service/">Academic Service</a>
-<a href="/contact/">Contact</a></nav>
+<nav id="pages" aria-label="Main"><a href="/"><span class="sprite" data-sprite="cat" aria-hidden="true"></span>Home</a>
+<a href="/research/" class="active" aria-current="page"><span class="sprite" data-sprite="flask" aria-hidden="true"></span>Research</a>
+<a href="/publications/"><span class="sprite" data-sprite="book" aria-hidden="true"></span>Publications</a>
+<a href="/experience/"><span class="sprite" data-sprite="case" aria-hidden="true"></span>Experience</a>
+<a href="/academic-service/"><span class="sprite" data-sprite="lecture" aria-hidden="true"></span>Academic Service</a>
+<a href="/contact/"><span class="sprite" data-sprite="letter" aria-hidden="true"></span>Contact</a></nav>
 <details id="scenery">
 <summary id="scene-toggle" aria-controls="scene-panel" title="Change the season and time of day">
 <svg class="sun" aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#995224" d="M7 0h2v3H7zM7 13h2v3H7zM0 7h3v2H0zM13 7h3v2h-3zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2zM6 4h4v1h1v1h1v4h-1v1h-1v1H6v-1H5v-1H4V6h1V5h1z"/><path fill="#ffb024" d="M6 5h4v1h1v4h-1v1H6v-1H5V6h1z"/><path fill="#ffef83" d="M6 6h3v1H7v2H6z"/></svg>
@@ -437,9 +463,12 @@ footer{display:flex;justify-content:space-between;padding:28px 0 40px}
   <section class="stationery"><h2><span class="sprite" data-sprite="book" aria-hidden="true"></span>PhD thesis</h2>
    <h3><a href="https://openresearch.surrey.ac.uk/esploro/outputs/doctoral/Data-Driven-Optimisation-Framework-for-Accelerating-Skin/991146594602346" target="_blank" rel="noopener noreferrer" >Data-Driven Optimisation Framework for Accelerating Skin Product Formulation Development</a></h3>
    <p>My doctoral research investigated data-driven methods for skin-product formulation development, including Bayesian optimisation, formulation screening and confidence-bound early stopping.</p>
-   <a href="https://openresearch.surrey.ac.uk/esploro/outputs/doctoral/Data-Driven-Optimisation-Framework-for-Accelerating-Skin/991146594602346" target="_blank" rel="noopener noreferrer" >↗ PhD thesis record and abstract</a>
+   <a href="https://openresearch.surrey.ac.uk/esploro/outputs/doctoral/Data-Driven-Optimisation-Framework-for-Accelerating-Skin/991146594602346" target="_blank" rel="noopener noreferrer" ><svg class="mini " aria-hidden="true" focusable="false" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#fff2c6" d="M2 1h8v1h1v1h1v1h1v11H2z"/>
+    <path fill="#efb35d" d="M10 2h1v1h1v1h1v1h-3zM3 13h9v1H3z"/>
+    <path fill="#70412c" d="M2 0h8v1H3v13h9V5H9V1h1v3h3v11H2zM10 1h1v1h-1zM11 2h1v1h-1zM12 3h1v1h-1z"/>
+    <path fill="#14756d" d="M4 6h7v1H4zM4 8h7v1H4zM4 10h5v1H4z"/></svg>PhD thesis record and abstract</a>
   </section></div>
-    <footer><a href="#top" data-up>↑ Back to top</a><a href="/publications/">Publications →</a></footer>
+    <footer><a href="#top" data-up><svg class="mini up" aria-hidden="true" focusable="false" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M8 2h2v2h2v2h2v1h1v2h-1v1h-2v2h-2v2H8v-2h1v-2h2V9H1V7h10V6H9V4H8z"/></svg>Back to top</a><a href="/publications/">Publications<svg class="mini next" aria-hidden="true" focusable="false" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M8 2h2v2h2v2h2v1h1v2h-1v1h-2v2h-2v2H8v-2h1v-2h2V9H1V7h10V6H9V4H8z"/></svg></a></footer>
    </section>
 </main>
 <script>// Sprites are drawn on a 16 px grid, not extracted from any game.
@@ -551,40 +580,5 @@ for(const button of filters)button.onclick=()=>{
  }
 };
 </script>
-<!-- Font Awesome profile icons, preserved from the existing homepage.
-Font Awesome Free 6.7.2
-Copyright 2024 Fonticons, Inc. (https://fontawesome.com)
-
-The inline SVG paths in components/profile-links.html are unchanged from the
-official Font Awesome Free 6.7.2 distribution by @fontawesome.
-
-SVG/JS icons: Creative Commons Attribution 4.0 International (CC BY 4.0).
-License: https://creativecommons.org/licenses/by/4.0/
-Full upstream license and attribution terms:
-https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/LICENSE.txt
-https://fontawesome.com/license/free
-
-The component retains a Font Awesome credit and license link in its HTML source.
-No Font Awesome font files, JavaScript or CSS have been included. Font Awesome
-fonts are licensed under SIL OFL 1.1 and its non-font/non-icon code under MIT;
-those additional license categories do not change the SVG icons' CC BY 4.0 terms.
-
-Official source URLs (verified HTTP 200 on 2026-11-17):
-https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/svgs/solid/envelope.svg
-https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/svgs/brands/github.svg
-https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/svgs/brands/orcid.svg
-https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/svgs/brands/linkedin-in.svg
-https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/svgs/brands/researchgate.svg
-https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/svgs/solid/building-columns.svg
-https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/svgs/solid/file-lines.svg
-
-Google Scholar (added 2026-12-18):
-https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/svgs/brands/google-scholar.svg
-
-Brand icons are trademarks of their respective owners and are used here solely
-to identify the corresponding linked services. Their presence does not imply
-endorsement by those services, Font Awesome or Fonticons, Inc.
-
--->
 </body>
 </html>

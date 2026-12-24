@@ -5,6 +5,7 @@
 <title>Yongrui Xiao 肖永睿</title>
 <meta name="description" content="Yongrui Xiao (肖永睿), Postdoctoral Researcher at South China University of Technology. Bayesian optimisation, early stopping and AI for battery experiments.">
 <link rel="canonical" href="https://iroayx.github.io/">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
 <meta name="google-site-verification" content="wONPK827bB-JT3mqB5I7dJ9B5NHQVj5AseFUHCt1Oww">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -90,6 +91,7 @@ header{position:relative;z-index:2;border-bottom:1px solid var(--rule)}
 .sprite{width:32px;height:32px;display:inline-flex;flex-shrink:0}
 .sprite svg{display:block}
 nav{gap:28px}
+nav .sprite{display:none}
 nav a{color:var(--ink);position:relative;min-height:44px;font-size:15px;white-space:nowrap}
 nav a.active{font-weight:bold;color:var(--link)}
 nav a.active:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:3px;background:currentColor}
@@ -119,7 +121,8 @@ h1 [lang]{font:normal 21px/1.3 "Microsoft YaHei",sans-serif;letter-spacing:1px;c
 .bio{line-height:1.5;text-wrap:pretty}
 .contacts{grid-area:contacts;display:flex;gap:8px 20px;flex-wrap:wrap;align-items:center}
 .contacts a{gap:7px;font-size:15px;min-height:24px}
-.icon{width:16px;height:16px;fill:currentColor}
+.icon{width:20px;height:20px;flex:none}
+[data-period=night] .icon{filter:drop-shadow(0 1px #0d0b1e) brightness(1.13)}
 .contacts a:hover .icon,.mark:hover .sprite{transform:translateY(-2px)}
 @media(min-width:961px) {
  html:not([data-period=day]) .contacts{display:grid;grid-template-columns:repeat(4,max-content);gap:8px 32px;padding-top:4px}
@@ -166,9 +169,23 @@ h3{font-size:20px;line-height:1.3;letter-spacing:-.3px;text-wrap:balance}
 .authors {margin:8px 0 4px}
 .authors a{color:inherit}
 .authors strong{color:var(--title);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
-.resources{margin-top:8px;font-size:15px;word-spacing:4px}
+.resources{margin-top:8px;font-size:15px}
+.mini{display:inline-block;flex:none;width:16px;height:16px;vertical-align:-3px;margin-right:5px}
+.resources a{display:inline-block;white-space:nowrap;line-height:1.7}
+.resources a+a{margin-left:6px}
+.news summary{list-style:none}
+.news summary::-webkit-details-marker{display:none}
+.news details[open] .disclose{transform:rotate(90deg)}
 .venue{color:var(--soft)}
-footer{display:flex;justify-content:space-between;padding:28px 0 40px}
+footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:28px 0 40px}
+footer a{display:inline-flex;align-items:center;min-height:40px}
+footer .up{transform:rotate(-90deg)}
+footer .next{margin:0 0 0 5px}
+@media(prefers-reduced-motion:no-preference){
+ .resources a:is(:hover,:focus-visible) .mini{transform:translateY(-2px)}
+ footer a:hover .next{transform:translateX(2px)}
+ footer a:hover .up{transform:translateY(-2px) rotate(-90deg)}
+}
 .scene i{width:2px;height:8px;position:absolute;left:34%;top:77%;background:#fffbc6;animation:glint 4.8s steps(1,end) calc(var(--i)*-1.6s) infinite;pointer-events:none}
 .scene i:after{content:"";position:absolute;top:3px;left:-3px;height:2px;width:8px;background:inherit}
 .scene i:nth-of-type(2){left:52%;top:86%}
@@ -204,6 +221,12 @@ footer{display:flex;justify-content:space-between;padding:28px 0 40px}
  #menu b{height:2px;background:var(--title);width:24px}
  nav{display:none;position:absolute;inset:100% 0 auto;background:var(--paper);box-shadow:0 4px var(--rule);padding:12px var(--gutter) 16px}
  #menu[aria-expanded=true]+nav{display:block}
+ nav .sprite{display:inline-flex;width:24px;height:24px;margin-right:10px}
+ nav .sprite svg{width:100%;height:100%}
+ nav a,[data-period=day] nav .active{padding-inline:10px;min-height:44px}
+ #menu[aria-expanded=true] b:nth-child(2){visibility:hidden}
+ #menu[aria-expanded=true] b:first-child{transform:translateY(6px) rotate(45deg)}
+ #menu[aria-expanded=true] b:last-child{transform:translateY(-6px) rotate(-45deg)}
  nav a.active{color:var(--link);background:var(--lit);padding-left:8px}
  nav a.active:after{display:none}
  .front{grid-template-columns:1fr;gap:24px}
@@ -234,6 +257,7 @@ footer{display:flex;justify-content:space-between;padding:28px 0 40px}
  html[data-period] .contacts{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
  .contacts .email{grid-column:1/-1}
  .contacts a{min-height:28px}
+ footer{font-size:14px}
  .front{padding:24px 0}
  .news li{display:block}
  time{display:block;font-size:14px;margin-bottom:2px}
@@ -347,6 +371,8 @@ footer{display:flex;justify-content:space-between;padding:28px 0 40px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
 .filters button{font-size:15px;line-height:1;padding:10px;border:2px solid transparent;color:var(--soft)}
 .filters b{margin-left:3px;font-family:Consolas,monospace}
+.filters b{display:inline-block;min-width:1.4em;background:var(--well);padding:3px;color:var(--soft);box-shadow:inset 0 -2px var(--rule)}
+.filters [aria-pressed=true] b{background:var(--link);color:var(--paper);box-shadow:none}
 .filters button:hover{color:var(--accent);background:var(--well)}
 .filters [aria-pressed=true]{border-color:var(--line);box-shadow:0 3px var(--shade);color:var(--title);background:var(--face);font-weight:bold}
 .year-group,.service-row{display:grid;grid-template-columns:124px minmax(0,1fr);padding:26px 0;border-bottom:1px solid var(--rule)}
@@ -356,15 +382,16 @@ footer{display:flex;justify-content:space-between;padding:28px 0 40px}
 .citation:not([hidden])~.citation{margin-top:20px;padding-top:20px;border-top:1px dashed var(--rule)}
 .citation .authors{margin:5px 0 2px}
 .citation .authors strong{font-weight:bold}
-.citation .resources{white-space:nowrap;padding-left:4px}
+.citation .resources{padding-left:4px}
 .citation .authors a:hover{color:var(--link)}
 .citation .contribution{font-size:14px;color:var(--soft)}
 .service-row h2{margin:0 0 7px}
+.service-row .mini{width:20px;height:20px;margin-right:8px;vertical-align:-2px}
 .service-row p{max-width:72ch;line-height:1.65}
 .timeline{list-style:none;padding:0;margin:0 0 0 15px}
 .timeline li{padding:0 0 24px 24px;position:relative}
 .timeline li:not(:last-child):before{content:"";position:absolute;left:-1px;top:9px;height:100%;border-left:2px dashed var(--rule)}
-.timeline li:after{content:"";position:absolute;left:-6px;top:5px;width:8px;height:8px;background:var(--lit);border:2px solid var(--line)}
+.timeline li:after{content:"";position:absolute;left:-7px;top:5px;width:14px;height:14px;background:var(--line);box-shadow:inset 0 0 0 3px var(--line),inset 0 0 0 6px var(--edge);clip-path:polygon(0 25%,25% 25%,25% 0,75% 0,75% 25%,100% 25%,100% 75%,75% 75%,75% 100%,25% 100%,25% 75%,0 75%);background-color:var(--title)}
 .timeline h3{margin:4px 0}
 .timeline .date{color:var(--accent);font:bold 15px/1.45 Consolas,monospace}
 .timeline p{line-height:1.6}
@@ -372,7 +399,6 @@ footer{display:flex;justify-content:space-between;padding:28px 0 40px}
 
 .directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 16px}
 .directory a{display:flex;align-items:center;gap:9px;min-height:30px}
-.directory .icon{flex:none;width:18px;height:18px}
 .directory a:hover .icon{transform:translateY(-2px)}
 .address h2 [lang]{font-weight:normal;font-size:18px;color:var(--soft)}
 .address p{line-height:1.8}
@@ -426,12 +452,12 @@ footer{display:flex;justify-content:space-between;padding:28px 0 40px}
 <div class="wrap bar">
 <a href="/" class="mark"><span class="sprite" data-sprite="cat"></span>Yongrui Xiao</a>
 <button id="menu" aria-controls="pages" aria-expanded="false" aria-label="Menu"><b></b><b></b><b></b></button>
-<nav id="pages" aria-label="Main"><a href="/" class="active" aria-current="page">Home</a>
-<a href="/research/">Research</a>
-<a href="/publications/">Publications</a>
-<a href="/experience/">Experience</a>
-<a href="/academic-service/">Academic Service</a>
-<a href="/contact/">Contact</a></nav>
+<nav id="pages" aria-label="Main"><a href="/" class="active" aria-current="page"><span class="sprite" data-sprite="cat" aria-hidden="true"></span>Home</a>
+<a href="/research/"><span class="sprite" data-sprite="flask" aria-hidden="true"></span>Research</a>
+<a href="/publications/"><span class="sprite" data-sprite="book" aria-hidden="true"></span>Publications</a>
+<a href="/experience/"><span class="sprite" data-sprite="case" aria-hidden="true"></span>Experience</a>
+<a href="/academic-service/"><span class="sprite" data-sprite="lecture" aria-hidden="true"></span>Academic Service</a>
+<a href="/contact/"><span class="sprite" data-sprite="letter" aria-hidden="true"></span>Contact</a></nav>
 <details id="scenery">
 <summary id="scene-toggle" aria-controls="scene-panel" title="Change the season and time of day">
 <svg class="sun" aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#995224" d="M7 0h2v3H7zM7 13h2v3H7zM0 7h3v2H0zM13 7h3v2h-3zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2zM6 4h4v1h1v1h1v4h-1v1h-1v1H6v-1H5v-1H4V6h1V5h1z"/><path fill="#ffb024" d="M6 5h4v1h1v4h-1v1H6v-1H5V6h1z"/><path fill="#ffef83" d="M6 6h3v1H7v2H6z"/></svg>
@@ -460,28 +486,28 @@ footer{display:flex;justify-content:space-between;padding:28px 0 40px}
 <div class="scene lab" aria-hidden="true"><img data-weather="spring" alt="" loading="lazy" src="/assets/spring-night.png"><img data-weather="summer" alt="" loading="lazy" src="/assets/summer-night.png"><img data-weather="autumn" alt="" loading="lazy" src="/assets/autumn-night.png"><img data-weather="winter" alt="" loading="lazy" src="/assets/winter-night.png"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><div class="weather"><span style="left:7%;animation-delay:-0s;animation-duration:10s"></span><span style="left:44%;animation-delay:-7.3s;animation-duration:13s"></span><span style="left:81%;animation-delay:-1.5999999999999996s;animation-duration:16s"></span><span style="left:24%;animation-delay:-8.899999999999999s;animation-duration:12s"></span><span style="left:61%;animation-delay:-3.1999999999999993s;animation-duration:15s"></span><span style="left:4%;animation-delay:-10.5s;animation-duration:11s"></span><span style="left:41%;animation-delay:-4.799999999999997s;animation-duration:14s"></span></div></div>
 <p class="bio">I received my PhD from the <a href="https://www.surrey.ac.uk/" target="_blank" rel="noopener noreferrer" >University of Surrey</a> in 2026.</p>
 <div class="contacts"><a class="email" href="mailto:yongruixiao@scut.edu.cn" target="_blank" rel="noopener noreferrer" aria-label="Work email: yongruixiao@scut.edu.cn">
-      <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
+      <svg class="icon" data-badge="work-mail" aria-hidden="true" focusable="false" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#482e2a" d="M0 1h16v1h-16zM0 2h1v1h-1zM15 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM0 4h1v1h-1zM3 4h1v1h-1zM12 4h1v1h-1zM15 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM11 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM5 6h1v1h-1zM10 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM6 7h4v1h-4zM15 7h1v1h-1zM0 8h1v1h-1zM5 8h1v1h-1zM10 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM4 9h1v1h-1zM11 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM3 10h1v1h-1zM12 10h1v1h-1zM15 10h1v1h-1zM0 11h1v1h-1zM15 11h1v1h-1zM0 12h1v1h-1zM15 12h1v1h-1zM0 13h16v1h-16z"/><path fill="#fff8df" d="M1 2h14v1h-14zM3 3h10v1h-10zM4 4h8v1h-8zM5 5h6v1h-6zM6 6h4v1h-4zM4 10h1v1h-1zM11 10h1v1h-1z"/><path fill="#c07835" d="M1 3h1v1h-1zM14 3h1v1h-1zM2 4h1v1h-1zM13 4h1v1h-1zM3 5h1v1h-1zM12 5h1v1h-1zM4 6h1v1h-1zM11 6h1v1h-1zM5 7h1v1h-1zM10 7h1v1h-1zM4 8h1v1h-1zM11 8h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1z"/><path fill="#ffda83" d="M1 4h1v1h-1zM14 4h1v1h-1zM1 5h2v1h-2zM13 5h2v1h-2zM1 6h3v1h-3zM12 6h3v1h-3zM1 7h4v1h-4zM11 7h4v1h-4zM1 8h3v1h-3zM12 8h3v1h-3zM1 9h2v1h-2zM13 9h2v1h-2zM1 10h1v1h-1zM5 10h1v1h-1zM10 10h1v1h-1zM14 10h1v1h-1zM3 11h10v1h-10z"/><path fill="#973739" d="M6 8h4v1h-4zM5 9h2v1h-2zM9 9h2v1h-2zM6 10h4v1h-4z"/><path fill="#d7553e" d="M7 9h2v1h-2z"/><path fill="#f8b749" d="M2 11h1v1h-1zM13 11h1v1h-1zM1 12h14v1h-14z"/></svg>
       <span>yongruixiao@scut.edu.cn</span>
     </a><a class="email" href="mailto:iroayxiao@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Personal email: iroayxiao@gmail.com">
-      <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
+      <svg class="icon" data-badge="personal-mail" aria-hidden="true" focusable="false" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#482e2a" d="M0 1h16v1h-16zM0 2h1v1h-1zM15 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM0 4h1v1h-1zM3 4h1v1h-1zM12 4h1v1h-1zM15 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM11 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM5 6h1v1h-1zM10 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM6 7h4v1h-4zM15 7h1v1h-1zM0 8h1v1h-1zM5 8h1v1h-1zM10 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM4 9h1v1h-1zM11 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM3 10h1v1h-1zM12 10h1v1h-1zM15 10h1v1h-1zM0 11h1v1h-1zM15 11h1v1h-1zM0 12h1v1h-1zM15 12h1v1h-1zM0 13h16v1h-16z"/><path fill="#fff8df" d="M1 2h14v1h-14zM3 3h10v1h-10zM4 4h8v1h-8zM5 5h6v1h-6zM6 6h4v1h-4zM4 10h1v1h-1zM11 10h1v1h-1z"/><path fill="#c07835" d="M1 3h1v1h-1zM14 3h1v1h-1zM2 4h1v1h-1zM13 4h1v1h-1zM3 5h1v1h-1zM12 5h1v1h-1zM4 6h1v1h-1zM11 6h1v1h-1zM5 7h1v1h-1zM10 7h1v1h-1zM4 8h1v1h-1zM11 8h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1z"/><path fill="#ffda83" d="M1 4h1v1h-1zM14 4h1v1h-1zM1 5h2v1h-2zM13 5h2v1h-2zM1 6h3v1h-3zM12 6h3v1h-3zM1 7h4v1h-4zM11 7h4v1h-4zM1 8h3v1h-3zM12 8h3v1h-3zM1 9h2v1h-2zM13 9h2v1h-2zM1 10h1v1h-1zM5 10h1v1h-1zM10 10h1v1h-1zM14 10h1v1h-1zM3 11h10v1h-10z"/><path fill="#125354" d="M6 8h4v1h-4zM5 9h2v1h-2zM9 9h2v1h-2zM6 10h4v1h-4z"/><path fill="#6ad5bc" d="M7 9h2v1h-2z"/><path fill="#f8b749" d="M2 11h1v1h-1zM13 11h1v1h-1zM1 12h14v1h-14z"/></svg>
       <span>iroayxiao@gmail.com</span>
     </a><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=i1UuxzwAAAAJ" target="_blank" rel="noopener noreferrer">
-      <svg class="icon icon--scholar" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M390.9 298.5c0 0 0 .1 .1 .1c9.2 19.4 14.4 41.1 14.4 64C405.3 445.1 338.5 512 256 512s-149.3-66.9-149.3-149.3c0-22.9 5.2-44.6 14.4-64h0c1.7-3.6 3.6-7.2 5.6-10.7c4.4-7.6 9.4-14.7 15-21.3c27.4-32.6 68.5-53.3 114.4-53.3c33.6 0 64.6 11.1 89.6 29.9c9.1 6.9 17.4 14.7 24.8 23.5c5.6 6.6 10.6 13.8 15 21.3c2 3.4 3.8 7 5.5 10.5zm26.4-18.8c-30.1-58.4-91-98.4-161.3-98.4s-131.2 40-161.3 98.4L0 202.7 256 0 512 202.7l-94.7 77.1z"/></svg>
+      <svg class="icon" data-badge="scholar" aria-hidden="true" focusable="false" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#482e2a" d="M7 0h2v1h-2zM5 1h2v1h-2zM9 1h2v1h-2zM3 2h2v1h-2zM11 2h2v1h-2zM1 3h2v1h-2zM13 3h2v1h-2zM0 4h1v1h-1zM15 4h1v1h-1zM1 5h2v1h-2zM13 5h2v1h-2zM3 6h2v1h-2zM11 6h2v1h-2zM5 7h2v1h-2zM9 7h2v1h-2zM7 8h2v1h-2zM1 9h1v1h-1zM3 9h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1z"/><path fill="#9ddaf4" d="M7 1h2v1h-2zM5 2h2v1h-2zM3 3h2v1h-2zM1 4h2v1h-2zM5 9h6v1h-6zM5 10h1v1h-1zM8 10h3v1h-3zM5 11h4v1h-4zM5 12h2v1h-2z"/><path fill="#4397cc" d="M7 2h4v1h-4zM5 3h8v1h-8zM3 4h5v1h-5zM3 5h3v1h-3zM9 11h2v1h-2zM7 12h4v1h-4zM6 13h4v1h-4z"/><path fill="#255482" d="M8 4h7v1h-7zM6 5h7v1h-7zM5 6h6v1h-6zM7 7h2v1h-2zM5 8h2v1h-2zM9 8h2v1h-2zM4 9h1v1h-1zM11 9h1v1h-1zM4 10h1v1h-1zM11 10h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM4 12h1v1h-1zM11 12h1v1h-1zM5 13h1v1h-1zM10 13h1v1h-1zM6 14h4v1h-4z"/><path fill="#f8b749" d="M2 6h1v1h-1zM2 7h1v1h-1zM2 8h1v1h-1zM2 9h1v1h-1z"/><path fill="#c07835" d="M2 10h1v1h-1z"/><path fill="#fff8df" d="M6 10h2v1h-2z"/></svg>
       <span>Google Scholar</span>
     </a><a href="https://github.com/IroayX" target="_blank" rel="noopener noreferrer">
-      <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+      <svg class="icon" data-badge="github" aria-hidden="true" focusable="false" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#312b43" d="M5 0h6v1h-6zM3 1h2v1h-2zM11 1h2v1h-2zM2 2h12v1h-12zM1 3h2v1h-2zM4 3h8v1h-8zM13 3h2v1h-2zM1 4h2v1h-2zM13 4h2v1h-2zM0 5h3v1h-3zM13 5h3v1h-3zM0 6h2v1h-2zM14 6h2v1h-2zM0 7h2v1h-2zM14 7h2v1h-2zM0 8h3v1h-3zM13 8h3v1h-3zM0 9h4v1h-4zM12 9h4v1h-4zM1 10h5v1h-5zM10 10h5v1h-5zM1 11h1v1h-1zM4 11h2v1h-2zM10 11h5v1h-5zM2 12h2v1h-2zM10 12h4v1h-4zM3 13h3v1h-3zM10 13h3v1h-3zM5 14h1v1h-1zM10 14h1v1h-1z"/><path fill="#726385" d="M5 1h6v1h-6z"/><path fill="#fff8df" d="M3 3h1v1h-1zM12 3h1v1h-1zM3 4h10v1h-10zM3 5h10v1h-10zM2 6h12v1h-12zM2 7h12v1h-12zM3 8h10v1h-10zM4 9h8v1h-8zM6 10h4v1h-4zM2 11h2v1h-2zM6 11h4v1h-4zM4 12h6v1h-6zM6 13h4v1h-4zM6 14h4v1h-4z"/></svg>
       <span>GitHub</span>
     </a><a href="https://orcid.org/0000-0001-5623-1009" target="_blank" rel="noopener noreferrer">
-      <svg class="icon icon--orcid" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M294.75 188.19h-45.92V342h47.47c67.62 0 83.12-51.34 83.12-76.91 0-41.64-26.54-76.9-84.67-76.9zM256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm-80.79 360.76h-29.84v-207.5h29.84zm-14.92-231.14a19.57 19.57 0 1 1 19.57-19.57 19.64 19.64 0 0 1-19.57 19.57zM300 369h-81V161.26h80.6c76.73 0 110.44 54.83 110.44 103.85C410 318.39 368.38 369 300 369z"/></svg>
+      <svg class="icon" data-badge="orcid" aria-hidden="true" focusable="false" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#385b30" d="M5 0h6v1h-6zM3 1h2v1h-2zM11 1h2v1h-2zM2 2h1v1h-1zM13 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM0 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM15 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM3 14h2v1h-2zM11 14h2v1h-2zM5 15h6v1h-6z"/><path fill="#b6e466" d="M5 1h6v1h-6zM3 2h2v1h-2zM12 2h1v1h-1zM2 3h2v1h-2zM2 4h1v1h-1zM1 5h1v1h-1zM1 6h1v1h-1zM1 7h1v1h-1zM1 8h1v1h-1z"/><path fill="#71ac3d" d="M5 2h7v1h-7zM4 3h10v1h-10zM3 4h1v1h-1zM6 4h1v1h-1zM11 4h3v1h-3zM2 5h2v1h-2zM6 5h1v1h-1zM9 5h1v1h-1zM12 5h3v1h-3zM2 6h5v1h-5zM9 6h2v1h-2zM13 6h2v1h-2zM2 7h2v1h-2zM6 7h1v1h-1zM9 7h2v1h-2zM13 7h2v1h-2zM2 8h2v1h-2zM6 8h1v1h-1zM9 8h2v1h-2zM13 8h2v1h-2zM1 9h3v1h-3zM6 9h1v1h-1zM9 9h2v1h-2zM13 9h2v1h-2zM1 10h3v1h-3zM6 10h1v1h-1zM9 10h1v1h-1zM12 10h3v1h-3zM2 11h2v1h-2zM6 11h1v1h-1zM11 11h3v1h-3zM2 12h12v1h-12zM3 13h10v1h-10zM5 14h6v1h-6z"/><path fill="#fff8df" d="M4 4h2v1h-2zM7 4h4v1h-4zM4 5h2v1h-2zM7 5h2v1h-2zM10 5h2v1h-2zM7 6h2v1h-2zM11 6h2v1h-2zM4 7h2v1h-2zM7 7h2v1h-2zM11 7h2v1h-2zM4 8h2v1h-2zM7 8h2v1h-2zM11 8h2v1h-2zM4 9h2v1h-2zM7 9h2v1h-2zM11 9h2v1h-2zM4 10h2v1h-2zM7 10h2v1h-2zM10 10h2v1h-2zM4 11h2v1h-2zM7 11h4v1h-4z"/></svg>
       <span>ORCID</span>
     </a><a href="https://www.linkedin.com/in/yongrui-xiao-063958253/" target="_blank" rel="noopener noreferrer">
-      <svg class="icon icon--linkedin" aria-hidden="true" focusable="false" viewBox="0 0 448 512"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg>
+      <svg class="icon" data-badge="linkedin" aria-hidden="true" focusable="false" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#255482" d="M1 0h14v1h-14zM0 1h1v1h-1zM15 1h1v1h-1zM0 2h1v1h-1zM14 2h2v1h-2zM0 3h1v1h-1zM14 3h2v1h-2zM0 4h1v1h-1zM14 4h2v1h-2zM0 5h1v1h-1zM14 5h2v1h-2zM0 6h1v1h-1zM14 6h2v1h-2zM0 7h1v1h-1zM14 7h2v1h-2zM0 8h1v1h-1zM14 8h2v1h-2zM0 9h1v1h-1zM14 9h2v1h-2zM0 10h1v1h-1zM14 10h2v1h-2zM0 11h1v1h-1zM14 11h2v1h-2zM0 12h1v1h-1zM14 12h2v1h-2zM0 13h1v1h-1zM14 13h2v1h-2zM0 14h16v1h-16zM1 15h14v1h-14z"/><path fill="#9ddaf4" d="M1 1h14v1h-14zM1 2h1v1h-1zM1 3h1v1h-1zM1 4h1v1h-1zM1 5h1v1h-1zM1 6h1v1h-1zM1 7h1v1h-1zM1 8h1v1h-1zM1 9h1v1h-1zM1 10h1v1h-1zM1 11h1v1h-1zM1 12h1v1h-1zM1 13h1v1h-1z"/><path fill="#4397cc" d="M2 2h12v1h-12zM2 3h1v1h-1zM5 3h9v1h-9zM2 4h1v1h-1zM5 4h9v1h-9zM2 5h12v1h-12zM2 6h1v1h-1zM5 6h2v1h-2zM9 6h1v1h-1zM12 6h2v1h-2zM2 7h1v1h-1zM5 7h2v1h-2zM13 7h1v1h-1zM2 8h1v1h-1zM5 8h2v1h-2zM9 8h2v1h-2zM13 8h1v1h-1zM2 9h1v1h-1zM5 9h2v1h-2zM9 9h2v1h-2zM13 9h1v1h-1zM2 10h1v1h-1zM5 10h2v1h-2zM9 10h2v1h-2zM13 10h1v1h-1zM2 11h1v1h-1zM5 11h2v1h-2zM9 11h2v1h-2zM13 11h1v1h-1zM2 12h1v1h-1zM5 12h2v1h-2zM9 12h2v1h-2zM13 12h1v1h-1zM2 13h12v1h-12z"/><path fill="#fff8df" d="M3 3h2v1h-2zM3 4h2v1h-2zM3 6h2v1h-2zM7 6h2v1h-2zM10 6h2v1h-2zM3 7h2v1h-2zM7 7h6v1h-6zM3 8h2v1h-2zM7 8h2v1h-2zM11 8h2v1h-2zM3 9h2v1h-2zM7 9h2v1h-2zM11 9h2v1h-2zM3 10h2v1h-2zM7 10h2v1h-2zM11 10h2v1h-2zM3 11h2v1h-2zM7 11h2v1h-2zM11 11h2v1h-2zM3 12h2v1h-2zM7 12h2v1h-2zM11 12h2v1h-2z"/></svg>
       <span>LinkedIn</span>
     </a><a href="https://www.researchgate.net/profile/Yongrui-Xiao" target="_blank" rel="noopener noreferrer">
-      <svg class="icon icon--researchgate" aria-hidden="true" focusable="false" viewBox="0 0 448 512"><path d="M0 32v448h448V32H0zm262.2 334.4c-6.6 3-33.2 6-50-14.2-9.2-10.6-25.3-33.3-42.2-63.6-8.9 0-14.7 0-21.4-.6v46.4c0 23.5 6 21.2 25.8 23.9v8.1c-6.9-.3-23.1-.8-35.6-.8-13.1 0-26.1.6-33.6.8v-8.1c15.5-2.9 22-1.3 22-23.9V225c0-22.6-6.4-21-22-23.9V193c25.8 1 53.1-.6 70.9-.6 31.7 0 55.9 14.4 55.9 45.6 0 21.1-16.7 42.2-39.2 47.5 13.6 24.2 30 45.6 42.2 58.9 7.2 7.8 17.2 14.7 27.2 14.7v7.3zm22.9-135c-23.3 0-32.2-15.7-32.2-32.2V167c0-12.2 8.8-30.4 34-30.4s30.4 17.9 30.4 17.9l-10.7 7.2s-5.5-12.5-19.7-12.5c-7.9 0-19.7 7.3-19.7 19.7v26.8c0 13.4 6.6 23.3 17.9 23.3 14.1 0 21.5-10.9 21.5-26.8h-17.9v-10.7h30.4c0 20.5 4.7 49.9-34 49.9zm-116.5 44.7c-9.4 0-13.6-.3-20-.8v-69.7c6.4-.6 15-.6 22.5-.6 23.3 0 37.2 12.2 37.2 34.5 0 21.9-15 36.6-39.7 36.6z"/></svg>
+      <svg class="icon" data-badge="researchgate" aria-hidden="true" focusable="false" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#125354" d="M1 0h14v1h-14zM0 1h1v1h-1zM15 1h1v1h-1zM0 2h1v1h-1zM15 2h1v1h-1zM0 3h1v1h-1zM15 3h1v1h-1zM0 4h1v1h-1zM15 4h1v1h-1zM0 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM15 10h1v1h-1zM0 11h1v1h-1zM15 11h1v1h-1zM0 12h1v1h-1zM15 12h1v1h-1zM0 13h1v1h-1zM15 13h1v1h-1zM0 14h16v1h-16zM1 15h14v1h-14z"/><path fill="#6ad5bc" d="M1 1h14v1h-14zM1 2h1v1h-1zM1 3h1v1h-1zM1 4h1v1h-1zM1 5h1v1h-1zM1 6h1v1h-1zM1 7h1v1h-1zM1 8h1v1h-1zM1 9h1v1h-1zM1 10h1v1h-1zM1 11h1v1h-1zM1 12h1v1h-1zM1 13h1v1h-1z"/><path fill="#138378" d="M2 2h13v1h-13zM2 3h9v1h-9zM14 3h1v1h-1zM2 4h8v1h-8zM11 4h4v1h-4zM7 5h3v1h-3zM11 5h1v1h-1zM14 5h1v1h-1zM2 6h1v1h-1zM5 6h2v1h-2zM9 6h1v1h-1zM11 6h2v1h-2zM14 6h1v1h-1zM2 7h1v1h-1zM5 7h2v1h-2zM9 7h2v1h-2zM14 7h1v1h-1zM2 8h1v1h-1zM5 8h2v1h-2zM9 8h6v1h-6zM2 9h1v1h-1zM8 9h7v1h-7zM2 10h1v1h-1zM5 10h1v1h-1zM8 10h7v1h-7zM2 11h1v1h-1zM5 11h2v1h-2zM9 11h6v1h-6zM6 12h2v1h-2zM10 12h5v1h-5zM2 13h13v1h-13z"/><path fill="#fff8df" d="M11 3h3v1h-3zM10 4h1v1h-1zM2 5h5v1h-5zM10 5h1v1h-1zM12 5h2v1h-2zM3 6h2v1h-2zM7 6h2v1h-2zM10 6h1v1h-1zM13 6h1v1h-1zM3 7h2v1h-2zM7 7h2v1h-2zM11 7h3v1h-3zM3 8h2v1h-2zM7 8h2v1h-2zM3 9h5v1h-5zM3 10h2v1h-2zM6 10h2v1h-2zM3 11h2v1h-2zM7 11h2v1h-2zM2 12h4v1h-4zM8 12h2v1h-2z"/></svg>
       <span>ResearchGate</span>
     </a><a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer">
-      <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M243.4 2.6l-224 96c-14 6-21.8 21-18.7 35.8S16.8 160 32 160l0 8c0 13.3 10.7 24 24 24l400 0c13.3 0 24-10.7 24-24l0-8c15.2 0 28.3-10.7 31.3-25.6s-4.8-29.9-18.7-35.8l-224-96c-8-3.4-17.2-3.4-25.2 0zM128 224l-64 0 0 196.3c-.6 .3-1.2 .7-1.8 1.1l-48 32c-11.7 7.8-17 22.4-12.9 35.9S17.9 512 32 512l448 0c14.1 0 26.5-9.2 30.6-22.7s-1.1-28.1-12.9-35.9l-48-32c-.6-.4-1.2-.7-1.8-1.1L448 224l-64 0 0 192-40 0 0-192-64 0 0 192-48 0 0-192-64 0 0 192-40 0 0-192zM256 64a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg>
+      <svg class="icon" data-badge="scut" aria-hidden="true" focusable="false" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#482e2a" d="M7 0h2v1h-2zM5 1h2v1h-2zM9 1h2v1h-2zM3 2h2v1h-2zM11 2h2v1h-2zM1 3h2v1h-2zM13 3h2v1h-2zM0 4h1v1h-1zM15 4h1v1h-1zM0 5h16v1h-16zM1 6h1v1h-1zM14 6h1v1h-1zM2 7h12v1h-12zM2 8h1v1h-1zM5 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM5 10h1v1h-1zM7 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM1 12h14v1h-14zM1 13h1v1h-1zM14 13h1v1h-1zM0 14h1v1h-1zM15 14h1v1h-1zM0 15h16v1h-16z"/><path fill="#d7553e" d="M7 1h2v1h-2zM5 2h2v1h-2zM9 2h2v1h-2zM3 3h3v1h-3zM10 3h3v1h-3zM1 4h14v1h-14z"/><path fill="#f8b749" d="M7 2h2v1h-2zM6 3h1v1h-1zM9 3h1v1h-1zM1 14h14v1h-14z"/><path fill="#fff8df" d="M7 3h2v1h-2zM3 8h1v1h-1zM3 9h1v1h-1zM3 10h1v1h-1zM3 11h1v1h-1z"/><path fill="#ffda83" d="M2 6h12v1h-12zM2 13h12v1h-12z"/><path fill="#c07835" d="M4 8h1v1h-1zM8 8h1v1h-1zM12 8h1v1h-1zM4 9h1v1h-1zM8 9h1v1h-1zM12 9h1v1h-1zM4 10h1v1h-1zM8 10h1v1h-1zM12 10h1v1h-1zM4 11h1v1h-1zM8 11h1v1h-1zM12 11h1v1h-1z"/></svg>
       <span>SCUT profile</span>
     </a></div>
 </section>
@@ -495,7 +521,7 @@ footer{display:flex;justify-content:space-between;padding:28px 0 40px}
 <ul><li><time datetime="2026-12">2026.12</time><span>Our paper on safe early stopping in closed-loop battery testing was accepted at <a href="https://openreview.net/forum?id=mZMPjxp2x1" target="_blank" rel="noopener noreferrer" >ICLR 2027</a>.</span></li>
 <li><time datetime="2026-11-06">2026.11.06</time><span>Our review on optimisation of topical and transdermal pharmaceutical formulations was published in <a href="https://doi.org/10.1002/sys3.70047" target="_blank" rel="noopener noreferrer" >SmartSys</a>.</span></li>
 <li><time datetime="2026-10">2026.10</time><span>I joined <a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer" >South China University of Technology</a> as a postdoctoral researcher.</span></li></ul>
-<details><summary>Earlier news</summary><ul><li><time datetime="2026-08">2026.08</time><span>Our paper on early stopping for solid-state battery cycling tests was published in the <a href="https://doi.org/10.1109/ICIEA69691.2026.11760248" target="_blank" rel="noopener noreferrer" >ICIEA 2026</a> proceedings.</span></li>
+<details><summary><svg class="mini disclose" aria-hidden="true" focusable="false" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M8 2h2v2h2v2h2v1h1v2h-1v1h-2v2h-2v2H8v-2h1v-2h2V9H1V7h10V6H9V4H8z"/></svg>Earlier news</summary><ul><li><time datetime="2026-08">2026.08</time><span>Our paper on early stopping for solid-state battery cycling tests was published in the <a href="https://doi.org/10.1109/ICIEA69691.2026.11760248" target="_blank" rel="noopener noreferrer" >ICIEA 2026</a> proceedings.</span></li>
 <li><time datetime="2026-07-15">2026.07.15</time><span>Our paper on active learning-based adaptive formulation optimisation was published in <a href="https://doi.org/10.1016/j.cherd.2026.07.035" target="_blank" rel="noopener noreferrer" >Chemical Engineering Research and Design</a>.</span></li>
 <li><time datetime="2026-06-09">2026.06.09</time><span>Our study comparing IVRT and synthetic-membrane permeation for early formulation screening was published in <a href="https://doi.org/10.1039/D6PM00035E" target="_blank" rel="noopener noreferrer" >RSC Pharmaceutics</a>.</span></li>
 <li><time datetime="2026-05-10">2026.05.10</time><span>Our paper on confidence-bound early stopping with sequential calibration was published in <a href="https://doi.org/10.1016/j.cherd.2026.05.013" target="_blank" rel="noopener noreferrer" >Chemical Engineering Research and Design</a>.</span></li>
@@ -512,45 +538,68 @@ footer{display:flex;justify-content:space-between;padding:28px 0 40px}
   <div><h3><a href="https://openreview.net/forum?id=mZMPjxp2x1" target="_blank" rel="noopener noreferrer" >Validity by Design: The Price of Safe Early Stopping in Closed-Loop Battery Testing</a></h3>
   <p class="authors"><a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer" ><strong>Yongrui Xiao</strong></a>, <a href="https://www.surrey.ac.uk/people/kai-yang" target="_blank" rel="noopener noreferrer" >Kai Yang</a>, <a href="https://www2.scut.edu.cn/ce/2026/0526/c2421a627910/page.htm" target="_blank" rel="noopener noreferrer" >Weiyuan Huang</a></p>
   <p class="venue"><em>International Conference on Learning Representations (ICLR 2027), accepted.</em></p>
-  <p class="resources"><a href="https://openreview.net/forum?id=mZMPjxp2x1" target="_blank" rel="noopener noreferrer" >[OpenReview]</a></p></div>
+  <p class="resources"><a href="https://openreview.net/forum?id=mZMPjxp2x1" target="_blank" rel="noopener noreferrer" ><svg class="mini " aria-hidden="true" focusable="false" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#70412c" d="M1 1h14v1h1v10h-1v1H8v1H7v1H6v1H4v-3H1v-1H0V2h1z"/>
+    <path fill="#ffd174" d="M1 2h14v10H7v1H6v1H5v-2H1z"/>
+    <path fill="#863f24" d="M3 6h2v2H3zM7 6h2v2H7zM11 6h2v2h-2z"/></svg>[OpenReview]</a></p></div>
 </article>
 <article>
   <a href="https://doi.org/10.1016/j.cherd.2026.05.013" target="_blank" rel="noopener noreferrer" class="fig"><img alt="CBES framework connecting offline sequential calibration with online confidence-bound early stopping." loading="lazy" src="/assets/cbes-2026.png"></a>
   <div><h3><a href="https://doi.org/10.1016/j.cherd.2026.05.013" target="_blank" rel="noopener noreferrer" >Confidence-bound early stopping of experiments with sequential calibration</a></h3>
   <p class="authors"><a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer" ><strong>Yongrui Xiao</strong></a>, <a href="https://www.liverpool.ac.uk/people/mengjia-zhu" target="_blank" rel="noopener noreferrer" >Mengjia Zhu</a>, <a href="https://www.surrey.ac.uk/people/yu-zhang" target="_blank" rel="noopener noreferrer" >Yu Zhang</a>, <a href="https://www.surrey.ac.uk/people/dimitrios-tsaoulidis" target="_blank" rel="noopener noreferrer" >Dimitrios Tsaoulidis</a>, <a href="https://www.surrey.ac.uk/people/tao-chen" target="_blank" rel="noopener noreferrer" >Tao Chen</a></p>
   <p class="venue"><em>Chemical Engineering Research and Design 230, 756–766 (2026).</em></p>
-  <p class="resources"><a href="https://doi.org/10.1016/j.cherd.2026.05.013" target="_blank" rel="noopener noreferrer" >[Paper]</a> <a href="https://github.com/IroayX/CBES" target="_blank" rel="noopener noreferrer" >[Code]</a> <a href="https://github.com/IroayX/CBES/blob/main/data/DATA1.csv" target="_blank" rel="noopener noreferrer" >[Data]</a></p></div>
+  <p class="resources"><a href="https://doi.org/10.1016/j.cherd.2026.05.013" target="_blank" rel="noopener noreferrer" ><svg class="mini " aria-hidden="true" focusable="false" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#fff2c6" d="M2 1h8v1h1v1h1v1h1v11H2z"/>
+    <path fill="#efb35d" d="M10 2h1v1h1v1h1v1h-3zM3 13h9v1H3z"/>
+    <path fill="#70412c" d="M2 0h8v1H3v13h9V5H9V1h1v3h3v11H2zM10 1h1v1h-1zM11 2h1v1h-1zM12 3h1v1h-1z"/>
+    <path fill="#14756d" d="M4 6h7v1H4zM4 8h7v1H4zM4 10h5v1H4z"/></svg>[Paper]</a> <a href="https://github.com/IroayX/CBES" target="_blank" rel="noopener noreferrer" ><svg class="mini " aria-hidden="true" focusable="false" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#352b3c" d="M1 2h14v1h1v10h-1v1H1v-1H0V3h1z"/>
+    <path fill="#198578" d="M1 3h14v2H1z"/><path fill="#ffdc85" d="M2 3h1v1H2zM4 3h1v1H4z"/>
+    <path fill="#9bf5d4" d="M3 6h2v1h1v1h1v2H6v1H5v1H3v-1h1v-1h1V8H4V7H3zM8 11h5v1H8z"/></svg>[Code]</a> <a href="https://github.com/IroayX/CBES/blob/main/data/DATA1.csv" target="_blank" rel="noopener noreferrer" ><svg class="mini " aria-hidden="true" focusable="false" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#243b51" d="M4 1h8v1h2v12h-2v1H4v-1H2V2h2z"/>
+    <path fill="#48a8bf" d="M3 5h2v1h6V5h2v3h-2v1H5V8H3zM3 10h2v1h6v-1h2v3h-2v1H5v-1H3z"/>
+    <path fill="#a7f3e8" d="M5 2h6v1h2v1h-2v1H5V4H3V3h2zM4 6h1v2H4zM4 11h1v2H4z"/></svg>[Data]</a></p></div>
 </article>
 <article>
   <a href="https://doi.org/10.1109/ICIEA69691.2026.11760248" target="_blank" rel="noopener noreferrer" class="fig"><img alt="Battery-test stopping comparisons showing false stop rates, stop rates and time-saved trade-offs." loading="lazy" src="/assets/iciea-2026.png"></a>
   <div><h3><a href="https://doi.org/10.1109/ICIEA69691.2026.11760248" target="_blank" rel="noopener noreferrer" >Confidence-Bound Early Stopping for Solid-State Battery Cycling Tests Using Early Electrochemical Signals</a></h3>
   <p class="authors"><a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer" ><strong>Yongrui Xiao</strong></a>, Zijian Wang, Hefu Ye, Kun Li, Bing Zhou, <a href="https://www.surrey.ac.uk/people/kai-yang" target="_blank" rel="noopener noreferrer" >Kai Yang</a>, <a href="https://www.surrey.ac.uk/people/tao-chen" target="_blank" rel="noopener noreferrer" >Tao Chen</a></p>
   <p class="venue"><em>2026 IEEE 21st Conference on Industrial Electronics and Applications (ICIEA), 1–6.</em></p>
-  <p class="resources"><a href="https://doi.org/10.1109/ICIEA69691.2026.11760248" target="_blank" rel="noopener noreferrer" >[Paper]</a></p></div>
+  <p class="resources"><a href="https://doi.org/10.1109/ICIEA69691.2026.11760248" target="_blank" rel="noopener noreferrer" ><svg class="mini " aria-hidden="true" focusable="false" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#fff2c6" d="M2 1h8v1h1v1h1v1h1v11H2z"/>
+    <path fill="#efb35d" d="M10 2h1v1h1v1h1v1h-3zM3 13h9v1H3z"/>
+    <path fill="#70412c" d="M2 0h8v1H3v13h9V5H9V1h1v3h3v11H2zM10 1h1v1h-1zM11 2h1v1h-1zM12 3h1v1h-1z"/>
+    <path fill="#14756d" d="M4 6h7v1H4zM4 8h7v1H4zM4 10h5v1H4z"/></svg>[Paper]</a></p></div>
 </article>
 <article>
   <a href="https://doi.org/10.1016/j.ijpharm.2025.125306" target="_blank" rel="noopener noreferrer" class="fig"><img alt="Ibuprofen formulation experiments comparing Bayesian optimisation with response surface methodology." loading="lazy" src="/assets/bo-rsm-2025.png"></a>
   <div><h3><a href="https://doi.org/10.1016/j.ijpharm.2025.125306" target="_blank" rel="noopener noreferrer" >Topical drug formulation for enhanced permeation: A comparison of Bayesian optimisation and response surface methodology with an ibuprofen-loaded poloxamer 407-based formulations case study</a></h3>
   <p class="authors"><a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer" ><strong>Yongrui Xiao</strong></a>, <a href="https://pharmacy.bg.ac.rs/o-fakultetu/asistenti-sa-doktoratom/4113/dr-sc-tanja-ili%C4%87/" target="_blank" rel="noopener noreferrer" >T. Ilić</a>, <a href="https://pharmacy.bg.ac.rs/o-fakultetu/istra%C5%BEiva%C4%8Di/6638/dr-sc-an%C4%91ela-to%C5%A1i%C4%87/" target="_blank" rel="noopener noreferrer" >A. Tošić</a>, <a href="https://pharmacy.bg.ac.rs/en/about-us/associate-professors/5566/branka-ivkovi%C4%87-phd/" target="_blank" rel="noopener noreferrer" >B. Ivković</a>, <a href="https://www.surrey.ac.uk/people/dimitrios-tsaoulidis" target="_blank" rel="noopener noreferrer" >Dimitrios Tsaoulidis</a>, <a href="https://www.pharmacy.bg.ac.rs/about-us/full-professors/1686/sne%C5%BEana-savi%C4%87-phd/" target="_blank" rel="noopener noreferrer" >S. Savić</a>, <a href="https://www.surrey.ac.uk/people/tao-chen" target="_blank" rel="noopener noreferrer" >Tao Chen</a></p>
   <p class="venue"><em>International Journal of Pharmaceutics 672, 125306 (2025).</em></p>
-  <p class="resources"><a href="https://doi.org/10.1016/j.ijpharm.2025.125306" target="_blank" rel="noopener noreferrer" >[Paper]</a> <a href="https://github.com/IroayX/CBES/blob/main/data/DATA1.csv" target="_blank" rel="noopener noreferrer" >[Data]</a></p></div>
+  <p class="resources"><a href="https://doi.org/10.1016/j.ijpharm.2025.125306" target="_blank" rel="noopener noreferrer" ><svg class="mini " aria-hidden="true" focusable="false" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#fff2c6" d="M2 1h8v1h1v1h1v1h1v11H2z"/>
+    <path fill="#efb35d" d="M10 2h1v1h1v1h1v1h-3zM3 13h9v1H3z"/>
+    <path fill="#70412c" d="M2 0h8v1H3v13h9V5H9V1h1v3h3v11H2zM10 1h1v1h-1zM11 2h1v1h-1zM12 3h1v1h-1z"/>
+    <path fill="#14756d" d="M4 6h7v1H4zM4 8h7v1H4zM4 10h5v1H4z"/></svg>[Paper]</a> <a href="https://github.com/IroayX/CBES/blob/main/data/DATA1.csv" target="_blank" rel="noopener noreferrer" ><svg class="mini " aria-hidden="true" focusable="false" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#243b51" d="M4 1h8v1h2v12h-2v1H4v-1H2V2h2z"/>
+    <path fill="#48a8bf" d="M3 5h2v1h6V5h2v3h-2v1H5V8H3zM3 10h2v1h6v-1h2v3h-2v1H5v-1H3z"/>
+    <path fill="#a7f3e8" d="M5 2h6v1h2v1h-2v1H5V4H3V3h2zM4 6h1v2H4zM4 11h1v2H4z"/></svg>[Data]</a></p></div>
 </article>
 <article>
   <a href="https://doi.org/10.1002/sys3.70047" target="_blank" rel="noopener noreferrer" class="fig"><img alt="Overview of statistical, machine-learning, high-throughput and autonomous approaches to topical and transdermal formulation optimisation." loading="lazy" src="/assets/smartsys-2026.png"></a>
   <div><h3><a href="https://doi.org/10.1002/sys3.70047" target="_blank" rel="noopener noreferrer" >Optimisation of Topical and Transdermal Pharmaceutical Formulations: Methods, Challenges and Opportunities</a></h3>
   <p class="authors"><a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer" ><strong>Yongrui Xiao</strong></a>, <a href="https://www.surrey.ac.uk/people/yu-zhang" target="_blank" rel="noopener noreferrer" >Yu Zhang</a>, <a href="https://www.surrey.ac.uk/people/chunlin-chen" target="_blank" rel="noopener noreferrer" >Chunlin Chen</a>, <a href="https://www.surrey.ac.uk/people/dimitrios-tsaoulidis" target="_blank" rel="noopener noreferrer" >Dimitrios Tsaoulidis</a>, <a href="https://www.surrey.ac.uk/people/kai-yang" target="_blank" rel="noopener noreferrer" >Kai Yang</a>, <a href="https://www.surrey.ac.uk/people/tao-chen" target="_blank" rel="noopener noreferrer" >Tao Chen</a></p>
   <p class="venue"><em>SmartSys 2(4), e70047 (2026).</em></p>
-  <p class="resources"><a href="https://doi.org/10.1002/sys3.70047" target="_blank" rel="noopener noreferrer" >[Paper]</a></p></div>
+  <p class="resources"><a href="https://doi.org/10.1002/sys3.70047" target="_blank" rel="noopener noreferrer" ><svg class="mini " aria-hidden="true" focusable="false" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#fff2c6" d="M2 1h8v1h1v1h1v1h1v11H2z"/>
+    <path fill="#efb35d" d="M10 2h1v1h1v1h1v1h-3zM3 13h9v1H3z"/>
+    <path fill="#70412c" d="M2 0h8v1H3v13h9V5H9V1h1v3h3v11H2zM10 1h1v1h-1zM11 2h1v1h-1zM12 3h1v1h-1z"/>
+    <path fill="#14756d" d="M4 6h7v1H4zM4 8h7v1H4zM4 10h5v1H4z"/></svg>[Paper]</a></p></div>
 </article>
 <article>
   <a href="https://doi.org/10.1016/j.compchemeng.2025.109224" target="_blank" rel="noopener noreferrer" class="fig"><img alt="Experimental decision-making loop using measured formulation data to continue or stop experiments." loading="lazy" src="/assets/edma-2025.png"></a>
   <div><h3><a href="https://doi.org/10.1016/j.compchemeng.2025.109224" target="_blank" rel="noopener noreferrer" >An early decision-making algorithm for accelerating topical drug formulation optimisation</a></h3>
   <p class="authors"><a href="https://www.surrey.ac.uk/people/yu-zhang" target="_blank" rel="noopener noreferrer" >Yu Zhang</a>, <a href="https://www.x-mol.com/groups/zxliang/people/132858" target="_blank" rel="noopener noreferrer" ><strong>Yongrui Xiao</strong></a>, <a href="https://www.surrey.ac.uk/people/dimitrios-tsaoulidis" target="_blank" rel="noopener noreferrer" >Dimitrios Tsaoulidis</a>, <a href="https://www.surrey.ac.uk/people/tao-chen" target="_blank" rel="noopener noreferrer" >Tao Chen</a></p>
   <p class="venue"><em>Computers &amp; Chemical Engineering 201, 109224 (2025).</em></p>
-  <p class="resources"><a href="https://doi.org/10.1016/j.compchemeng.2025.109224" target="_blank" rel="noopener noreferrer" >[Paper]</a></p></div>
+  <p class="resources"><a href="https://doi.org/10.1016/j.compchemeng.2025.109224" target="_blank" rel="noopener noreferrer" ><svg class="mini " aria-hidden="true" focusable="false" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#fff2c6" d="M2 1h8v1h1v1h1v1h1v11H2z"/>
+    <path fill="#efb35d" d="M10 2h1v1h1v1h1v1h-3zM3 13h9v1H3z"/>
+    <path fill="#70412c" d="M2 0h8v1H3v13h9V5H9V1h1v3h3v11H2zM10 1h1v1h-1zM11 2h1v1h-1zM12 3h1v1h-1z"/>
+    <path fill="#14756d" d="M4 6h7v1H4zM4 8h7v1H4zM4 10h5v1H4z"/></svg>[Paper]</a></p></div>
 </article>
 </section>
-<footer><a href="#top" data-up>↑ Back to top</a><a href="/publications/">All publications →</a></footer>
+<footer><a href="#top" data-up><svg class="mini up" aria-hidden="true" focusable="false" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M8 2h2v2h2v2h2v1h1v2h-1v1h-2v2h-2v2H8v-2h1v-2h2V9H1V7h10V6H9V4H8z"/></svg>Back to top</a><a href="/publications/">All publications<svg class="mini next" aria-hidden="true" focusable="false" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M8 2h2v2h2v2h2v1h1v2h-1v1h-2v2h-2v2H8v-2h1v-2h2V9H1V7h10V6H9V4H8z"/></svg></a></footer>
 </div>
 </div>
 </main>
@@ -663,40 +712,5 @@ for(const button of filters)button.onclick=()=>{
  }
 };
 </script>
-<!-- Font Awesome profile icons, preserved from the existing homepage.
-Font Awesome Free 6.7.2
-Copyright 2024 Fonticons, Inc. (https://fontawesome.com)
-
-The inline SVG paths in components/profile-links.html are unchanged from the
-official Font Awesome Free 6.7.2 distribution by @fontawesome.
-
-SVG/JS icons: Creative Commons Attribution 4.0 International (CC BY 4.0).
-License: https://creativecommons.org/licenses/by/4.0/
-Full upstream license and attribution terms:
-https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/LICENSE.txt
-https://fontawesome.com/license/free
-
-The component retains a Font Awesome credit and license link in its HTML source.
-No Font Awesome font files, JavaScript or CSS have been included. Font Awesome
-fonts are licensed under SIL OFL 1.1 and its non-font/non-icon code under MIT;
-those additional license categories do not change the SVG icons' CC BY 4.0 terms.
-
-Official source URLs (verified HTTP 200 on 2026-11-17):
-https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/svgs/solid/envelope.svg
-https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/svgs/brands/github.svg
-https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/svgs/brands/orcid.svg
-https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/svgs/brands/linkedin-in.svg
-https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/svgs/brands/researchgate.svg
-https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/svgs/solid/building-columns.svg
-https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/svgs/solid/file-lines.svg
-
-Google Scholar (added 2026-12-18):
-https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/svgs/brands/google-scholar.svg
-
-Brand icons are trademarks of their respective owners and are used here solely
-to identify the corresponding linked services. Their presence does not imply
-endorsement by those services, Font Awesome or Fonticons, Inc.
-
--->
 </body>
 </html>
