@@ -352,10 +352,24 @@ footer .next{margin:0 0 0 5px}
 .chapter h1 .heading{display:flex}
 .chapter h1 .heading .letters{height:clamp(20px,2.5vw,32px);width:auto}
 .vista{width:100%;border:3px solid var(--line);box-shadow:0 3px var(--shade);background:var(--well);padding:3px}
-.vista .scene{width:100%;max-width:none;height:auto;aspect-ratio:3/1;overflow:hidden;border:0;box-shadow:none}
-.vista img{height:100%;width:100%;object-fit:cover;object-position:50% 57%}
-.vista .lab .weather{inset:0 24% 42% 24%}
-.vista .lab i{display:none}
+/* One panorama per chapter. Each atlas has day/night columns and seasonal rows.
+   Trim the panel edges inside the frame to hide seams at fractional pixel sizes. */
+.viewfinder{position:relative;aspect-ratio:3;overflow:hidden;--col:0;--row:1}
+[data-period=night] .viewfinder{--col:1}
+[data-season=spring] .viewfinder{--row:0}
+[data-season=autumn] .viewfinder{--row:2}
+[data-season=winter] .viewfinder{--row:3}
+.chapter-art{
+ position:absolute;display:block;max-width:none;width:208%;height:424%;
+ left:calc(-2% - var(--col)*104%);top:calc(-3% - var(--row)*106%);
+}
+/* Keep drifting leaves and snow behind the furniture and within the windows. */
+.viewfinder .weather span{width:2px;height:2px;box-shadow:none}
+[data-page=research] .viewfinder .weather{inset:0 20% 50% 46%}
+[data-page=publications] .viewfinder .weather{inset:0 41% 38% 27%}
+[data-page=academic-service] .viewfinder .weather{inset:15% 4% 32% 69%}
+[data-page=experience] .viewfinder .weather{inset:0 29% 7% 0}
+[data-page=contact] .viewfinder .weather{inset:0 0 5% 30%}
 .chapter h2{font:bold 22px/1.3 Arial,sans-serif;letter-spacing:-.4px;margin:0 0 16px;gap:10px}
 .chapter h3{font-size:18px;letter-spacing:-.15px;color:var(--title);text-wrap:pretty}
 .chapter footer{border-top:1px dashed var(--rule);margin-top:12px}
@@ -418,7 +432,6 @@ footer .next{margin:0 0 0 5px}
  .chapter-top h1 .sprite,.chapter-top h1 .sprite svg{width:32px;height:32px}
  .chapter h1{gap:10px}
  .chapter-top .vista{grid-row:1;width:100%;padding:0;border-width:2px}
- .vista .scene{height:clamp(90px,31vw,170px);aspect-ratio:auto}
  .chapter h1 .heading .letters{height:clamp(16px,5.7vw,26px)}
  .chapter .two-column{padding:22px 0 16px}
  .chapter h2{font-size:20px;margin-bottom:10px}

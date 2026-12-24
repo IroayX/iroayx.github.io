@@ -333,10 +333,24 @@ footer .next{margin:0 0 0 5px}
 .chapter h1 .heading{display:flex}
 .chapter h1 .heading .letters{height:clamp(20px,2.5vw,32px);width:auto}
 .vista{width:100%;border:3px solid var(--line);box-shadow:0 3px var(--shade);background:var(--well);padding:3px}
-.vista .scene{width:100%;max-width:none;height:auto;aspect-ratio:3/1;overflow:hidden;border:0;box-shadow:none}
-.vista img{height:100%;width:100%;object-fit:cover;object-position:50% 57%}
-.vista .lab .weather{inset:0 24% 42% 24%}
-.vista .lab i{display:none}
+/* One panorama per chapter. Each atlas has day/night columns and seasonal rows.
+   Trim the panel edges inside the frame to hide seams at fractional pixel sizes. */
+.viewfinder{position:relative;aspect-ratio:3;overflow:hidden;--col:0;--row:1}
+[data-period=night] .viewfinder{--col:1}
+[data-season=spring] .viewfinder{--row:0}
+[data-season=autumn] .viewfinder{--row:2}
+[data-season=winter] .viewfinder{--row:3}
+.chapter-art{
+ position:absolute;display:block;max-width:none;width:208%;height:424%;
+ left:calc(-2% - var(--col)*104%);top:calc(-3% - var(--row)*106%);
+}
+/* Keep drifting leaves and snow behind the furniture and within the windows. */
+.viewfinder .weather span{width:2px;height:2px;box-shadow:none}
+[data-page=research] .viewfinder .weather{inset:0 20% 50% 46%}
+[data-page=publications] .viewfinder .weather{inset:0 41% 38% 27%}
+[data-page=academic-service] .viewfinder .weather{inset:15% 4% 32% 69%}
+[data-page=experience] .viewfinder .weather{inset:0 29% 7% 0}
+[data-page=contact] .viewfinder .weather{inset:0 0 5% 30%}
 .chapter h2{font:bold 22px/1.3 Arial,sans-serif;letter-spacing:-.4px;margin:0 0 16px;gap:10px}
 .chapter h3{font-size:18px;letter-spacing:-.15px;color:var(--title);text-wrap:pretty}
 .chapter footer{border-top:1px dashed var(--rule);margin-top:12px}
@@ -399,7 +413,6 @@ footer .next{margin:0 0 0 5px}
  .chapter-top h1 .sprite,.chapter-top h1 .sprite svg{width:32px;height:32px}
  .chapter h1{gap:10px}
  .chapter-top .vista{grid-row:1;width:100%;padding:0;border-width:2px}
- .vista .scene{height:clamp(90px,31vw,170px);aspect-ratio:auto}
  .chapter h1 .heading .letters{height:clamp(16px,5.7vw,26px)}
  .chapter .two-column{padding:22px 0 16px}
  .chapter h2{font-size:20px;margin-bottom:10px}
@@ -457,7 +470,8 @@ footer .next{margin:0 0 0 5px}
 <main>
 <section class="chapter wrap" data-page="contact">
     <div class="chapter-top"><div><h1><span class="sprite" data-sprite="letter" aria-hidden="true"></span><span class="heading">Contact</span></h1>
-    </div><div class="vista"><div class="scene lake" aria-hidden="true"><img data-weather="spring" alt="" loading="lazy" src="/assets/spring-day.png"><img data-weather="summer" alt="" loading="lazy" src="/assets/summer-day.png"><img data-weather="autumn" alt="" loading="lazy" src="/assets/autumn-day.png"><img data-weather="winter" alt="" loading="lazy" src="/assets/winter-day.png"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><div class="weather"><span style="left:7%;animation-delay:-0s;animation-duration:10s"></span><span style="left:44%;animation-delay:-7.3s;animation-duration:13s"></span><span style="left:81%;animation-delay:-1.5999999999999996s;animation-duration:16s"></span><span style="left:24%;animation-delay:-8.899999999999999s;animation-duration:12s"></span><span style="left:61%;animation-delay:-3.1999999999999993s;animation-duration:15s"></span><span style="left:4%;animation-delay:-10.5s;animation-duration:11s"></span><span style="left:41%;animation-delay:-4.799999999999997s;animation-duration:14s"></span><span style="left:78%;animation-delay:-12.100000000000001s;animation-duration:10s"></span><span style="left:21%;animation-delay:-6.399999999999999s;animation-duration:13s"></span><span style="left:58%;animation-delay:-0.7000000000000028s;animation-duration:16s"></span><span style="left:1%;animation-delay:-8s;animation-duration:12s"></span><span style="left:38%;animation-delay:-2.299999999999997s;animation-duration:15s"></span><span style="left:75%;animation-delay:-9.599999999999994s;animation-duration:11s"></span><span style="left:18%;animation-delay:-3.8999999999999915s;animation-duration:14s"></span><span style="left:55%;animation-delay:-11.200000000000003s;animation-duration:10s"></span><span style="left:92%;animation-delay:-5.5s;animation-duration:13s"></span><span style="left:35%;animation-delay:-12.799999999999997s;animation-duration:16s"></span></div></div><div class="scene lab" aria-hidden="true"><img data-weather="spring" alt="" loading="lazy" src="/assets/spring-night.png"><img data-weather="summer" alt="" loading="lazy" src="/assets/summer-night.png"><img data-weather="autumn" alt="" loading="lazy" src="/assets/autumn-night.png"><img data-weather="winter" alt="" loading="lazy" src="/assets/winter-night.png"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><div class="weather"><span style="left:7%;animation-delay:-0s;animation-duration:10s"></span><span style="left:44%;animation-delay:-7.3s;animation-duration:13s"></span><span style="left:81%;animation-delay:-1.5999999999999996s;animation-duration:16s"></span><span style="left:24%;animation-delay:-8.899999999999999s;animation-duration:12s"></span><span style="left:61%;animation-delay:-3.1999999999999993s;animation-duration:15s"></span><span style="left:4%;animation-delay:-10.5s;animation-duration:11s"></span><span style="left:41%;animation-delay:-4.799999999999997s;animation-duration:14s"></span></div></div></div></div>
+    </div>
+    <div class="vista" aria-hidden="true"><div class="viewfinder"><img class="chapter-art" data-campus="contact" alt="" src="/assets/campus-contact.png"><div class="weather"><span style="left:7%;animation-delay:-0s;animation-duration:10s"></span><span style="left:44%;animation-delay:-7.3s;animation-duration:13s"></span><span style="left:81%;animation-delay:-1.5999999999999996s;animation-duration:16s"></span><span style="left:24%;animation-delay:-8.899999999999999s;animation-duration:12s"></span><span style="left:61%;animation-delay:-3.1999999999999993s;animation-duration:15s"></span><span style="left:4%;animation-delay:-10.5s;animation-duration:11s"></span></div></div></div></div>
     <div class="two-column address">
   <section><h2>Yongrui Xiao <span lang="zh-CN">肖永睿</span></h2>
   <p>Postdoctoral Researcher<br><a href="https://www2.scut.edu.cn/ce_en/" target="_blank" rel="noopener noreferrer" >School of Chemistry and Chemical Engineering</a><br>South China University of Technology</p>
