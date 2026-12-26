@@ -1,0 +1,15 @@
+#stats-settings{color:var(--soft);font-size:13px;min-height:40px;text-decoration:underline;text-underline-offset:3px}
+#stats-settings:hover{color:var(--link)}
+#stats-choice{position:fixed;z-index:20;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(740px,100% - 24px);display:flex;gap:14px;align-items:center;background:var(--paper);border:2px solid var(--soft);box-shadow:0 3px var(--rule);color:var(--ink);font:14px/1.4 Arial,sans-serif;padding:10px 14px;max-height:55vh;overflow:auto}
+#stats-choice[hidden]{display:none}
+#stats-choice a{text-decoration:underline}
+#stats-choice>div{display:flex;gap:9px}
+#stats-choice button{min-width:78px;min-height:37px;color:var(--link);border:1px solid currentColor;font-weight:bold;background:var(--tab)}
+#stats-choice button:hover{background:var(--lit)}
+@media(max-width:630px){
+  #stats-choice{font-size:13px;display:block;padding:10px 12px}
+  #stats-choice>div{margin-top:8px}
+  #stats-choice button{flex:1}
+  #stats-settings{order:3;width:100%}
+}
+@media print{#stats-settings,#stats-choice{display:none!important}}
